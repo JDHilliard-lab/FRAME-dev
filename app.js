@@ -6,7 +6,7 @@
 // Update APP_VERSION on each release. APP_BUILD is derived from the URL (see
 // below) — the version pill turns orange on the dev site to make it obvious at a
 // glance which build you are looking at.
-const APP_VERSION = '20.81';
+const APP_VERSION = '20.82';
 const IDML_STYLE_SEED = [{"id":"sty_cover_title","name":"Cover Title","group":"Cover","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.01},{"id":"sty_cover_title_centered","name":"Cover Title (Centered)","group":"Cover","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#ffffff","align":"center","caps":"upper","track":0.01},{"id":"sty_cover_location","name":"Cover Location","group":"Cover","font":"serif","size":0.0222,"bold":false,"italic":false,"color":"#ffffff","align":"right","caps":"none","track":0.0},{"id":"sty_cover_project_code","name":"Cover Project Code","group":"Cover","font":"serif","size":0.0222,"bold":false,"italic":false,"color":"#ffffff","align":"right","caps":"none","track":0.0},{"id":"sty_toc_section_title","name":"TOC Section Title","group":"Table of Contents","font":"serif","size":0.0241,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_toc_entry","name":"TOC Entry","group":"Table of Contents","font":"serif","size":0.0185,"bold":false,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_section_heading","name":"Section Heading","group":"Header","font":"display","size":0.0556,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_header_one_xl","name":"Header One (XL)","group":"Header","font":"display","size":0.0444,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_paragraph_heading_right","name":"Paragraph Heading (Right)","group":"Header","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"right","caps":"upper","track":0.01},{"id":"sty_body_copy_standard","name":"Body Copy (Standard)","group":"Body Copy","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"justify","caps":"none","track":0.0},{"id":"sty_body_copy_large_+_bold","name":"Body Copy (Large + Bold)","group":"Body Copy","font":"serif","size":0.0185,"bold":true,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_body_copy_primary","name":"Body Copy (Primary)","group":"Body Copy","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"justify","caps":"none","track":0.0},{"id":"sty_body_description","name":"Body Description","group":"Body Text","font":"serif","size":0.0167,"bold":false,"italic":false,"color":"#333333","align":"left","caps":"none","track":0.0},{"id":"sty_body_subheading","name":"Body Subheading","group":"Body Text","font":"serif","size":0.0204,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_spec_copy","name":"Spec Copy","group":"Spec Page","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_spec_subject","name":"Spec Subject","group":"Spec Page","font":"serif","size":0.0148,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.01},{"id":"sty_spec_notes","name":"Spec Notes","group":"Spec Page","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#939597","align":"left","caps":"none","track":0.005},{"id":"sty_spec_static_caption","name":"Spec Static Caption","group":"Spec Page","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#999999","align":"left","caps":"none","track":0.0},{"id":"sty_image_code","name":"Image Code","group":"Captions","font":"serif","size":0.012,"bold":false,"italic":true,"color":"#7f7f7f","align":"right","caps":"none","track":0.01},{"id":"sty_caption_image_code","name":"Caption Image Code","group":"Captions","font":"serif","size":0.0111,"bold":false,"italic":false,"color":"#bfbfbf","align":"left","caps":"none","track":0.0},{"id":"sty_artist_name","name":"Artist Name","group":"Captions","font":"serif","size":0.0139,"bold":true,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_artwork_title","name":"Artwork Title","group":"Captions","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_thank_you_\u2014_name","name":"Thank You \u2014 Name","group":"Thank You","font":"display","size":0.0417,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.0},{"id":"sty_thank_you_\u2014_role","name":"Thank You \u2014 Role","group":"Thank You","font":"serif","size":0.0148,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_thank_you_\u2014_contact","name":"Thank You \u2014 Contact","group":"Thank You","font":"serif","size":0.013,"bold":false,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_subhead","name":"Subhead","group":"Subheadings","font":"display","size":0.0204,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.035},{"id":"sty_section_subheading_left","name":"Section Subheading (Left)","group":"Subheadings","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.01},{"id":"sty_section_subheading_right","name":"Section Subheading (Right)","group":"Subheadings","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"right","caps":"upper","track":0.01},{"id":"sty_section_subheading_serif","name":"Section Subheading (Serif)","group":"Subheadings","font":"serif","size":0.0139,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_subheading_white,_center","name":"Subheading (White, Center)","group":"Subheadings","font":"serif","size":0.013,"bold":false,"italic":false,"color":"#ffffff","align":"center","caps":"none","track":0.0},{"id":"sty_quote_\u2014_druk","name":"Quote \u2014 Druk","group":"Quotes","font":"display","size":0.0694,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.025},{"id":"sty_quote_\u2014_druk_alt","name":"Quote \u2014 Druk (Alt)","group":"Quotes","font":"display","size":0.0444,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_quote_\u2014_serif","name":"Quote \u2014 Serif","group":"Quotes","font":"serif","size":0.0417,"bold":false,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_quote_\u2014_serif_white,_cap","name":"Quote \u2014 Serif (White, Caps)","group":"Quotes","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.01},{"id":"sty_display_keyword","name":"Display Keyword","group":"Keywords","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_keywords_full_page","name":"Keywords (Full Page)","group":"Keywords","font":"display","size":0.0556,"bold":true,"italic":false,"color":"#ffffff","align":"justify-all","caps":"none","track":0.02},{"id":"sty_brand_keyword","name":"Brand Keyword","group":"Keywords","font":"display","size":0.1852,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.01},{"id":"sty_moodboard_keyword","name":"Moodboard Keyword","group":"Keywords","font":"display","size":0.0833,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.0}];
 // The default fill for a placeholder shape, and the ONE definition of it. It was
 // written out nine times: the starter deck, the shape creator, the duplicate
@@ -2914,13 +2914,13 @@ const LAYOUT_TEMPLATES = {
         { name: 'Over image', els: () => [_tImg(0, 0, 1, 1), _tTxt('SECTION TITLE', .08, .42, .84, .12, 5, 'display', '#1a1a1a')] }
     ],
     bio: [
-        { name: 'Portrait + bio', els: () => [_tImg(.06, .14, .34, .66, 1), _tTxt('ARTIST NAME', .46, .14, .48, .06, 5, 'display', '#1a1a1a'), _tTxt('Artist biography — background, practice, and relevance to this collection.', .46, .26, .48, .028, 6, 'serif', '#222222')] },
+        { name: 'Portrait + bio', els: () => [_tImg(.06, .14, .34, .66, 1), _tTxt('ARTIST NAME', .46, .14, .48, .06, 5, 'display', '#1a1a1a'), _tTxt('Artist biography: background, practice, and relevance to this collection.', .46, .26, .48, .028, 6, 'serif', '#222222')] },
         { name: 'Text only', els: () => [_tTxt('ARTIST NAME', .06, .14, .8, .06, 5, 'display', '#1a1a1a'), _tTxt('Artist biography copy.', .06, .26, .62, .03, 6, 'serif', '#222222')] },
         { name: 'Lead image', els: () => [_tImg(.06, .12, .88, .4, 1.6), _tTxt('ARTIST NAME', .06, .56, .7, .05, 5, 'display', '#1a1a1a'), _tTxt('Artist biography below the lead image.', .06, .67, .88, .026, 6, 'serif', '#222222')] }
     ],
     plan: [
         { name: 'Full plan', els: () => [_tImg(.06, .12, .88, .78, 1.6)] },
-        { name: 'Plan + caption', els: () => [_tImg(.06, .1, .88, .72, 1.8), _tTxt('Floor plan — level / zone', .06, .86, .7, .03, 6, 'serif', '#666666')] },
+        { name: 'Plan + caption', els: () => [_tImg(.06, .1, .88, .72, 1.8), _tTxt('Floor plan: level / zone', .06, .86, .7, .03, 6, 'serif', '#666666')] },
         { name: 'Title + plan', els: () => [_tTxt('PLAN VIEW', .06, .08, .7, .055, 5, 'display', '#1a1a1a'), _tImg(.06, .2, .88, .68, 1.7)] }
     ],
     custom: [
@@ -2950,7 +2950,7 @@ const SPEC_TEMPLATES = {
         code: { align: 'right', size: 13, gap: 14, field: 'imageCode' }
     },
     installGuide: {
-        label: 'Install guide — dimensioned elevation',
+        label: 'Install guide: dimensioned elevation',
         help: 'One page per wall elevation, drawn full size with the dimensions, hang height and spacing set in the Elevations tab. Needs artwork placed on a wall first.',
         custom: true
     },
@@ -2984,7 +2984,7 @@ const SPEC_TEMPLATES = {
         sharedSpec: true
     },
     artSpecDetail: {
-        label: 'Artwork spec \u2014 detail (plan + elevation)',
+        label: 'Artwork spec: detail (plan + elevation)',
         help: 'One piece per page, titled item code | location. Spec list on the left, then a floorplan crop and the wall elevation side by side beneath it, with the framed piece large on the right. No frame profile.',
         // x values start at .045 (not .025) — .025 landed 23pt from the page
         // edge, inside the 40pt safety margin. Elevation.y sits deeper (.65,
@@ -2999,8 +2999,8 @@ const SPEC_TEMPLATES = {
         code: { align: 'right', size: 11, gap: 14, field: 'imageCode' }
     },
     frameSpecDetail: {
-        label: 'Framing spec \u2014 detail (corner + profile)',
-        help: 'Everything on Artwork spec \u2014 detail, plus the frame corner sample and the moulding profile drawing in a strip above the floorplan and elevation. The one to use when the framing is the point.',
+        label: 'Framing spec: detail (corner + profile)',
+        help: 'Everything on Artwork spec: detail, plus the frame corner sample and the moulding profile drawing in a strip above the floorplan and elevation. The one to use when the framing is the point.',
         title: { x: .045, y: .15, size: 19, align: 'left', field: 'idLocation' },
         spec: { x: .045, y: .21, w: .31 },
         // Corner + profile thumbnails pin directly above the plan/elevation
@@ -3020,13 +3020,13 @@ const SPEC_TEMPLATES = {
     // template grid for the same reason.
     egdDetail: {
         label: 'Wallcovering / window film',
-        help: 'The only layout for a wallcovering or window film, and it is applied automatically. Title and spec (Application, Art Type, Overall Dimensions) top-left, floorplan detail bottom-left, and the dimensioned elevation as large as the page allows on the right. Pattern-swatch callouts and reference images are per project — build them on the page with the arrow and note tools.',
+        help: 'The only layout for a wallcovering or window film, and it is applied automatically. Title and spec (Application, Art Type, Overall Dimensions) top-left, floorplan detail bottom-left, and the dimensioned elevation as large as the page allows on the right. Pattern-swatch callouts and reference images are per project: build them on the page with the arrow and note tools.',
         flat: true,
         custom: true
     },
     custom: {
         label: 'Custom (free layout)',
-        help: 'An empty page you place yourself — drag in artwork, text and thumbnails anywhere. What you place is what exports; the centre preview is already live, so there is nothing to build.',
+        help: 'An empty page you place yourself: drag in artwork, text and thumbnails anywhere. What you place is what exports; the centre preview is already live, so there is nothing to build.',
         freeform: true
     }
 };
@@ -5032,7 +5032,7 @@ function updateDirtyIndicator() {
     if (!dot) {
         dot = document.createElement('span');
         dot.id = 'unsavedIndicator';
-        dot.title = 'Unsaved changes — press Ctrl+S to save';
+        dot.title = 'Unsaved changes: press Ctrl+S to save';
         dot.style.cssText = 'display:none; width:10px; height:10px; border-radius:50%; background:#ff8c00; flex-shrink:0; box-shadow: 0 0 6px rgba(255,140,0,0.5);';
         // Insert right before the Save Project button so the dot lives next
         // to its remedy. Find the Save button by its visible text.
@@ -5596,7 +5596,7 @@ async function _vRestore(id, label) {
         'Your current work is saved as a new version first, then the project is replaced with this one.',
         'Restore', 'Cancel');
     if (!ok) return;
-    try { await _vSaveCurrent('Auto-backup before restore \u2014 ' + new Date().toLocaleString()); } catch (e) {}
+    try { await _vSaveCurrent('Auto-backup before restore: ' + new Date().toLocaleString()); } catch (e) {}
     let payload = null; try { payload = await _vGetData(id); } catch (e) {}
     if (!payload) { showInfoModal('Restore', 'Could not load that version\u2019s data.'); return; }
     _versionRestore(payload);
@@ -6587,7 +6587,7 @@ function _syncCatalogueBtn() {
         const p2 = _catPlacementKey(c2);
         const n2 = c2 ? _catSetsOf(p2).length : 0;
         set.title = c2
-            ? ('Add a DIFFERENT SET OF FRAMES at ' + p2 + ' \u2014 a single piece where this is a salon hang. '
+            ? ('Add a DIFFERENT SET OF FRAMES at ' + p2 + ': a single piece where this is a salon hang. '
                + 'Its frames are its own and nothing here reaches the other sets; it shares this placement\u2019s pin on the floorplan. '
                + n2 + ' frame set' + (n2 === 1 ? '' : 's') + ' so far.')
             : 'Place a piece carrying an item code before adding a frame set.';
@@ -6598,7 +6598,7 @@ function _syncCatalogueBtn() {
         const place = _catPlacementKey(code);
         const n = code ? _catArrangementsOf(place).length : 0;
         arr.title = code
-            ? ('Add another LAYOUT for ' + place + ' \u2014 a diptych where this is a salon hang, say. It becomes its own mockup with its own breaker page and shares this placement\u2019s pin on the floorplan, so the plan still shows one location. '
+            ? ('Add another LAYOUT for ' + place + ': a diptych where this is a salon hang, say. It becomes its own mockup with its own breaker page and shares this placement\u2019s pin on the floorplan, so the plan still shows one location. '
                + n + ' arrangement' + (n === 1 ? '' : 's') + ' so far.'
                + (isOpt ? ' Taken from an option, the new arrangement starts empty with its first option carrying these images.' : ''))
             : 'Place a piece carrying an item code before adding a second arrangement.';
@@ -6613,7 +6613,7 @@ function _syncCatalogueBtn() {
     }
     const dup = document.getElementById('dupElevBtn');
     if (dup) dup.title = isMaster
-        ? ('Add art option ' + _catNextOptionNum(elev) + ' \u2014 a copy of this arrangement with its own images and item codes')
+        ? ('Add art option ' + _catNextOptionNum(elev) + ': a copy of this arrangement with its own images and item codes')
         : 'Duplicate this wall';
     if (!hint) return;
     if (isOpt) {
@@ -6637,7 +6637,7 @@ function _syncCatalogueBtn() {
                + ' and no other set.')
             : ('Layout ' + (_catArrLetter(code) || '') + ' of frame set ' + place
                + '. Frame specs follow ' + ((prim && _catBaseCode(prim)) || 'the primary') + '; the positions are this wall\u2019s.'))
-            + ' Drawn with no artwork \u2014 duplicate it to add image set ' + _catNextOptionNum(elev) + '. '
+            + ' Drawn with no artwork: duplicate it to add image set ' + _catNextOptionNum(elev) + '. '
             + (opts.length ? (opts.length + ' image set' + (opts.length === 1 ? '' : 's') + ' follow this wall.') : 'No image sets yet.');
     } else {
         // A plain wall says nothing here: options are made from Deck Studio now, and a
@@ -8073,13 +8073,13 @@ function renderWallRail() {
         const nm = _esc(elev.name || '');
         const _tip = !_r ? (elev.name || '')
             : (_r.kind === 'set'
-                ? ((elev.name || '') + ' \u2014 frame set ' + _r.set + ' at ' + _r.place
+                ? ((elev.name || '') + ': frame set ' + _r.set + ' at ' + _r.place
                     + '. Its frames are its own; sizes, mouldings and mats set here reach every LAYOUT of this set and no other set.'
                     + (_r.isPlacePrimary ? ' It also holds the placement\u2019s pin on the floorplan.' : ''))
                 : (_r.kind === 'layout'
-                    ? ((elev.name || '') + ' \u2014 layout ' + _r.letter + ' of frame set ' + _r.setKey
+                    ? ((elev.name || '') + ': layout ' + _r.letter + ' of frame set ' + _r.setKey
                         + '. Frame specs follow ' + _r.primCode + '; the positions are this wall\u2019s own.')
-                    : ((elev.name || '') + ' \u2014 image set ' + _r.opt + ' of ' + _r.of + '. Everything but the images follows that wall.')));
+                    : ((elev.name || '') + ': image set ' + _r.opt + ' of ' + _r.of + '. Everything but the images follows that wall.')));
         // A MOCKUP AND ITS OPTIONS LOOK IDENTICAL IN A LIST OF NAMES, and the one thing a
         // designer needs to know before dragging a frame is which wall the others follow.
         // The mockup carries the accent; an option carries its own and names its mockup in
@@ -12390,7 +12390,7 @@ function _catAddArrangement(srcIdx, opts) {
     if (o.newSet) {
         _toast('Frame set ' + newSetNum + ' added',
             newBase + (o.label ? (' \u00b7 ' + o.label) : '') + ' is a different set of frames offered at ' + place
-            + '. Its frames are its own \u2014 add, remove and resize them freely; nothing here reaches the other sets. '
+            + '. Its frames are its own: add, remove and resize them freely; nothing here reaches the other sets. '
             + 'It shares the placement\u2019s pin and gets its own breaker page.');
         pushHistory();
         return;
@@ -12436,7 +12436,7 @@ function _catLayoutChooser(srcIdx, kind) {
     // The two sentences a designer needs: what this wall will BE, and what it will and
     // will not follow. Said here rather than discovered later from a drawing that moved.
     sub.textContent = isSet
-        ? ('A DIFFERENT SET OF FRAMES offered at the same spot \u2014 a single piece where this is a salon hang. Its frames are its own: add, remove and resize freely, and nothing reaches the other sets. It shares ' + place + '\u2019s pin on the floorplan and gets its own breaker page.')
+        ? ('A DIFFERENT SET OF FRAMES offered at the same spot: a single piece where this is a salon hang. Its frames are its own: add, remove and resize freely, and nothing reaches the other sets. It shares ' + place + '\u2019s pin on the floorplan and gets its own breaker page.')
         : ('THE SAME FRAMES, REARRANGED. Sizes, mouldings and mats follow this frame set\u2019s primary layout by letter, so a resize there reaches this wall; only the positions are its own. It shares ' + place + '\u2019s pin and gets its own breaker page.');
     const lbl = document.createElement('div');
     lbl.style.cssText = 'font-size:var(--fs-65); color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:5px;';
@@ -12924,7 +12924,7 @@ function fitFlatGraphicsToWallAction() {
     if (!elev || !elev.frames) return;
     const flats = elev.frames.filter(f => f && f.active !== false && _isFlatGraphic(f.product));
     if (!flats.length) {
-        _toast('Nothing to fit', 'This wall has no wallcovering or window film on it. Fit to wall sizes a flat graphic to the wall inside its dimension lines — add one from the dashboard first.');
+        _toast('Nothing to fit', 'This wall has no wallcovering or window film on it. Fit to wall sizes a flat graphic to the wall inside its dimension lines: add one from the dashboard first.');
         return;
     }
     const picked = flats.filter(f => f.selected);
@@ -12958,7 +12958,7 @@ function populateDashPushSelector() {
     if (row && _isFlatGraphic(row.product)) {
         const nw = document.createElement('option');
         nw.value = '__new__';
-        nw.textContent = '— New elevation for this graphic —';
+        nw.textContent = '+ New elevation for this graphic';
         select.appendChild(nw);
     }
 }
@@ -13850,7 +13850,7 @@ function openBulkEditModal() {
     if (selected.length === 1) {
         summary.innerHTML = `Editing <strong>${dashProjectData[selected[0]].id}</strong>. Tip: select multiple rows (Shift/Ctrl-click) to bulk edit. Greyed fields differ across the selection.`;
     } else {
-        summary.innerHTML = `Editing <strong>${selected.length}</strong> rows. Greyed-out fields differ across the selection — only fields the rows share can be changed together.`;
+        summary.innerHTML = `Editing <strong>${selected.length}</strong> rows. Greyed-out fields differ across the selection: only fields the rows share can be changed together.`;
     }
 
     // Scratch = deep copy of the PRIMARY row. The form edits this, never the
@@ -13897,11 +13897,11 @@ function _bulkApplyDifferingGreyout(selected) {
     // Reset any previous greyout first.
     Object.values(BULK_FIELD_ELEMENTS).flat().concat(BULK_LOCKED_ELEMENTS).forEach(id => setDisabled(id, false, ''));
     // Per-row unique fields: always locked.
-    BULK_LOCKED_ELEMENTS.forEach(id => setDisabled(id, true, 'Per-row value — not bulk-editable'));
+    BULK_LOCKED_ELEMENTS.forEach(id => setDisabled(id, true, 'Per-row value, not bulk-editable'));
     // Differing fields: lock.
     Object.keys(BULK_FIELD_ELEMENTS).forEach(key => {
         if (!sameAcross(key)) {
-            BULK_FIELD_ELEMENTS[key].forEach(id => setDisabled(id, true, 'Differs across selected rows — change them individually'));
+            BULK_FIELD_ELEMENTS[key].forEach(id => setDisabled(id, true, 'Differs across selected rows: change them individually'));
         }
     });
 }
@@ -16003,7 +16003,7 @@ function handleClearCustomLibrary() {
     const btn = document.getElementById('libraryClearBtn');
     if (!btn) return;
     if (btn.dataset.confirmArmed !== '1') {
-        btn.textContent = 'Click again to confirm — this clears all saved swatches';
+        btn.textContent = 'Click again to confirm: this clears all saved swatches';
         btn.dataset.confirmArmed = '1';
         // Auto-disarm after 5 seconds so the user doesn't accidentally hit it
         // later thinking it's the normal button.
@@ -16054,7 +16054,7 @@ function initLibraryDropZone() {
         const items = e.dataTransfer && e.dataTransfer.items ? Array.from(e.dataTransfer.items) : [];
         console.log('[DROP] dataTransfer.items count:', items.length);
         if (items.length === 0) {
-            console.warn('[DROP] No items in dataTransfer — drop ignored.');
+            console.warn('[DROP] No items in dataTransfer: drop ignored.');
             return;
         }
         zone.classList.add('processing');
@@ -16107,7 +16107,7 @@ function initLibraryDropZone() {
         // available, retry with the modern File System Access API. Different
         // implementation, so the readEntries-empty bug doesn't apply.
         if (allFiles.length === 0 && modernHandlePromises.length > 0) {
-            console.log('[DROP] Legacy walk returned 0 files — falling back to modern File System Access API');
+            console.log('[DROP] Legacy walk returned 0 files: falling back to modern File System Access API');
             zoneText.innerText = 'Retrying with modern API...';
             try {
                 const handles = await Promise.all(modernHandlePromises);
@@ -16212,7 +16212,7 @@ async function walkEntry(entry, prefix, out, pathMap, dirsVisited, allEntries, s
                 let retries = 0;
                 while (retries < 3 && batch.length === 0) {
                     retries++;
-                    console.log(`[WALK] Dir "${entry.name}" first batch empty — retry ${retries}/3`);
+                    console.log(`[WALK] Dir "${entry.name}" first batch empty: retry ${retries}/3`);
                     await new Promise(r => setTimeout(r, 50 * retries));
                     try {
                         batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
@@ -16232,7 +16232,7 @@ async function walkEntry(entry, prefix, out, pathMap, dirsVisited, allEntries, s
             }
             safetyCounter++;
             if (safetyCounter > 1000) {
-                console.error(`[WALK] Safety limit hit walking "${entry.name}" — too many batches.`);
+                console.error(`[WALK] Safety limit hit walking "${entry.name}": too many batches.`);
                 break;
             }
         } while (batch.length > 0);
@@ -16356,13 +16356,13 @@ function _imageFilePrecheck(file) {
     if (!file) return { title: 'No file received', body: 'The drop didn\u2019t contain a file. Try dragging the image file itself (not a link or a selection).' };
     const name = (file.name || '').toLowerCase();
     if (/image\/hei[cf]/i.test(file.type || '') || /\.(heic|heif)$/.test(name)) {
-        return { title: 'HEIC photos aren\u2019t supported', body: 'Browsers can\u2019t open HEIC/HEIF (the iPhone camera format). Convert it to JPG or PNG first \u2014 on iPhone, sharing via Mail or saving to Files usually converts automatically, or set Settings \u2192 Camera \u2192 Formats \u2192 Most Compatible \u2014 then upload again.' };
+        return { title: 'HEIC photos aren\u2019t supported', body: 'Browsers can\u2019t open HEIC/HEIF (the iPhone camera format). Convert it to JPG or PNG first. On iPhone, sharing via Mail or saving to Files usually converts automatically, or set Settings \u2192 Camera \u2192 Formats \u2192 Most Compatible: then upload again.' };
     }
     if (file.type && !/^image\//i.test(file.type)) {
         return { title: 'Not an image file', body: _imgFileDesc(file) + ' isn\u2019t an image. Farmhand imports JPG, PNG, WebP, GIF, BMP, or SVG files.' };
     }
     if (file.size && file.size > _IMG_IMPORT_MAX_MB * 1048576) {
-        return { title: 'Image too large', body: _imgFileDesc(file) + ' is over the ' + _IMG_IMPORT_MAX_MB + ' MB import limit. Export a smaller JPG or PNG \u2014 pages only need about 1100 px on the long edge, and Farmhand downscales imports to that anyway, so a lighter export loses nothing.' };
+        return { title: 'Image too large', body: _imgFileDesc(file) + ' is over the ' + _IMG_IMPORT_MAX_MB + ' MB import limit. Export a smaller JPG or PNG: pages only need about 1100 px on the long edge, and Farmhand downscales imports to that anyway, so a lighter export loses nothing.' };
     }
     return null;
 }
@@ -16370,7 +16370,7 @@ function _imageDecodeFailMsg(file) {
     return { title: 'Couldn\u2019t open that image', body: _imgFileDesc(file) + ' couldn\u2019t be decoded by the browser. It may be corrupt, or a format browsers can\u2019t display (TIFF, PSD, RAW\u2026). Re-export it as JPG or PNG and try again.' };
 }
 function _imageReadFailMsg(file) {
-    return { title: 'Couldn\u2019t read the file', body: _imgFileDesc(file) + ' couldn\u2019t be read from disk. It may have moved, be in use by another app, or be on a disconnected drive \u2014 try again or copy it locally first.' };
+    return { title: 'Couldn\u2019t read the file', body: _imgFileDesc(file) + ' couldn\u2019t be read from disk. It may have moved, be in use by another app, or be on a disconnected drive: try again or copy it locally first.' };
 }
 // and hands back {dataUrl, baseName} via callback. Used by the file picker and
 // all drag-and-drop targets so behavior is identical everywhere.
@@ -16833,7 +16833,7 @@ function openBulkReplaceModal() {
     card.innerHTML = '<div style="display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--border-color);"><div style="font-size:var(--fs-95); font-weight:700; color:var(--text-main);">Bulk replace artwork</div><button id="brClose" style="border:none; background:none; color:var(--text-muted); font-size:var(--fs-120); cursor:pointer; line-height:1;">\u00d7</button></div>';
     const bodyEl = document.createElement('div'); bodyEl.style.cssText = 'padding:16px 18px; overflow:auto;';
     const intro = document.createElement('p'); intro.style.cssText = 'font-size:var(--fs-70); color:var(--text-muted); line-height:1.55; margin:0 0 12px;';
-    intro.innerHTML = 'Choose revised image files named to match your pieces \u2014 by <b>image code</b>, <b>item code</b>, or original filename. Each file replaces the matching piece\u2019s artwork; the code and caption stay the same. Matching ignores case, spaces, dashes and the extension, so <i>ART-001.jpg</i> matches <i>ART.001</i>.';
+    intro.innerHTML = 'Choose revised image files named to match your pieces: by <b>image code</b>, <b>item code</b>, or original filename. Each file replaces the matching piece\u2019s artwork; the code and caption stay the same. Matching ignores case, spaces, dashes and the extension, so <i>ART-001.jpg</i> matches <i>ART.001</i>.';
     bodyEl.appendChild(intro);
     const pick = document.createElement('input'); pick.type = 'file'; pick.accept = 'image/*'; pick.multiple = true; pick.style.cssText = 'font-size:var(--fs-75); color:var(--text-main); margin-bottom:12px;';
     pick.onchange = (e) => _bulkReplacePicked(e.target.files);
@@ -22487,7 +22487,7 @@ function _pdfRequestCancel() {
     if (b) { b.disabled = true; b.textContent = 'Cancelling…'; b.style.opacity = '0.6'; b.style.cursor = 'default'; }
     // Say so immediately — the current page/capture still has to finish before
     // the next checkpoint is reached, so without this the click feels ignored.
-    _pdfProgress(null, 'Cancelling — finishing the current page…');
+    _pdfProgress(null, 'Cancelling, finishing the current page…');
 }
 function _pdfIsCancelled() { return !!_pdfCancelled; }
 // Throw at a safe point if a cancel was requested. Called at every page
@@ -23748,7 +23748,7 @@ function _deckMockHTML(desc, w, h) {
     }
     if (desc.kind === 'prose' || (desc.kind === 'fixed') || desc.kind === 'card') {
         const body = (desc.text || '').toString();
-        const bodyHtml = body ? _esc(body).replace(/\n/g, '<br>') : '<span style="color:#bbb;">(empty — add a template or copy via this page\u2019s tools)</span>';
+        const bodyHtml = body ? _esc(body).replace(/\n/g, '<br>') : '<span style="color:#bbb;">(empty: add a template or copy via this page\u2019s tools)</span>';
         return wrap('<div style="position:absolute; left:' + pad + 'px; top:' + pad + 'px; right:' + pad + 'px;"><div style="font-family:' + DRUK + '; font-weight:700; color:#111; font-size:' + fs(0.08) + 'px; text-transform:uppercase; letter-spacing:0.02em;">' + _esc(desc.title) + '</div><div style="color:#333; font-size:' + fs(0.04) + 'px; line-height:1.5; margin-top:' + Math.round(h * 0.05) + 'px; max-height:' + Math.round(h * 0.7) + 'px; overflow:hidden;">' + bodyHtml + '</div></div>');
     }
     if (desc.kind === 'floorplan') {
@@ -24314,7 +24314,7 @@ function _specSetRows(members, letters, opts) {
         for (let i = 0; i < blocks.length; i++) {
             const vals = varying.map(l => valueOf(l, i));
             if (!vals.some(v => v)) continue;      // piece has none of these fields
-            const k = vals.join(' ');
+            const k = vals.join('\u0000');
             if (!byKey[k]) { byKey[k] = { vals: vals, idxs: [] }; order.push(k); }
             byKey[k].idxs.push(i);
         }
@@ -25004,7 +25004,7 @@ function _dsSpecSlotsInto(host, desc, ovKey, group) {
         ['deck', 'All option sheets', 'Every placement\'s options sheet in the deck follows it'],
         ['page', 'Just this placement', 'An exception for this placement only (all its pages); every other options sheet keeps the deck setting']
     ] : [
-        ['deck', 'All specs', 'Set the house layout — every per-piece spec page follows it'],
+        ['deck', 'All specs', 'Set the house layout: every per-piece spec page follows it'],
         ['page', 'Just this page', 'An exception on this page only; every other page keeps the deck layout']
     ], _dsSlotScope, (v) => { _dsSlotScope = v; _dsRenderTools(); });
     if (Object.keys(ov).length) {
@@ -25089,7 +25089,7 @@ function _dsBreakerToggleInto(head, groupMode) {
     // Was a third standing paragraph under the three toggles. It explains where the
     // guides come from, which is a thing you ask once, so it rides the parent ?.
     try { brTxt.appendChild(_dsHelpDot('Layout guides (wall dimensions, hang height, spacing) come straight from the '
-        + 'Elevations tab \u2014 whatever is on there shows here.')); } catch (e) {}
+        + 'Elevations tab: whatever is on there shows here.')); } catch (e) {}
 }
 // (There is deliberately no per-breaker guide toggle: a breaker always mirrors
 // whatever guides the Elevations tab has on. See _captureElevWithGuides.)
@@ -25131,7 +25131,7 @@ function _dsSyncApprovedBtn() {
     b.disabled = !onSpec;
     b.style.opacity = onSpec ? '1' : '0.4';
     b.style.cursor = onSpec ? 'pointer' : 'not-allowed';
-    b.title = onSpec ? 'Click to cycle: none \u2192 pending \u2192 approved' : 'Approval applies to spec pages only \u2014 select a spec page';
+    b.title = onSpec ? 'Click to cycle: none \u2192 pending \u2192 approved' : 'Approval applies to spec pages only: select a spec page';
     const map = { '': { bg: 'var(--bg-input)', fg: 'var(--text-main)', bd: 'var(--border-color)', t: 'APPROVAL' }, pending: { bg: '#c0392b', fg: '#fff', bd: '#c0392b', t: 'PENDING \u25CB' }, approved: { bg: '#1a7f37', fg: '#fff', bd: '#1a7f37', t: 'APPROVED \u2713' } };
     const m = map[st] || map[''];
     b.style.background = m.bg; b.style.color = m.fg; b.style.borderColor = m.bd; b.textContent = m.t;
@@ -25146,7 +25146,7 @@ function _dsToggleApproved() {
 // Presentation-type presets: flip the include toggles + spec layout for each
 // stage of a deck's life. Presets, not locks — tweak freely afterward.
 const PRES_PRESETS = {
-    concept: { label: 'Concept', inc: { cover: 1, understanding: 1, narrative: 1, strategy: 1, slogan: 1, contacts: 1, timeline: 1, frameRec: 0, floorplanKey: 0, spec: 0 }, tpl: null, wf: false, note: 'Beauty pages, story, moodboards & concept art — no specs.' },
+    concept: { label: 'Concept', inc: { cover: 1, understanding: 1, narrative: 1, strategy: 1, slogan: 1, contacts: 1, timeline: 1, frameRec: 0, floorplanKey: 0, spec: 0 }, tpl: null, wf: false, note: 'Beauty pages, story, moodboards & concept art, no specs.' },
     wireframe: { label: 'Wireframe', inc: { cover: 1, understanding: 1, narrative: 1, strategy: 0, slogan: 1, contacts: 1, floorplanKey: 1, spec: 1, frameRec: 0, timeline: 0 }, tpl: 'frameRight', wf: true, note: 'Elevations & plan views with empty frame/canvas placements (no artwork yet). Specs optional per page.' },
     artdev: { label: 'Art Development', inc: { cover: 1, understanding: 1, narrative: 1, strategy: 0, slogan: 1, contacts: 1, floorplanKey: 1, spec: 1, frameRec: 0, timeline: 0 }, tpl: 'frameRight', wf: false, note: 'Artwork populated in mockups, with specs figured alongside.' },
     final: { label: 'Final Spec', inc: { cover: 1, understanding: 0, narrative: 0, strategy: 0, slogan: 1, contacts: 1, floorplanKey: 1, spec: 1, frameRec: 1, timeline: 0 }, tpl: 'frameRight', wf: false, note: 'Approval package: full specs, image codes, final selections.' },
@@ -25270,7 +25270,7 @@ function openDeckStudio(tab) {
         const holder = document.createElement('div'); holder.id = 'dsProjCoverPrev';
         holder.style.cssText = 'width:100%; aspect-ratio:936/540; background:#fff; border:1px solid var(--border-color); border-radius:var(--r-6); overflow:hidden; position:relative;';
         const sub = document.createElement('div'); sub.id = 'dsProjPrevCap'; sub.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin-top:8px; line-height:1.4;';
-        sub.textContent = 'Live preview \u2014 the real page, as the deck will build it.';
+        sub.textContent = 'Live preview: the real page, as the deck will build it.';
         const rb = document.createElement('button'); rb.textContent = 'Refresh preview'; rb.className = 'action-btn btn-secondary'; rb.style.cssText = 'width:auto; height:26px; padding:0 12px; font-size:var(--fs-60); margin-top:8px;'; rb.onclick = () => _dsRenderCoverPreview();
         colC.appendChild(cap); colC.appendChild(tabs); colC.appendChild(holder); colC.appendChild(sub); colC.appendChild(rb);
         cols.appendChild(colA); cols.appendChild(colB); cols.appendChild(colC);
@@ -25407,8 +25407,8 @@ async function _dsRenderCoverPreview() {
     }
     if (cap) {
         cap.textContent = sec.demo
-            ? ('Standard demo ' + sec.label.toLowerCase() + ' page \u2014 a fixed example piece, so every type slot is visible. Your own pages use these settings.')
-            : ('Live preview of ' + sec.label + ' \u2014 the real page, as the deck will build it.');
+            ? ('Standard demo ' + sec.label.toLowerCase() + ' page: a fixed example piece, so every type slot is visible. Your own pages use these settings.')
+            : ('Live preview of ' + sec.label + ': the real page, as the deck will build it.');
     }
     // Another tab clicked while this one is still rendering must not have its
     // result painted over the new selection when it finally resolves.
@@ -26657,7 +26657,7 @@ function _dsRunSpellCheck() {
             const label = _dsPageLabel(d);
             const list = Array.from(words).slice(0, 6);
             const extra = words.size > list.length ? (' (+' + (words.size - list.length) + ' more)') : '';
-            issues.push({ sev: 'spell', text: label + ' \u2014 possible misspelling' + (words.size > 1 ? 's' : '') + ': ' + list.join(', ') + extra, idx: i, words: Array.from(words) });
+            issues.push({ sev: 'spell', text: label + ': possible misspelling' + (words.size > 1 ? 's' : '') + ': ' + list.join(', ') + extra, idx: i, words: Array.from(words) });
         }
     });
     return issues;
@@ -26688,11 +26688,11 @@ function _dsRunPreflight() {
         const specIdx = pages.findIndex(d => d.kind === 'spec' && d.row && d.row.id === r.id);
         const gi = specIdx >= 0 ? specIdx : null;
         const piece = { kind: 'piece', label: 'Piece', rowId: r.id };
-        if (!r.artworkUrl) issues.push({ sev: 'err', text: r.id + ' \u2014 no artwork image on the dashboard', idx: gi, go: piece });
+        if (!r.artworkUrl) issues.push({ sev: 'err', text: r.id + ': no artwork image on the dashboard', idx: gi, go: piece });
         if (hasSpecs) {
-            if ((r.planX == null || r.planY == null) && !_fpTempPin(r)) issues.push({ sev: 'warn', text: r.id + ' \u2014 no floorplan pin, so its spec page has no plan crop', idx: gi });   // a moved piece has its own line (20.50)
+            if ((r.planX == null || r.planY == null) && !_fpTempPin(r)) issues.push({ sev: 'warn', text: r.id + ': no floorplan pin, so its spec page has no plan crop', idx: gi });   // a moved piece has its own line (20.50)
             const inElev = (elevations || []).some(e => e.frames && e.frames.some(f => f && f.id === r.id));
-            if (!inElev) issues.push({ sev: 'warn', text: r.id + ' \u2014 not placed in any elevation, so its spec page has no elevation thumbnail', idx: gi, go: piece });
+            if (!inElev) issues.push({ sev: 'warn', text: r.id + ': not placed in any elevation, so its spec page has no elevation thumbnail', idx: gi, go: piece });
         }
     });
     // Editable pages: empty image frames + hidden items
@@ -26703,28 +26703,28 @@ function _dsRunPreflight() {
         if (!els) return;
         const label = _dsPageLabel(d);
         const empties = els.filter(e => e && !e.hidden && (e.type || 'image') === 'image' && !e.img).length;
-        if (empties) issues.push({ sev: 'err', text: label + ' \u2014 ' + empties + ' empty image frame' + (empties > 1 ? 's' : ''), idx: i });
+        if (empties) issues.push({ sev: 'err', text: label + ': ' + empties + ' empty image frame' + (empties > 1 ? 's' : ''), idx: i });
         const hidden = els.filter(e => e && e.hidden).length;
-        if (hidden) issues.push({ sev: 'warn', text: label + ' \u2014 ' + hidden + ' hidden element' + (hidden > 1 ? 's' : '') + ' will not export', idx: i });
+        if (hidden) issues.push({ sev: 'warn', text: label + ': ' + hidden + ' hidden element' + (hidden > 1 ? 's' : '') + ' will not export', idx: i });
     });
     // Hidden annotations
     Object.keys(editorialContent.annotations || {}).forEach(k => {
         const hid = (editorialContent.annotations[k] || []).filter(a => a && a.hidden).length;
-        if (hid && idxByKey[k] != null) issues.push({ sev: 'warn', text: _dsPageLabel(pages[idxByKey[k]]) + ' \u2014 ' + hid + ' hidden annotation' + (hid > 1 ? 's' : '') + ' will not export', idx: idxByKey[k] });
+        if (hid && idxByKey[k] != null) issues.push({ sev: 'warn', text: _dsPageLabel(pages[idxByKey[k]]) + ': ' + hid + ' hidden annotation' + (hid > 1 ? 's' : '') + ' will not export', idx: idxByKey[k] });
     });
     // Floorplan pages without a plan image
     pages.forEach((d, i) => {
         if (d.kind !== 'floorplan') return;
         const lv = (typeof floorplanLevels !== 'undefined' ? floorplanLevels : [])[d.level];
-        if (lv && !lv.imageData) issues.push({ sev: 'err', text: _dsPageLabel(d) + ' \u2014 no plan image uploaded', idx: i });
+        if (lv && !lv.imageData) issues.push({ sev: 'err', text: _dsPageLabel(d) + ': no plan image uploaded', idx: i });
     });
     // Contents lines still reading as template filler (18.75): they would print as-is.
     try {
         if (pages.some(d => d && d.kind === 'layout' && _tocIsAutoPage(d.page))) {
             const m = _tocModel(pages);
             m.sections.forEach(sec => {
-                if (sec.ph && sec.divKey && idxByKey[sec.divKey] != null) issues.push({ sev: 'warn', text: 'Contents \u2014 section \u201c' + sec.title + '\u201d is still the divider\u2019s placeholder heading', idx: idxByKey[sec.divKey] });
-                sec.entries.forEach(e => { if (e.ph && idxByKey[e.keys[0]] != null) issues.push({ sev: 'warn', text: 'Contents \u2014 \u201c' + e.label + '\u201d is placeholder text or an untitled page', idx: idxByKey[e.keys[0]] }); });
+                if (sec.ph && sec.divKey && idxByKey[sec.divKey] != null) issues.push({ sev: 'warn', text: 'Contents: section \u201c' + sec.title + '\u201d is still the divider\u2019s placeholder heading', idx: idxByKey[sec.divKey] });
+                sec.entries.forEach(e => { if (e.ph && idxByKey[e.keys[0]] != null) issues.push({ sev: 'warn', text: 'Contents: \u201c' + e.label + '\u201d is placeholder text or an untitled page', idx: idxByKey[e.keys[0]] }); });
             });
         }
     } catch (e) {}
@@ -26733,7 +26733,7 @@ function _dsRunPreflight() {
         (elevations || []).forEach(e => {
             if (!e || _isCatalogueMaster(e)) return;
             _elevClashes(e).forEach(c => issues.push({ sev: 'warn',
-                text: (c.frame.id || c.frame.letter || 'A frame') + ' \u2014 covers the ' + _ctxBlockName(c.block).toLowerCase() + ' on ' + String(e.name || 'a wall') + ' (marked keep clear)',
+                text: (c.frame.id || c.frame.letter || 'A frame') + ': covers the ' + _ctxBlockName(c.block).toLowerCase() + ' on ' + String(e.name || 'a wall') + ' (marked keep clear)',
                 idx: null, wall: { kind: 'wall', elevId: _elevId(e) } }));
         });
     } catch (e) {}
@@ -26744,7 +26744,7 @@ function _dsRunPreflight() {
             const plan = _codesJoinPlan(sg.keys);
             if (!plan) return;
             const wall = String((sg.elev && sg.elev.name) || ('Wall ' + (sg.elevIdx + 1)));
-            issues.push({ sev: 'warn', text: sg.keys.join(', ') + ' \u2014 hang ' + _num1(sg.gapIn) + '" apart on ' + wall + '. One set, ' + plan.label + '?', idx: null, set: sg, setPlan: plan, wall: { kind: 'wall', elevId: _elevId(sg.elev) } });
+            issues.push({ sev: 'warn', text: sg.keys.join(', ') + ': hang ' + _num1(sg.gapIn) + '" apart on ' + wall + '. One set, ' + plan.label + '?', idx: null, set: sg, setPlan: plan, wall: { kind: 'wall', elevId: _elevId(sg.elev) } });
         });
     } catch (e) {}
     // Frame and mat samples the client rejected, or not approved by IFS (19.87).
@@ -26848,7 +26848,7 @@ function _dsShowPreflight() {
     if (!issues.length) {
         const ok = document.createElement('div');
         ok.style.cssText = 'display:flex; align-items:center; gap:10px; padding:16px 12px; border:1px solid rgba(60,160,90,0.5); background:rgba(60,160,90,0.12); border-radius:var(--r-8); font-size:var(--fs-80);';
-        ok.innerHTML = '<span style="font-size:var(--fs-105);">\u2713</span> All clear \u2014 no missing artwork, pins, plan images, empty frames, or possible spelling issues. Ready to export.';
+        ok.innerHTML = '<span style="font-size:var(--fs-105);">\u2713</span> All clear: no missing artwork, pins, plan images, empty frames, or possible spelling issues. Ready to export.';
         panel.appendChild(ok);
     } else {
         const section = (title, list, color, spellMode) => {
@@ -26927,9 +26927,9 @@ function _dsShowPreflight() {
                 panel.appendChild(row);
             });
         };
-        section('Errors \u2014 will export wrong or blank', errs, '#e05252');
-        section('Warnings \u2014 double-check these', warns, '#d9a13b');
-        section('Spelling \u2014 worth a second look', spells, 'var(--ui-active)', true);
+        section('Errors: will export wrong or blank', errs, '#e05252');
+        section('Warnings: double-check these', warns, '#d9a13b');
+        section('Spelling: worth a second look', spells, 'var(--ui-active)', true);
         if (spells.length) {
             const note = document.createElement('p'); note.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted,#999); margin:8px 0 0; line-height:1.5;';
             note.textContent = 'This checks against a compact common-word list, not a full dictionary, so it will miss some real typos and flag some real words (brand names, codes, less common terms). \u201cNot a typo\u201d remembers a word for this project so it stops flagging.';
@@ -27201,7 +27201,7 @@ function _dsToggleFav(key) {
 function _dsFavStar(key) {
     const b = document.createElement('button'); const on = _dsIsFav(key);
     b.textContent = on ? '\u2605' : '\u2606';
-    b.title = on ? 'Unpin from favourites' : 'Pin as favourite \u2014 shows in the Pages sidebar (max 4)';
+    b.title = on ? 'Unpin from favourites' : 'Pin as favourite: shows in the Pages sidebar (max 4)';
     b.style.cssText = 'width:auto; height:24px; padding:0 6px; font-size:var(--fs-80); line-height:1; cursor:pointer; background:none; border:1px solid var(--border-color); border-radius:var(--r-4); color:' + (on ? '#e5b53a' : 'var(--text-muted)') + '; margin-left:auto;';
     b.onclick = (e) => { e.stopPropagation(); _dsToggleFav(key); };
     return b;
@@ -27395,7 +27395,7 @@ function _dsSaveCurrentPageBtnInto(host) {
     b.textContent = 'Save this page as template';
     b.disabled = !ok;
     b.title = ok ? 'Add the open page\u2019s layout to the library below'
-                 : 'Open a layout or a cover / narrative page first \u2014 a spec or floorplan page has no layout to save';
+                 : 'Open a layout or a cover / narrative page first: a spec or floorplan page has no layout to save';
     if (!ok) b.style.opacity = '0.45';
     b.onclick = () => _dsSaveCurrentAsTemplate();
     host.appendChild(b);
@@ -27409,7 +27409,7 @@ function _dsRenderToolsTemplatesTab() {
     // category you're currently looking at further down.
     const header = document.createElement('div'); header.style.cssText = 'flex-shrink:0; padding:12px 12px 10px; border-bottom:1px solid var(--border-color);';
     const head = document.createElement('div'); head.style.cssText = 'margin-bottom:10px;';
-    head.innerHTML = '<div style="font-size:var(--fs-80); font-weight:800; color:var(--text-main);">Templates</div><div style="font-size:var(--fs-60); color:var(--text-muted); margin-top:2px;">Click one to preview it on the page \u2014 apply it right from there.</div>';
+    head.innerHTML = '<div style="font-size:var(--fs-80); font-weight:800; color:var(--text-main);">Templates</div><div style="font-size:var(--fs-60); color:var(--text-muted); margin-top:2px;">Click one to preview it on the page; apply it right from there.</div>';
     header.appendChild(head);
     _dsSaveCurrentPageBtnInto(header);
     const btnRow = document.createElement('div'); btnRow.style.cssText = 'display:flex; gap:4px; margin-bottom:8px;';
@@ -27698,7 +27698,7 @@ function _dsRenderTemplatesTab() {
     host.innerHTML = '';
     const wrap = document.createElement('div'); wrap.style.cssText = 'max-width:1200px; margin:0 auto; width:100%;';
     const head = document.createElement('div'); head.style.cssText = 'display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;';
-    const title = document.createElement('div'); title.innerHTML = '<div style="font-size:var(--fs-105); font-weight:800; color:var(--text-main);">Template Library</div><div style="font-size:var(--fs-70); color:var(--text-muted);">Click a thumbnail to preview it at full size, then Add to deck \u2014 no scrolling needed.</div>'; title.style.cssText = 'flex:1; min-width:200px;';
+    const title = document.createElement('div'); title.innerHTML = '<div style="font-size:var(--fs-105); font-weight:800; color:var(--text-main);">Template Library</div><div style="font-size:var(--fs-70); color:var(--text-muted);">Click a thumbnail to preview it at full size, then Add to deck, no scrolling needed.</div>'; title.style.cssText = 'flex:1; min-width:200px;';
     head.appendChild(title);
     const mkBtn = (label, fn, primary) => { const b = document.createElement('button'); b.textContent = label; b.className = primary ? 'action-btn' : 'action-btn btn-secondary'; b.style.cssText = 'width:auto; height:32px; padding:0 14px; font-size:var(--fs-70); font-weight:700;'; b.onclick = fn; return b; };
     head.appendChild(mkBtn('+ Save current page', _dsSaveCurrentAsTemplate, true));
@@ -27926,7 +27926,7 @@ function _dsRenderStylesTab() {
     wrap.appendChild(head);
     const tgt = _dsStyleTarget();
     const note = document.createElement('div'); note.style.cssText = 'font-size:var(--fs-70); margin-bottom:14px; padding:7px 10px; border-radius:var(--r-6); ' + (tgt ? 'background:rgba(26,127,55,0.12); color:#1a7f37;' : 'background:var(--bg-input); color:var(--text-muted);');
-    note.textContent = tgt ? 'A text box is selected — Apply/Shuffle will style it live.' : 'No text box selected. Pick one on a page (Pages tab) to apply styles to it.';
+    note.textContent = tgt ? 'A text box is selected: Apply/Shuffle will style it live.' : 'No text box selected. Pick one on a page (Pages tab) to apply styles to it.';
     wrap.appendChild(note);
     _dsStyleGroups().forEach(group => {
         const styles = _dsTextStyles().filter(s => s.group === group);
@@ -28189,15 +28189,15 @@ function _dsPageMovable(desc) {
 }
 function _dsPageLockNote(desc) {
     if (!desc || _dsPageMovable(desc)) return '';
-    if (desc.kind === 'layout' && desc.page && desc.page._tocPartOf) return 'The contents continued \u2014 it follows the first Contents page and goes away when the contents fits on one.';
+    if (desc.kind === 'layout' && desc.page && desc.page._tocPartOf) return 'The contents continued: it follows the first Contents page and goes away when the contents fits on one.';
     if (desc.kind === 'fixed' || desc.kind === 'card') {
         return 'The cover is always the first page. Switch pages on or off under Project, Include pages.';
     }
     if (desc.kind === 'floorplan' || desc.kind === 'planDetail') {
-        return 'Ordered with the plans — change Floorplan order under Project (or pick Manual to sequence them yourself).';
+        return 'Ordered with the plans: change Floorplan order under Project (or pick Manual to sequence them yourself).';
     }
     if (desc.kind === 'spec') {
-        return 'Generated from the artwork — it follows Floorplan order and the presentation layout.';
+        return 'Generated from the artwork: it follows Floorplan order and the presentation layout.';
     }
     return 'This page cannot be moved.';
 }
@@ -28369,7 +28369,7 @@ function _dsResetLayoutOrder() {
     const arr = (editorialContent.layoutPages || []);
     const hand = arr.filter(_dsPageHandPlaced);
     const n = _dsHandPlacedCount();
-    if (!n) { _toast('Nothing to reset', 'No pages have been moved by hand — they are all still where their template puts them.'); return; }
+    if (!n) { _toast('Nothing to reset', 'No pages have been moved by hand: they are all still where their template puts them.'); return; }
     _confirmDestroy({
         title: 'Put ' + n + ' hand-placed page' + (n === 1 ? '' : 's') + ' back in the default order?',
         body: 'Pages you moved by hand go back to where their template puts them, and standard pages (Process + Timeline, Frame Recommendations…) to their usual place.',
@@ -28551,7 +28551,7 @@ function _dsRenderRail() {
         if (handPlaced) {
             const rst = document.createElement('button');
             rst.textContent = '↺ Reset page order (' + handPlaced + ')';
-            rst.title = 'Put every hand-placed page back where its template puts it, and moved standard pages back in their usual place. Generated pages are unaffected — they were never moved.';
+            rst.title = 'Put every hand-placed page back where its template puts it, and moved standard pages back in their usual place. Generated pages are unaffected: they were never moved.';
             rst.style.cssText = 'width:100%; height:22px; margin-top:5px; font-size:var(--fs-60); background:var(--bg-input);'
                 + ' color:var(--text-muted); border:1px solid var(--border-color); border-radius:var(--r-4); cursor:pointer;';
             rst.onclick = () => _dsResetLayoutOrder();
@@ -28645,7 +28645,7 @@ function _dsRenderRail() {
             const _pnLast = _dsPrintedStarts().reduce((m, r) => Math.max(m, r.start + Math.max(1, r.span) - 1), 0);
             num.type = 'number'; num.min = '1'; num.max = String(_pnLast || _dsPages.length);
             num.value = String(_pnMe);
-            num.title = 'Move this page \u2014 type a page number and press Enter.';
+            num.title = 'Move this page: type a page number and press Enter.';
             num.className = 'ds-pagenum';
             num.style.cssText = 'position:absolute; right:2px; top:' + Math.round(th / 2 - 8) + 'px; width:22px;'
                 + ' height:16px; padding:0; text-align:center; z-index:7; font-size:var(--fs-60); font-weight:700;'
@@ -30039,13 +30039,13 @@ function _dsSyncToolbar() {
     // On a phone the toolbar is ONE row: the selection actions take the page arrows' place (19.33).
     document.documentElement.classList.toggle('phone-ds-sel', _anySel);
     const hint = document.getElementById('dsSelHint');
-    if (hint) hint.textContent = mbEl ? (mbType === 'text' ? 'Text \u2014 font, size & colour at left \u00b7 double-click to edit' : 'Element \u2014 drag to move, corner to resize, layer & delete at left')
+    if (hint) hint.textContent = mbEl ? (mbType === 'text' ? 'Text: font, size & colour at left \u00b7 double-click to edit' : 'Element: drag to move, corner to resize, layer & delete at left')
         : !selected ? 'Select a box to style it \u00b7 double-click to edit \u00b7 drag to move'
-        : isText ? 'Text box \u2014 double-click to type, drag corner to scale'
-        : isArrow ? 'Arrow \u2014 drag it to move, drag an end to re-aim'
-        : isMock ? 'Mockup \u2014 drag to move, corner to resize, double-click to swap artwork'
-        : isShape ? 'Shape \u2014 colour or image fill, drop shadow, drag to move, corner to resize'
-        : 'Image \u2014 drag to move, corner to resize';
+        : isText ? 'Text box: double-click to type, drag corner to scale'
+        : isArrow ? 'Arrow: drag it to move, drag an end to re-aim'
+        : isMock ? 'Mockup: drag to move, corner to resize, double-click to swap artwork'
+        : isShape ? 'Shape: colour or image fill, drop shadow, drag to move, corner to resize'
+        : 'Image: drag to move, corner to resize';
     const setEnabled = (id, on) => { const e = document.getElementById(id); if (e) { e.style.opacity = on ? '1' : '0.35'; e.style.pointerEvents = on ? 'auto' : 'none'; } };
     setEnabled('dsAnnBold', isText); setEnabled('dsAnnItalic', isText); setEnabled('dsAnnAlignBtn', isText); setEnabled('dsAnnWeight', isText); setEnabled('dsAnnOutline', isText);
     setEnabled('dsAnnFront', selected || !!mbEl); setEnabled('dsAnnBack', selected || !!mbEl);
@@ -31222,7 +31222,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
         const fitBoxR = subRow();
         const fbB = document.createElement('button'); fbB.className = 'action-btn btn-secondary';
         fbB.textContent = 'Fit box to image'; fbB.style.cssText = 'flex:1; height:22px; font-size:var(--fs-60);';
-        fbB.title = 'Reshape the box to the image\u2019s own proportions \u2014 keeps the width, moves the height';
+        fbB.title = 'Reshape the box to the image\u2019s own proportions: keeps the width, moves the height';
         fbB.onclick = () => { if (_dsShapeFitToImage(a)) { a.lockRatio = parseFloat(a.aspect); refresh(); } };
         fitBoxR.appendChild(fbB);
         const lkW = document.createElement('label');
@@ -31248,7 +31248,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
         // out by hand even if the clipboard is refused, and so Copy has something to
         // select. Same string _dsResolveCaptionText prints, from _dsImageCode, or the
         // panel and the page would disagree about what the code is.
-        const cdR = sec('Code', 'The image code — the file this box was filled from, without its extension');
+        const cdR = sec('Code', 'The image code: the file this box was filled from, without its extension');
         const code = _dsImageCode(a);
         if (code) {
             const ci = document.createElement('input'); ci.type = 'text'; ci.readOnly = true; ci.value = code;
@@ -31281,7 +31281,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
             // Images placed before the name was recorded have nothing to show, and
             // nothing to recover it from. Say so rather than showing an empty field.
             const nn = document.createElement('div');
-            nn.textContent = 'No file name on record — re-upload the image to capture it.';
+            nn.textContent = 'No file name on record: re-upload the image to capture it.';
             nn.style.cssText = 'flex:1 1 auto; font-size:var(--fs-55); color:var(--text-muted); line-height:1.35;';
             cdR.appendChild(nn);
         }
@@ -31316,7 +31316,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
         fillIn.onchange = () => { a.fill = fillIn.value; refresh(); };
         fr.appendChild(fillIn);
         const tB = document.createElement('button'); tB.className = 'action-btn btn-secondary'; tB.textContent = a.fill === 'none' ? 'Fill: transparent' : 'Make transparent';
-        tB.title = 'Transparent fill \u2014 e.g. a red outline circling something on an image';
+        tB.title = 'Transparent fill: e.g. a red outline circling something on an image';
         tB.style.cssText = 'flex:1; height:22px; font-size:var(--fs-55);' + (a.fill === 'none' ? ' border-color:var(--ui-active); color:var(--ui-active);' : '');
         tB.onclick = () => { _dsSelKey = key; _dsSelIdx = i; _dsShapeToggleFill(); pop.remove(); };
         fr.appendChild(tB);
@@ -31337,7 +31337,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
         // the same weight on the next page — what the weight actually IS — was the one
         // thing it would not tell you.
         const wIn = document.createElement('input'); wIn.type = 'number'; wIn.min = '0.25'; wIn.max = '20'; wIn.step = '0.25'; wIn.value = curW;
-        wIn.title = 'Stroke weight in points \u2014 type it to match another shape exactly';
+        wIn.title = 'Stroke weight in points: type it to match another shape exactly';
         wIn.style.cssText = 'width:48px; height:22px; text-align:center; font-size:var(--fs-65); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4); padding:0 2px;';
         const commitW = () => { const n = parseFloat(wIn.value); if (!isNaN(n)) setW(n); else wIn.value = curW; };
         wIn.onchange = commitW; wIn.onkeydown = (ev) => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); commitW(); } };
@@ -31373,7 +31373,7 @@ function _dsOpenGearPopup(key, i, cx, cy) {
     }
     // Caption.
     const cr1 = sec('Caption', 'Printed under the box');
-    const capB = document.createElement('button'); capB.className = 'action-btn btn-secondary'; capB.textContent = a.showCaption ? 'Caption: on' : 'Caption: off'; capB.title = 'Print a caption under this box — the image code, or your own text';
+    const capB = document.createElement('button'); capB.className = 'action-btn btn-secondary'; capB.textContent = a.showCaption ? 'Caption: on' : 'Caption: off'; capB.title = 'Print a caption under this box: the image code, or your own text';
     capB.style.cssText = 'flex:1; height:22px; font-size:var(--fs-60);' + (a.showCaption ? ' border-color:var(--ui-active); color:var(--ui-active);' : '');
     capB.onclick = () => { _dsSelKey = key; _dsSelIdx = i; _dsToggleAnnCaption(); refresh(); };
     cr1.appendChild(capB);
@@ -31384,13 +31384,13 @@ function _dsOpenGearPopup(key, i, cx, cy) {
         // spec pages. Available on shapes with an image fill too, not just
         // the plain image-placeholder type — disabled until a file with a
         // known name has actually been uploaded into this box.
-        const csr = sec('Source', 'What the caption says — your own text, or the image code');
+        const csr = sec('Source', 'What the caption says: your own text, or the image code');
         [['text', 'Custom text'], ['filename', 'Code']].forEach(([v, l]) => {
             const b = document.createElement('button'); b.className = 'action-btn btn-secondary'; b.textContent = l;
             const on = (a.capSource || 'text') === v;
             const disabled = (v === 'filename' && !a.fileName);
             b.style.cssText = 'flex:1; height:22px; font-size:var(--fs-55);' + (on ? ' border-color:var(--ui-active); color:var(--ui-active);' : '') + (disabled ? ' opacity:0.4; cursor:not-allowed;' : '');
-            b.disabled = disabled; if (disabled) b.title = 'No file name on record for this image \u2014 re-upload it to use this option';
+            b.disabled = disabled; if (disabled) b.title = 'No file name on record for this image: re-upload it to use this option';
             b.onclick = () => { a.capSource = v; refresh(); };
             csr.appendChild(b);
         });
@@ -31483,7 +31483,7 @@ function _dsCopyFallback(text, inputEl, done) {
         if (tmp) tmp.remove();
         if (ok) { done(); return; }
     } catch (e) { if (tmp) { try { tmp.remove(); } catch (e2) {} } }
-    try { _toast('Copy blocked', 'The code is selected — press Ctrl+C to copy it.'); } catch (e) {}
+    try { _toast('Copy blocked', 'The code is selected: press Ctrl+C to copy it.'); } catch (e) {}
 }
 function _dsAnnCaptionInto(page, box, a, key, i, w, hh) {
     if (!a.showCaption) return;
@@ -31501,7 +31501,7 @@ function _dsAnnCaptionInto(page, box, a, key, i, w, hh) {
     const capBase = a.capPt > 0 ? Math.max(5, a.capPt / 540 * hh) : Math.max(8, 0.0165 * hh);
     const capPx = byFile ? _capCodeFitPx(cap.textContent, capBase, bw, fam) : capBase;
     cap.style.cssText = 'position:absolute; left:' + ((a.x || 0) * w) + 'px; top:' + ((a.y || 0) * hh + bh + 4) + 'px; width:' + bw + 'px; text-align:' + align + '; font-size:' + capPx + 'px; font-style:italic;' + (byFile ? ' white-space:nowrap; display:flex; justify-content:' + (align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center') + ';' : '') + ' color:' + _dsDisplayInk('#8a8a8a', key) + '; font-family:' + fam + '; cursor:' + (byFile ? 'default' : 'text') + '; z-index:20;' + (byFile ? 'font-kerning:none;' : ' white-space:pre-wrap;font-kerning:none;');
-    cap.title = byFile ? 'Caption follows the image\u2019s file name \u2014 change it in the gear popup\u2019s Caption section' : 'Double-click to edit the caption';
+    cap.title = byFile ? 'Caption follows the image\u2019s file name: change it in the gear popup\u2019s Caption section' : 'Double-click to edit the caption';
     if (byFile) { page.appendChild(cap); return; }
     cap.ondblclick = (e) => {
         e.preventDefault(); e.stopPropagation();
@@ -31527,7 +31527,7 @@ function _dsImgZoomPill(box, opts) {
     zWrap.style.cssText = 'position:absolute; display:flex; gap:3px; z-index:24; align-items:center;';
     const mk = (label, delta) => {
         const b = document.createElement('button'); b.textContent = label;
-        b.title = (delta > 0 ? 'Zoom in' : 'Zoom out') + ' \u2014 you can also scroll on the box';
+        b.title = (delta > 0 ? 'Zoom in' : 'Zoom out') + '; you can also scroll on the box';
         b.style.cssText = 'width:20px; height:20px; padding:0; font-size:12px; line-height:1; border-radius:50%; border:1px solid var(--selected); background:#fff; color:var(--selected); cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.25);';
         b.onmousedown = (e) => { e.preventDefault(); e.stopPropagation(); };
         b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); const cur = opts.get(); const nz = _dsZoomRound(Math.max(opts.min, Math.min(opts.max, cur + delta * (e.shiftKey ? 5 : 1)))); if (nz !== cur) opts.set(nz); };
@@ -31540,7 +31540,7 @@ function _dsImgZoomPill(box, opts) {
     const zLbl = document.createElement('input');
     zLbl.type = 'text';
     zLbl.value = opts.get().toFixed(1);
-    zLbl.title = 'Zoom \u2014 type a value, or scroll on the image';
+    zLbl.title = 'Zoom: type a value, or scroll on the image';
     zLbl.style.cssText = 'font-size:10px; color:#fff; background:var(--selected); border:none; border-radius:var(--r-8); padding:2px 0; width:34px; text-align:center; font-family:inherit;';
     zLbl.onmousedown = (e) => { e.stopPropagation(); };
     zLbl.onclick = (e) => { e.stopPropagation(); zLbl.select(); };
@@ -31695,15 +31695,15 @@ function _dsTypeSection(title, getStyle, apply, hint, opts) {
     h.style.cssText = 'flex:0 0 46px; font-size:var(--fs-60); font-weight:700; color:var(--text-main); text-transform:uppercase; letter-spacing:0.2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
     row.appendChild(h);
     const fsel = _fillFontSelect(document.createElement('select'), st.font);
-    fsel.title = (hint || title) + ' \u2014 typeface';
+    fsel.title = (hint || title) + ': typeface';
     fsel.style.cssText = 'flex:1 1 auto; min-width:0; height:24px; font-size:var(--fs-60); padding:0 4px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
     fsel.onchange = () => apply('font', fsel.value);
     const sin = document.createElement('input'); sin.type = 'number'; sin.min = '6'; sin.max = '60'; sin.value = st.size;
-    sin.title = (hint || title) + ' \u2014 size in points';
+    sin.title = (hint || title) + ': size in points';
     sin.style.cssText = 'flex:0 0 38px; width:38px; height:24px; text-align:center; font-size:var(--fs-60); padding:0 2px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
     sin.onchange = () => { let v = parseFloat(sin.value); if (isNaN(v)) v = 16; v = Math.max(6, Math.min(60, v)); apply('size', v); };
     const cin = document.createElement('input'); cin.type = 'color'; cin.value = st.color || '#222222';
-    cin.title = (hint || title) + ' \u2014 colour';
+    cin.title = (hint || title) + ': colour';
     cin.style.cssText = 'flex:0 0 auto;';
     cin.oninput = () => apply('color', cin.value);
     // opts.inkInline — the panel is showing the strip itself, so the dot is left
@@ -31737,17 +31737,17 @@ function _dsTypeDefaultsInto(host) {
     };
     host.appendChild(_dsTypeSection('Titles', _titleStyle, (k, v) => { editorialContent.titleStyle = Object.assign({}, _titleStyle(), { [k]: v }); save(); }, 'Page titles'));
     host.appendChild(_dsTypeSection('Sub', _subtitleStyle, (k, v) => { editorialContent.subtitleStyle = Object.assign({}, _subtitleStyle(), { [k]: v }); save(); }, 'Page subheadings'));
-    host.appendChild(_dsTypeSection('Body', _paragraphStyle, (k, v) => { editorialContent.paragraphStyle = Object.assign({}, _paragraphStyle(), { [k]: v }); save(); }, 'Paragraphs \u2014 applies to new text boxes you add'));
+    host.appendChild(_dsTypeSection('Body', _paragraphStyle, (k, v) => { editorialContent.paragraphStyle = Object.assign({}, _paragraphStyle(), { [k]: v }); save(); }, 'Paragraphs: applies to new text boxes you add'));
     host.appendChild(_dsTypeSection('Caption', _specCodeStyle, (k, v) => { editorialContent.specCodeStyle = Object.assign({}, _specCodeStyle(), { [k]: v }); save(); }, 'Captions and image codes'));
     // Spec text is a font choice only: the Application / Frame Size / Frame Code list
     // carries its own fixed size and colour.
     const sfWrap = document.createElement('div'); sfWrap.style.cssText = 'display:flex; gap:5px; align-items:center; margin-bottom:5px;';
     const sfH = document.createElement('div'); sfH.textContent = 'Spec';
-    sfH.title = 'Spec text \u2014 the Application / Frame Size / Frame Code list. Its size and colour are fixed by the layout.';
+    sfH.title = 'Spec text: the Application / Frame Size / Frame Code list. Its size and colour are fixed by the layout.';
     sfH.style.cssText = 'flex:0 0 46px; font-size:var(--fs-60); font-weight:700; color:var(--text-main); text-transform:uppercase; letter-spacing:0.2px;';
     sfWrap.appendChild(sfH);
     const sfSel = _fillFontSelect(document.createElement('select'), _specFont(), 'serif');
-    sfSel.title = 'Spec text \u2014 typeface';
+    sfSel.title = 'Spec text: typeface';
     sfSel.style.cssText = 'flex:1 1 auto; min-width:0; height:24px; font-size:var(--fs-60); padding:0 4px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
     sfSel.onchange = () => { editorialContent.specFont = sfSel.value; save(); };
     sfWrap.appendChild(sfSel);
@@ -31900,7 +31900,7 @@ function _dsOpenTextGearPopup(target, cx, cy) {
     const str = row();
     [['bold', 'B', 'font-weight:800;'], ['italic', 'I', 'font-style:italic;'], ['outline', 'O', 'font-weight:800; -webkit-text-stroke:1px currentColor;']].forEach(([f, l, css]) => {
         const b = document.createElement('button'); b.className = 'action-btn btn-secondary'; b.textContent = l;
-        b.title = { bold: 'Bold', italic: 'Italic', outline: 'Outlined \u2014 stroke only, no fill' }[f] || l;
+        b.title = { bold: 'Bold', italic: 'Italic', outline: 'Outlined: stroke only, no fill' }[f] || l;
         b.style.cssText = 'width:26px; height:22px; min-width:26px; padding:0; ' + css + (a[f] ? ' border-color:var(--ui-active); color:var(--ui-active);' : '');
         b.onclick = () => {
             if (f === 'outline') { a[f] = !a[f]; if (typeof scheduleAutosave === 'function') scheduleAutosave(); refresh(); return; }
@@ -31981,7 +31981,7 @@ function _dsOpenTextGearPopup(target, cx, cy) {
     // Distinct id from the right-panel version (used on layout/template
     // pages) so the two never collide if both happen to be in the DOM.
     try { _paneStyles.appendChild(_dsDockedStylesSection(3, '_dsDockedStylesPopup')); } catch (e) {}
-    _paneText.appendChild(_dsHowToDot('Double-click the box to edit its text. Drag a corner to resize \u2014 the text re-wraps and the size stays.'));
+    _paneText.appendChild(_dsHowToDot('Double-click the box to edit its text. Drag a corner to resize: the text re-wraps and the size stays.'));
     document.body.appendChild(pop);
     _dsClampPopup(pop);   // measured, now that the popup has a real height
     try { _mbUpdateToolbar(); } catch (e) {}
@@ -32925,7 +32925,7 @@ function _dsTitleHandles(page, desc, w, hh) {
         const box = document.createElement('div');
         box.className = '_dsTitleHandle';
         box.dataset.titleHandle = which;
-        box.title = label + ' — click to set the typeface and size';
+        box.title = label + ': click to set the typeface and size';
         box.style.cssText = 'position:absolute; left:' + (B.x * sx) + 'px; top:' + top + 'px; width:' + ((B.right - B.x) * sx) + 'px; height:' + h + 'px;'
             + ' cursor:pointer; box-sizing:border-box; border-radius:var(--r-2);'
             + ' border:1px ' + (sel ? 'solid var(--selected)' : 'dashed transparent') + ';';
@@ -33009,7 +33009,7 @@ function _dsOpenTitleTypePopup(anchorRect, key, which) {
         const getStyle = () => (_dsTitleTypeScope === 'page') ? ((which === 'sub') ? _subtitleStyleFor(key) : _titleStyleFor(key)) : readDeck();
         body.appendChild(_dsTypeSection(which === 'sub' ? 'Sub' : 'Title', getStyle,
             (k2, v) => { _setPageTypeStyle(key, which, k2, v, _dsTitleTypeScope); paint(); },
-            (which === 'sub' ? 'Page subheading' : 'Page heading') + ' — ' + (_dsTitleTypeScope === 'page' ? 'this page only' : 'every automated page'),
+            (which === 'sub' ? 'Page subheading' : 'Page heading') + ': ' + (_dsTitleTypeScope === 'page' ? 'this page only' : 'every automated page'),
             { inkInline: true }));
         // The inks sit BETWEEN the row they change and the scope buttons that
         // decide who the change reaches, which is the order the decision is made
@@ -33021,7 +33021,7 @@ function _dsOpenTitleTypePopup(anchorRect, key, which) {
         lbl.style.cssText = 'font-size:var(--fs-55); font-weight:700; letter-spacing:0.4px; color:var(--text-muted); margin:8px 0 3px;';
         body.appendChild(lbl);
         _dsSegRowInto(body, [
-            ['deck', 'Whole deck', 'Set the house style — every automated page follows it'],
+            ['deck', 'Whole deck', 'Set the house style: every automated page follows it'],
             ['page', 'Just this page', 'An exception on this page only; every other page keeps the deck style']
         ], _dsTitleTypeScope, (v) => { _dsTitleTypeScope = v; paint(); });
         if (_pageTypeOv(key, which)) {
@@ -34051,7 +34051,7 @@ function _dsThemeControlInto(t, key, desc) {
         return body;
     };
 
-    const textBody = group('Text', 'Light pages take dark type; Dark pages take white type. This does not set the page colour \u2014 Background does.');
+    const textBody = group('Text', 'Light pages take dark type; Dark pages take white type. This does not set the page colour: Background does.');
     const modes = document.createElement('div');
     modes.style.cssText = 'display:flex; gap:4px;';
     // Deliberately NOT .frame-tab here, which is the app's tab strip and paints its
@@ -34072,7 +34072,7 @@ function _dsThemeControlInto(t, key, desc) {
     });
     textBody.appendChild(modes);
 
-    const bgBody = group('Background', 'A flat colour, a gradient, or an image. The x sits on the outermost one \u2014 take it off to see what is underneath. Clearing the colour returns the page to the Text theme: white on Light, black on Dark.');
+    const bgBody = group('Background', 'A flat colour, a gradient, or an image. The x sits on the outermost one: take it off to see what is underneath. Clearing the colour returns the page to the Text theme: white on Light, black on Dark.');
 
     // TOGGLING IS NON-DESTRUCTIVE. Each icon selects which layer is showing; the
     // settings for the other two stay on the page, so trying a background image and
@@ -34085,7 +34085,7 @@ function _dsThemeControlInto(t, key, desc) {
     const setMode = (m) => { th.bgMode = m; refresh(); };
 
     const cWrap = dot(th.bg, (th.mode === 'dark' ? '#000000' : '#ffffff'),
-        'Background colour' + (mode === 'colour' ? ' \u2014 showing' : ' \u2014 click the swatch to set it, then this layer shows'),
+        'Background colour' + (mode === 'colour' ? ': showing' : ': click the swatch to set it, then this layer shows'),
         (v) => {
             th.bg = v;
             // Picking a colour selects the flat layer, which is what you just asked for;
@@ -34151,7 +34151,7 @@ function _dsThemeControlInto(t, key, desc) {
     };
     const iOn = (mode === 'image');
     const iWrap = iconBtn(_dsImageIconSVG(), iOn,
-        iOn ? 'Image is showing \u2014 click to replace it' : (hasImg ? 'Show the image you added' : 'Fill the page with an image'),
+        iOn ? 'Image is showing: click to replace it' : (hasImg ? 'Show the image you added' : 'Fill the page with an image'),
         () => { if (iOn || !hasImg) file.click(); else setMode('image'); });
     if (iOn) {
         _dsClearBadge(iWrap, 'Delete this image', () => {
@@ -34220,7 +34220,7 @@ function _dsThemeControlInto(t, key, desc) {
             const gT = document.createElement('button');
             gT.className = 'action-btn btn-secondary';
             gT.innerHTML = _dsGradIconSVG();
-            gT.title = tGrad ? 'Back to an even tint' : 'Fade the tint across the image \u2014 set the far end to 0% to fade it out completely';
+            gT.title = tGrad ? 'Back to an even tint' : 'Fade the tint across the image: set the far end to 0% to fade it out completely';
             gT.style.cssText = 'flex:0 0 auto; width:24px; min-width:24px; height:22px; padding:0; display:inline-flex; align-items:center; justify-content:center;'
                 + (tGrad ? ' border-color:var(--ui-active); color:var(--ui-active); opacity:1;' : ' opacity:0.5;');
             gT.onmouseenter = () => { if (!tGrad) gT.style.opacity = '0.85'; };
@@ -34252,7 +34252,7 @@ function _dsThemeControlInto(t, key, desc) {
             // whole point of the far stop, and 'transparent' is what 0 means.
             t2Row.appendChild(opacity(() => {
                 const v = parseFloat(th.tintA2); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
-            }, (v) => { th.tintA2 = v; }, 0, 'Opacity at the far end \u2014 0% is fully transparent'));
+            }, (v) => { th.tintA2 = v; }, 0, 'Opacity at the far end: 0% is fully transparent'));
             const aI = document.createElement('span');
             aI.innerHTML = _dsAngleIconSVG();
             aI.title = 'Direction the tint fades, in degrees: 0 points up, 90 right, 180 down.';
@@ -34359,7 +34359,7 @@ function _dsThumbRender(desc, thumb) { _dsThumbObserve(thumb, desc); }
 // glance which previews are trustworthy \u2014 especially useful while testing
 // different templates page by page.
 function _dsThumbBadgeHTML() {
-    return '<span class="_dsThumbBadge" title="Real preview \u2014 matches the export" style="position:absolute; top:3px; right:3px; width:13px; height:13px; border-radius:50%; background:#2ecc71; color:#fff; font-size:8px; line-height:13px; text-align:center; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,0.35); pointer-events:none;">\u2713</span>';
+    return '<span class="_dsThumbBadge" title="Real preview: matches the export" style="position:absolute; top:3px; right:3px; width:13px; height:13px; border-radius:50%; background:#2ecc71; color:#fff; font-size:8px; line-height:13px; text-align:center; font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,0.35); pointer-events:none;">\u2713</span>';
 }
 // Real HTML/CSS render for layout + fixed (element-bearing) pages' rail
 // thumbnails, instead of routing them through the canvas raster path
@@ -34600,7 +34600,7 @@ function _dsUpdateThumbProgress() {
     if (_dsPrimeStep) {
         const p = _dsPrimeStep, pct = Math.round(p.n / p.total * 100);
         el.style.display = 'flex';
-        el.innerHTML = '<span style="display:flex; gap:6px;"><span>Updating elevations \u2014 ' + Math.min(p.n + 1, p.total) + ' of ' + p.total + '</span>' + stop + '</span>' + bar(pct);
+        el.innerHTML = '<span style="display:flex; gap:6px;"><span>Updating elevations: ' + Math.min(p.n + 1, p.total) + ' of ' + p.total + '</span>' + stop + '</span>' + bar(pct);
         wire(); return;
     }
     const remaining = _thumbQueue.length + (_thumbBusy ? 1 : 0);
@@ -34609,14 +34609,14 @@ function _dsUpdateThumbProgress() {
     const done = total - remaining;
     const pct = Math.round(done / total * 100);
     el.style.display = 'flex';
-    el.innerHTML = '<span style="display:flex; gap:6px;"><span>Updating previews \u2014 ' + done + ' of ' + total + '</span>' + stop + '</span>' + bar(pct);
+    el.innerHTML = '<span style="display:flex; gap:6px;"><span>Updating previews: ' + done + ' of ' + total + '</span>' + stop + '</span>' + bar(pct);
     wire();
 }
 function _dsShowPreviewModal(url, title) {
     let m = document.getElementById('_dsPreviewModal'); if (m) m.remove();
     m = document.createElement('div'); m.id = '_dsPreviewModal';
     m.style.cssText = 'position:fixed; inset:0; z-index:100002; background:rgba(10,10,12,0.88); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; gap:14px;';
-    const cap = document.createElement('div'); cap.textContent = (title || 'Page') + ' \u2014 exact export preview'; cap.style.cssText = 'color:#fff; font-size:var(--fs-80);';
+    const cap = document.createElement('div'); cap.textContent = (title || 'Page') + ': exact export preview'; cap.style.cssText = 'color:#fff; font-size:var(--fs-80);';
     const img = document.createElement('img'); img.src = url; img.style.cssText = 'max-width:92vw; max-height:78vh; box-shadow:0 12px 48px rgba(0,0,0,0.6); border-radius:var(--r-4); background:#fff;';
     const close = document.createElement('button'); close.textContent = 'Close'; close.className = 'action-btn'; close.style.cssText = 'padding:8px 20px;'; close.onclick = () => m.remove();
     m.appendChild(cap); m.appendChild(img); m.appendChild(close);
@@ -34630,7 +34630,7 @@ async function _dsBuildPage(silent) {
     if (!desc) return;
     if (desc.kind === 'spec') {
         const _bt = desc._specTpl || _specTplResolve(desc._ovKey || (desc.row && desc.row.id) || '');
-        if (SPEC_TEMPLATES[_bt] && SPEC_TEMPLATES[_bt].freeform) { if (!silent) _toast('Custom layout', 'Custom pages already show an exact live preview \u2014 what you place is what exports.'); return; }
+        if (SPEC_TEMPLATES[_bt] && SPEC_TEMPLATES[_bt].freeform) { if (!silent) _toast('Custom layout', 'Custom pages already show an exact live preview: what you place is what exports.'); return; }
     }
     const key = _deckPageKey(desc);
     // A batch capture already owns the view. Rendering now would draw the
@@ -34754,7 +34754,7 @@ function _dsManualSection(desc) {
     } else {
         const hint = document.createElement('p');
         hint.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin:6px 0 0; line-height:1.4;';
-        hint.textContent = 'Pick another piece to place it on this page as a diptych/triptych — regardless of how they\u2019re coded.';
+        hint.textContent = 'Pick another piece to place it on this page as a diptych/triptych, regardless of how they\u2019re coded.';
         wrap.appendChild(hint);
     }
     return wrap;
@@ -34796,7 +34796,7 @@ function _dsStatusSection(desc) {
         grid.appendChild(b);
     });
     wrap.appendChild(grid);
-    if (!same) { const m = document.createElement('div'); m.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin-top:6px;'; m.textContent = 'Pieces on this page have mixed statuses — choose one to set them all.'; wrap.appendChild(m); }
+    if (!same) { const m = document.createElement('div'); m.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin-top:6px;'; m.textContent = 'Pieces on this page have mixed statuses: choose one to set them all.'; wrap.appendChild(m); }
     return wrap;
 }
 function _dsCustomSection(desc) {
@@ -34994,10 +34994,10 @@ function _dsSyncBuildBtn() {
     if (_dsPreviewQueued && isSpec) {
         b.style.background = 'var(--warn)'; b.style.color = '#fff'; b.title = 'Updating preview\u2026'; b.innerHTML = _dsEyeSVG;
     } else if (stale) {
-        b.style.background = '#e6b400'; b.style.color = '#fff'; b.title = 'This page changed \u2014 click to update the preview'; b.innerHTML = _dsRefreshSVG;
+        b.style.background = '#e6b400'; b.style.color = '#fff'; b.title = 'This page changed: click to update the preview'; b.innerHTML = _dsRefreshSVG;
     } else {
         b.style.background = built ? '#1a7f37' : ''; b.style.color = built ? '#fff' : '';
-        b.title = built ? 'Preview is up to date \u2014 click to refresh anyway' : 'Preview \u2014 render an exact preview of how this page exports';
+        b.title = built ? 'Preview is up to date: click to refresh anyway' : 'Preview: render an exact preview of how this page exports';
         b.innerHTML = _dsEyeSVG;
     }
 }
@@ -35047,7 +35047,7 @@ function _dsRenderCenter() {
     if (_dsInTemplateLibraryMode && !_dsTemplateEditSession) {
         const msg = document.createElement('div');
         msg.style.cssText = 'color:var(--text-muted); font-size:var(--fs-80); text-align:center; max-width:340px;';
-        msg.innerHTML = 'Select a template from the library on the left \u2014 or create a new one \u2014 to start editing it here.';
+        msg.innerHTML = 'Select a template from the library on the left (or create a new one) to start editing it here.';
         c.appendChild(msg);
         return;
     }
@@ -36742,7 +36742,7 @@ function _dsFillDockedStyles(wrap, cols) {
     const tgt = _dsStyleTarget();
     const status = document.createElement('div');
     status.style.cssText = 'font-size:var(--fs-60); color:' + (tgt ? 'var(--ui-active)' : 'var(--text-muted)') + '; margin-bottom:6px;';
-    status.textContent = tgt ? 'Applying to selected text \u2014 click styles to try them' : 'Select a text box on the page to style it';
+    status.textContent = tgt ? 'Applying to selected text: click styles to try them' : 'Select a text box on the page to style it';
     wrap.appendChild(status);
     // Ink mode: Auto follows the page theme (black on light pages, white on
     // dark) so text can't vanish into a matching background; Dark/Light force
@@ -36774,7 +36774,7 @@ function _dsFillDockedStyles(wrap, cols) {
             // Every button in these popups carries a hover helper. A named style's
             // button shows its name in its own face, which says what it LOOKS like but
             // not what it is for or what applying it will do.
-            b.title = 'Apply "' + s.name + '"  ·  ' + (s.group || 'Style') + '  ·  ' + Math.round((s.size || 0.03) * 1080) + 'pt ' + _styleColorName(s.color) + (tgt ? '' : '  —  select a text box first');
+            b.title = 'Apply "' + s.name + '"  ·  ' + (s.group || 'Style') + '  ·  ' + Math.round((s.size || 0.03) * 1080) + 'pt ' + _styleColorName(s.color) + (tgt ? '' : ' (select a text box first)');
             const on = curId === s.id;
             b.style.cssText = 'display:flex; align-items:center; gap:6px; width:100%; text-align:left; margin-bottom:2px; padding:4px 7px; border-radius:var(--r-4); cursor:pointer; border:1px solid ' + (on ? 'var(--ui-active)' : 'transparent') + '; background:' + (on ? 'color-mix(in srgb, var(--ui-active) 18%, transparent)' : 'transparent') + '; color:var(--text-main); font-size:var(--fs-70);';
             // Colour chip + name (e.g. Black / White / #hex) so a style's ink is
@@ -36792,7 +36792,7 @@ function _dsFillDockedStyles(wrap, cols) {
     wrap.appendChild(list);
     const edit = document.createElement('button'); edit.textContent = 'Edit styles\u2026'; edit.className = 'action-btn btn-secondary';
     edit.style.cssText = 'width:100%; height:22px; font-size:var(--fs-60); margin-top:5px;';
-    edit.title = 'Open the style editor (add, rename, recolour styles \u2014 edits apply everywhere the style is used)';
+    edit.title = 'Open the style editor (add, rename, recolour styles; edits apply everywhere the style is used)';
     edit.onclick = () => _dsTab('styles');
     wrap.appendChild(edit);
 }
@@ -38731,7 +38731,7 @@ function _sectorMismatchPreflight(pages) {
     const planIdx = (n) => (pages || []).findIndex(d => d && d.kind === 'floorplan' && (d.level || 0) === n);
     return _codesSectorMismatches().map(m => {
         const i = planIdx(m.li);
-        return { sev: ifs ? 'err' : 'warn', text: m.key + ' — is on ' + lvName(m.li) + ' but its code says ' + _codeZoneLabel() + ' ' + m.zone + '. Recode it to ' + _codeZoneLabel() + ' ' + m.want + '.',
+        return { sev: ifs ? 'err' : 'warn', text: m.key + ': is on ' + lvName(m.li) + ' but its code says ' + _codeZoneLabel() + ' ' + m.zone + '. Recode it to ' + _codeZoneLabel() + ' ' + m.want + '.',
             idx: i >= 0 ? i : null, fix: { label: 'Recode', title: 'Give it the next ' + _codeZoneLabel() + ' ' + m.want + ' code; its pin comes across to this plan. Ctrl+Z undoes it.', run: () => _codesFixSector(m.row) } };
     });
 }
@@ -40016,8 +40016,8 @@ function _fpItemRow(g, desc) {
     // Names every plan it is on, because "on 3 plans" is the answer you want when the
     // same code runs through several guestroom types.
     const pinNames = pins.map(p => (floorplanLevels[_deckLvlOf(p.lv)] || {}).name || ('Level ' + (_deckLvlOf(p.lv) + 1)));
-    const status = !placed ? 'not placed \u2014 click the row, then click the plan'
-        : (pins.length > 1 ? ('on ' + pins.length + ' plans: ' + pinNames.join(', ') + (here ? '' : ' \u2014 not this one'))
+    const status = !placed ? 'not placed: click the row, then click the plan'
+        : (pins.length > 1 ? ('on ' + pins.length + ' plans: ' + pinNames.join(', ') + (here ? '' : ', not this one'))
                            : (here ? 'placed here' : 'on ' + pinNames[0]));
     // HOLLOW UNTIL PINNED. A new code is a ring in its category colour; it fills once it
     // has a pin on a plan. The old amber ring said "something is wrong" about a code that
@@ -40026,7 +40026,7 @@ function _fpItemRow(g, desc) {
     num.style.cssText = 'flex:0 0 ' + FP_ITEM_COLS.num + 'px; box-sizing:border-box; height:20px; padding:0 3px; border-radius:var(--r-10); display:inline-flex; align-items:center; justify-content:center; font-size:var(--fs-60); font-weight:700; '
         + (placed ? ('color:#fff; background:' + _cc + '; border:2px solid ' + _cc + ';') : ('color:' + _cc + '; background:transparent; border:2px solid ' + _cc + ';'));
     num.className = placed ? 'fp-num fp-num-placed' : 'fp-num fp-num-hollow';
-    row.title = (codes || g.key) + ' \u2014 ' + status;
+    row.title = (codes || g.key) + ': ' + status;
     const code = document.createElement('span');
     // A set shows its PLACEMENT code (ART.2), not a truncated list of its pieces; the
     // pieces are in the tooltip and on the Frames button's count.
@@ -40201,7 +40201,7 @@ function _fpItemRow(g, desc) {
             _dsRefresh(); _dsRenderTools(); _dsRenderCenter();
         };
         row.appendChild(chip);
-        row.title = (codes || g.key) + ' \u2014 ' + (_tp ? 'moved to ' + flName + ', no spot yet' : 'sector changed, check its spot');
+        row.title = (codes || g.key) + ': ' + (_tp ? 'moved to ' + flName + ', no spot yet' : 'sector changed, check its spot');
     }
     row.appendChild(mvB); row.appendChild(catWrap); row.appendChild(lnB); row.appendChild(frB); row.appendChild(xB);
     row.onclick = () => _dsFpArm(g.key);
@@ -40283,9 +40283,9 @@ function _fpPlanOrderInto(t) {
     // height clips the descenders off the option text.
     sel.style.cssText = 'width:100%; height:30px; font-size:var(--fs-65); padding:4px 7px; background:var(--bg-input);'
         + ' color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4); box-sizing:border-box;';
-    [['byLevel', 'By level — plan, then its specs'],
+    [['byLevel', 'By level: plan, then its specs'],
      ['plansFirst', 'All plans first, then all specs'],
-     ['manual', 'Manual — set the plan order below']].forEach(([v, l]) => {
+     ['manual', 'Manual: set the plan order below']].forEach(([v, l]) => {
         const o = document.createElement('option'); o.value = v; o.textContent = l;
         if (_deckPlanOrder() === v) o.selected = true;
         sel.appendChild(o);
@@ -41010,7 +41010,7 @@ function _dsRenderTools() {
         const nin = document.createElement('input'); nin.type = 'text';
         nin.value = desc.page.title || '';
         nin.placeholder = _mbDefaultTitle(desc.page.type || 'moodboard') || 'Page name';
-        nin.title = 'Rename this page \u2014 shown in the rail and used to organise templates. It never prints.';
+        nin.title = 'Rename this page: shown in the rail and used to organise templates. It never prints.';
         // Borderless until focused, so it reads as the heading it replaces rather than
         // as a form field parked at the top of the panel.
         nin.style.cssText = 'width:100%; box-sizing:border-box; font-size:var(--fs-85); font-weight:700; color:var(--text-strong); background:transparent; border:1px solid transparent; border-radius:var(--r-4); padding:1px 4px; margin:0 0 1px -4px;';
@@ -41107,7 +41107,7 @@ function _dsRenderTools() {
             // why. Say so instead of switching.
             if (_tplModeOf(tpl) === 'install' && !_elevHasPlacedFrames()) {
                 showInfoModal('No wall elevations yet',
-                    'Install guide builds one page per wall elevation, so it needs artwork placed on a wall first — there is nothing for it to draw yet.\n\n'
+                    'Install guide builds one page per wall elevation, so it needs artwork placed on a wall first: there is nothing for it to draw yet.\n\n'
                     + 'Open the Elevations tab, drop the pieces onto a wall, then come back and pick Install guide.\n\n'
                     + 'To put a full-page elevation in front of each group’s spec pages without switching modes, tick "Add elevation breaker page" instead.');
                 return;
@@ -41313,7 +41313,7 @@ function _dsRenderTools() {
                     row.style.cssText = 'display:flex; align-items:center; gap:6px; font-size:var(--fs-60); color:var(--text-main); cursor:pointer; margin-bottom:2px;';
                     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = k;
                     checks.push(cb); row.appendChild(cb);
-                    row.appendChild(document.createTextNode(k + ((d.row && d.row.location) ? (' — ' + d.row.location) : '')));
+                    row.appendChild(document.createTextNode(k + ((d.row && d.row.location) ? (': ' + d.row.location) : '')));
                     list.appendChild(row);
                 });
                 pick.appendChild(list);
@@ -41376,7 +41376,7 @@ function _dsRenderTools() {
                 const n = document.createElement('div');
                 n.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); line-height:1.45;';
                 n.innerHTML = 'Wallcovering and window film use their own sheet: spec, floorplan '
-                    + 'and the dimensioned elevation. The arrangement follows the wall — two graphics '
+                    + 'and the dimensioned elevation. The arrangement follows the wall: two graphics '
                     + 'sharing an elevation put their specs side by side and give the drawing the '
                     + 'page bottom.';
                 tplBody.appendChild(n);
@@ -41400,7 +41400,7 @@ function _dsRenderTools() {
             if (!_specTplSlotAware(resolved)) {
                 const n = document.createElement('div');
                 n.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); line-height:1.45;';
-                n.textContent = 'This page is a free layout: everything on it was placed by hand, so there is nothing to tick. Drag, edit and place directly on the page — what you see is what exports.';
+                n.textContent = 'This page is a free layout: everything on it was placed by hand, so there is nothing to tick. Drag, edit and place directly on the page: what you see is what exports.';
                 tplBody.appendChild(n);
             }
             return;
@@ -41431,7 +41431,7 @@ function _dsRenderTools() {
         const note = document.createElement('div');
         note.style.cssText = 'padding:10px; border:1px solid var(--border-color); border-radius:var(--r-6); background:var(--bg-input); margin-bottom:8px;';
         note.innerHTML = '<div style="font-size:var(--fs-70); font-weight:700; color:var(--text-main); margin-bottom:4px;">Auto-generated</div>'
-            + '<div style="font-size:var(--fs-65); color:var(--text-muted); line-height:1.5;">This index lists every artwork with the page it appears on. It updates automatically as the deck changes — page numbers are finalised on export.</div>';
+            + '<div style="font-size:var(--fs-65); color:var(--text-muted); line-height:1.5;">This index lists every artwork with the page it appears on. It updates automatically as the deck changes: page numbers are finalised on export.</div>';
         t.appendChild(note);
     }
     // A layout page's five buttons are gone: duplicate, move earlier, move later and
@@ -41527,8 +41527,8 @@ function _dsRenderTools() {
 
         const lab = document.createElement('div');
         lab.innerHTML = _timelineStyle() === 'pills'
-            ? 'Stages \\u2014 one per line:<br><b>Stage name | approval; approval</b>'
-            : 'Phases \\u2014 one per line: <b>Phase | Timeframe</b>';
+            ? 'Stages, one per line:<br><b>Stage name | approval; approval</b>'
+            : 'Phases, one per line: <b>Phase | Timeframe</b>';
         lab.style.cssText = 'font-size:var(--fs-65); color:var(--text-muted); margin-bottom:6px; line-height:1.5;';
         const ta = document.createElement('textarea'); ta.rows = 6;
         ta.style.cssText = 'width:100%; box-sizing:border-box; font-size:var(--fs-70); line-height:1.4; padding:6px 8px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4); resize:vertical; font-family:monospace;';
@@ -41589,12 +41589,12 @@ function _dsRenderTools() {
             t.appendChild(fNote);
             const qRow = document.createElement('div'); qRow.style.cssText = 'display:flex; gap:6px; margin-bottom:10px;';
             const mk = (txt, fn, title) => { const b = document.createElement('button'); b.textContent = txt; b.title = title || ''; b.className = 'action-btn btn-secondary'; b.style.cssText = 'flex:1; height:26px; font-size:var(--fs-60);'; b.onclick = fn; return b; };
-            qRow.appendChild(mk('All black', () => { editorialContent.timelineColors = {}; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderTools(); _dsRenderCenter(); }, 'Farmboy default \u2014 black pills'));
+            qRow.appendChild(mk('All black', () => { editorialContent.timelineColors = {}; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderTools(); _dsRenderCenter(); }, 'Farmboy default: black pills'));
             qRow.appendChild(mk('Fill from palette', () => { editorialContent.timelineColors = {}; _timelineStages().forEach((s, i) => { editorialContent.timelineColors[i] = TIMELINE_PALETTE[i % TIMELINE_PALETTE.length]; }); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderTools(); _dsRenderCenter(); }, 'Assign the coloured palette across stages'));
             t.appendChild(qRow);
             const stages = _timelineStages();
             if (stages.length) {
-                const cl = document.createElement('div'); cl.textContent = 'Stages \u2014 colour + dates'; cl.style.cssText = 'font-size:var(--fs-60); text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); margin-bottom:6px;';
+                const cl = document.createElement('div'); cl.textContent = 'Stages: colour + dates'; cl.style.cssText = 'font-size:var(--fs-60); text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); margin-bottom:6px;';
                 t.appendChild(cl);
                 editorialContent.timelineColors = editorialContent.timelineColors || {};
                 editorialContent.timelineNotes = editorialContent.timelineNotes || {};
@@ -41956,7 +41956,7 @@ function renderFloorplanMarkup() {
         sel.onchange = (e) => _fpSetCategory(g.key, e.target.value);
         if (placed) {
             const zs = document.createElement('select');
-            zs.title = 'Spec-page zoom \u2014 how tight the auto plan crop frames this pin on its spec page';
+            zs.title = 'Spec-page zoom: how tight the auto plan crop frames this pin on its spec page';
             zs.style.cssText = 'flex:0 0 auto; font-size:var(--fs-60); padding:2px 3px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
             [['2', 'Wide'], ['3', 'Std'], ['4.5', 'Close'], ['6', 'Tight']].forEach(([v, l]) => {
                 const o = document.createElement('option'); o.value = v; o.textContent = l;
@@ -41973,7 +41973,7 @@ function renderFloorplanMarkup() {
 
     const hint = document.getElementById('fpMarkupHint');
     if (hint) hint.textContent = _fpArmedId
-        ? 'Now click the plan to drop ' + _fpArmedId + ' — or pick another group.'
+        ? 'Now click the plan to drop ' + _fpArmedId + ', or pick another group.'
         : 'Click a group, then click the plan to drop its pin. Set-pieces (-A/-B/…) share one pin. Drag to move; double-click to remove.';
 }
 
@@ -41981,7 +41981,7 @@ function _fpMakePin(g) {
     const pin = document.createElement('div');
     pin.style.cssText = 'position:absolute; left:' + (g.planX * 100) + '%; top:' + (g.planY * 100) + '%; transform:translate(-50%,-50%); min-width:22px; height:22px; padding:0 5px; border-radius:var(--r-10); background:' + categoryColor(g.category) + '; color:#fff; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; font-size:var(--fs-60); font-weight:700; cursor:grab; user-select:none;';
     pin.textContent = g.num;
-    pin.title = g.ids.filter(Boolean).join(', ') + (g.location ? ' \u2014 ' + g.location : '');
+    pin.title = g.ids.filter(Boolean).join(', ') + (g.location ? ': ' + g.location : '');
     pin.onmousedown = (e) => _fpPinMouseDown(e, g.key);
     pin.ondblclick = (e) => { e.stopPropagation(); _fpRemovePin(g.key); };
     return pin;
@@ -42365,7 +42365,7 @@ function _fixedPageFor(key) {
         if (!editorialContent.narrativePage || !Array.isArray(editorialContent.narrativePage.elements)) editorialContent.narrativePage = { elements: [] };
         page = editorialContent.narrativePage; label = 'Art Narrative';
         if (!page.elements.length) {
-            const body = (editorialContent.narrative || 'Add the art narrative here — the story behind the collection, the themes, and how the work connects to the space.');
+            const body = (editorialContent.narrative || 'Add the art narrative here: the story behind the collection, the themes, and how the work connects to the space.');
             page.elements = [_tTxt('ART NARRATIVE', .06, .12, .5, .06, 6, 'display', '#1a1a1a'), _tTxt(body, .06, .26, .52, .03, 5, 'serif', '#222222'), _tImg(.62, .14, .32, .62, 1)];
         }
         page.type = 'narrative';
@@ -42380,7 +42380,7 @@ function _fixedPageFor(key) {
         if (!editorialContent.understandingPage || !Array.isArray(editorialContent.understandingPage.elements)) editorialContent.understandingPage = { elements: [] };
         page = editorialContent.understandingPage; label = 'Project Understanding';
         if (!page.elements.length) {
-            const body = (editorialContent.understanding || 'Add the project understanding here — goals, audience, site context, and what success looks like.');
+            const body = (editorialContent.understanding || 'Add the project understanding here: goals, audience, site context, and what success looks like.');
             page.elements = [_tTxt('PROJECT UNDERSTANDING', .06, .12, .6, .06, 6, 'display', '#1a1a1a'), _tTxt(body, .06, .26, .52, .03, 5, 'serif', '#222222'), _tImg(.62, .14, .32, .62, 1)];
         }
         page.type = 'narrative';
@@ -42887,7 +42887,7 @@ function _mbDrawGuideSet(canvas, cr) {
     // disappear" bug).
     if (!canvas || _mbActiveCanvasId !== 'dsLayoutCanvas') return;
     const G = _pageGuide();
-    if (G.show && !G.set) { console.warn('Guide set "' + G.setId + '" no longer exists \u2014 guides hidden until a valid set is chosen.'); }
+    if (G.show && !G.set) { console.warn('Guide set "' + G.setId + '" no longer exists: guides hidden until a valid set is chosen.'); }
     _paintGuideSet(canvas, G);
 }
 // Snap a box (fractions) against the current page's snapping mode:
@@ -43018,7 +43018,7 @@ function _mbOpenGuideManager() {
         if (!set.builtin) { const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'action-btn btn-secondary'; del.style.cssText = 'height:24px; font-size:var(--fs-60); padding:0 8px; color:#c0392b;'; del.onclick = () => { const i = _guideSets().indexOf(set); if (i >= 0) { _guideSets().splice(i, 1); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _mbOpenGuideManager(); } }; head.appendChild(del); }
         panel.appendChild(head);
         if (!set.builtin) panel.appendChild(editor(set));
-        else { const note = document.createElement('div'); note.textContent = 'Built-in \u2014 duplicate to customise.'; note.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted,#888); margin-bottom:6px;'; panel.appendChild(note); }
+        else { const note = document.createElement('div'); note.textContent = 'Built-in: duplicate to customise.'; note.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted,#888); margin-bottom:6px;'; panel.appendChild(note); }
     });
     const add = document.createElement('button'); add.textContent = '+ New guide set'; add.className = 'action-btn'; add.style.cssText = 'height:30px; font-size:var(--fs-70); padding:0 14px; margin-top:8px;';
     add.onclick = () => { _guideSets().push({ id: 'g_' + Math.random().toString(36).slice(2, 8), name: 'Custom guides', builtin: false, margin: { t: 0.05, b: 0.05, l: 0.05, r: 0.05 }, cols: 0, gutter: 0, rows: 0, rowGutter: 0, vlines: [], hlines: [] }); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _mbOpenGuideManager(); };
@@ -43051,7 +43051,7 @@ function _dsAnnLabel(a) {
     if (a.type === 'shape') return (a.shape || 'shape').charAt(0).toUpperCase() + (a.shape || 'shape').slice(1);
     // Text annotations show a content preview — in the unified layers list a
     // row that just says "text" is useless for finding the right box.
-    if (a.type === 'text' || a.type === 'note') { const tx = ((a.text || '') + '').replace(/\s+/g, ' ').trim(); return tx ? ('Text \u2014 ' + tx.slice(0, 22)) : 'Text'; }
+    if (a.type === 'text' || a.type === 'note') { const tx = ((a.text || '') + '').replace(/\s+/g, ' ').trim(); return tx ? ('Text: ' + tx.slice(0, 22)) : 'Text'; }
     if (a.type === 'image') return 'Image placeholder';
     if (a.type === 'arrow') return (a.tip === 'none') ? 'Line' : 'Arrow';
     if (a.type === 'elbow') return _dsLineLabel(a);
@@ -43122,7 +43122,7 @@ function _dsRenderLayersPanel() {
         return r;
     };
     if (union.length) {
-        p.appendChild(grpHead('Layers (front to back) \u2014 drag to reorder'));
+        p.appendChild(grpHead('Layers (front to back): drag to reorder'));
         union.forEach((u, pos) => {
             const selected = u.ann
                 ? ((ann && _dsSelKey === ann.key && _dsSelIdx === u.i) || (_mbSelAnn && _mbSelAnn.indexOf(u.i) >= 0))
@@ -43312,7 +43312,7 @@ function renderMoodboardCanvas() {
         const g = document.createElement('div');
         g.style.cssText = 'position:absolute; left:' + (L * 100) + '%; top:' + (T * 100) + '%; width:' + ((R - L) * 100) + '%; height:' + ((B - T) * 100) + '%; border:1.5px dashed var(--selected); border-radius:var(--r-4); pointer-events:none; z-index:9000;';
         const chip = document.createElement('div');
-        chip.textContent = selCount + ' selected \u2014 drag any one to move all';
+        chip.textContent = selCount + ' selected: drag any one to move all';
         chip.style.cssText = 'position:absolute; top:-20px; left:0; background:var(--selected); color:#fff; font:600 10px Arial,sans-serif; padding:2px 7px; border-radius:var(--r-8); white-space:nowrap;';
         g.appendChild(chip);
         canvas.appendChild(g);
@@ -43431,7 +43431,7 @@ function renderMoodboardCanvas() {
     if (!els.length && !_mbPlacing && !_hasAnnots) {
         const p = document.createElement('p');
         p.style.cssText = 'color:#888; font-size:var(--fs-85); position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; text-align:center;';
-        p.textContent = 'Empty layout — add images, text notes, or arrows.';
+        p.textContent = 'Empty layout: add images, text notes, or arrows.';
         canvas.appendChild(p);
     }
     if (_mbPlacing && _mbDraft) {
@@ -44075,8 +44075,8 @@ function updateCopyCount() {
     const limit = COPY_LIMITS[window._copyEditTarget] || 300;
     const w = _copyWordCount(area.value);
     let color = 'var(--text-muted)', note = '';
-    if (w > limit) { color = '#c0392b'; note = ' \u2014 over by ' + (w - limit) + ', may run off the page'; }
-    else if (w > limit * 0.85) { color = '#b8860b'; note = ' \u2014 approaching limit'; }
+    if (w > limit) { color = '#c0392b'; note = ': over by ' + (w - limit) + ', may run off the page'; }
+    else if (w > limit * 0.85) { color = '#b8860b'; note = ': approaching limit'; }
     el.style.color = color;
     el.textContent = w + ' / ' + limit + ' words' + note;
 }
@@ -45322,7 +45322,7 @@ function _dsInstallNotesInto(body, desc) {
     chip.style.cssText = 'background:#ffffff; border:1px solid var(--border-color); border-radius:var(--r-4); padding:6px 7px; max-height:110px; overflow:auto;';
     if (!prevLines.length) {
         const empty = document.createElement('div');
-        empty.textContent = 'Nothing ticked \u2014 this page prints no note block.';
+        empty.textContent = 'Nothing ticked: this page prints no note block.';
         empty.style.cssText = 'font-size:var(--fs-55); color:#9c9c9c; font-style:italic;';
         chip.appendChild(empty);
     } else {
@@ -45870,7 +45870,7 @@ const _DS_ELEV_GUIDES = [
     ['frame-center-layer', 'Centres', 'Crosshair at each frame centre'],
     ['custom-lines-layer', 'Measure lines', 'Lines drawn with the measure tool'],
     ['outline-layer', 'Outlines', 'A line in the dimension colour round each frame and panel'],
-    ['grid-layer', 'Grid', 'Working grid — usually off for a client page']
+    ['grid-layer', 'Grid', 'Working grid, usually off for a client page']
 ];
 // Read it the SAME way toggleElevLayer does: an unset display counts as OFF, which is
 // what every one of these layers ships as. Reading it any other way would put this
@@ -45930,7 +45930,7 @@ function _dsElevGuidesInto(parent, desc) {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = name;
-        b.title = tip + ' — deck-wide, and the same switch as the Elevations tab.';
+        b.title = tip + ': deck-wide, and the same switch as the Elevations tab.';
         b.className = 'wall-mode-btn' + (on ? ' active' : '');
         b.style.cssText = 'height:24px; font-size:var(--fs-60); font-weight:700; letter-spacing:0.2px;'
             + ' border:1px solid var(--border-color); border-radius:var(--r-4); cursor:pointer;'
@@ -46302,7 +46302,7 @@ function _dsInstallGuideControls(body, desc, opts) {
         const legCb = document.createElement('input'); legCb.type = 'checkbox'; legCb.checked = !!cfg().legend;
         legCb.onchange = () => commit({ legend: legCb.checked });
         legRow.appendChild(legCb); legRow.appendChild(document.createTextNode('Letter legend (A, B, C\u2026)'));
-        legRow.appendChild(_dsHelpDot('Spec-style dotted rows under the title \u2014 keeps image codes off the elevation so the measurements stay clean. '
+        legRow.appendChild(_dsHelpDot('Spec-style dotted rows under the title: keeps image codes off the elevation so the measurements stay clean. '
             + 'The letter sits in its own gutter with the ticked lines aligned beside it.'));
         body.appendChild(legRow);
         // The column exists whenever anything is IN it: a legend, or notes on the left. The
@@ -46990,7 +46990,7 @@ async function _drawInstallCloseupPage(doc, logos, pageNum, meta, arg, ctx) {
         _igCaptureDeferred = true;
         _pdfNoteMissingElev(pageNum, (elev && elev.name) || '');
         doc.setFont(_font('serif'), 'italic'); doc.setFontSize(9.5); doc.setTextColor(180, 180, 180);
-        doc.text(failed ? 'Elevation capture failed \u2014 open the Elevations tab and Build again' : 'Updating this elevation drawing\u2026', PW / 2, PH / 2, { align: 'center' });
+        doc.text(failed ? 'Elevation capture failed: open the Elevations tab and Build again' : 'Updating this elevation drawing\u2026', PW / 2, PH / 2, { align: 'center' });
         doc.setTextColor(20, 20, 20);
         return;
     }
@@ -47024,7 +47024,7 @@ async function _drawInstallDetailPage(doc, logos, pageNum, meta, arg, ctx) {
         try { doc.rect(SR.L, boxT, SR.R - SR.L, boxB - boxT, 'S'); } catch (e) {}
         try { doc.setLineDashPattern([], 0); } catch (e) {}
         doc.setFont(_font('serif'), 'italic'); doc.setFontSize(9.5); doc.setTextColor(180, 180, 180);
-        doc.text(failed ? 'Elevation capture failed \u2014 open the Elevations tab and Build again' : 'Updating this elevation drawing\u2026', (SR.L + SR.R) / 2, (boxT + boxB) / 2, { align: 'center' });
+        doc.text(failed ? 'Elevation capture failed: open the Elevations tab and Build again' : 'Updating this elevation drawing\u2026', (SR.L + SR.R) / 2, (boxT + boxB) / 2, { align: 'center' });
         doc.setTextColor(20, 20, 20);
         _drawPdfFooter(doc, logos, pageNum, meta);
         return;
@@ -47253,7 +47253,7 @@ function _elevPrimeStep(done, total, name) {
     const p = document.getElementById('elevPrimePct'); if (p) p.textContent = pct + '%';
     const l = document.getElementById('elevPrimeLabel');
     if (l) l.textContent = (done >= total) ? 'Finishing up…'
-        : ('Wall ' + Math.min(done + 1, total) + ' of ' + total + (name ? ' — ' + name : ''));
+        : ('Wall ' + Math.min(done + 1, total) + ' of ' + total + (name ? ': ' + name : ''));
 }
 function _elevPrimeCancel() {
     if (!_elevPrimeActive) return;
@@ -47894,7 +47894,7 @@ function _drawGlazingSchedule(doc, rows, x, y, w, bottom, col2X, isCont) {
         // and Druk has no italic, so the hierarchy is carried by size and colour.
         doc.setFont(_font('spec'), 'normal'); doc.setFontSize(6.5); doc.setTextColor(120, 120, 120);
         const note = 'Bleed all edges. Adjacent panels overlap ' + fmt(lap.overlapRight * 2)
-            + ' — trim and align across each seam.';
+            + ': trim and align across each seam.';
         (doc.splitTextToSize(note, w) || [note]).forEach(ln => {
             if (cy > bottom - 6) return;
             doc.text(ln, x, cy); cy += 8;
@@ -48185,7 +48185,7 @@ async function _drawFlatGraphicSpecPage(doc, logos, pageNum, meta, r, ctx) {
             // that states the wall is past what a single view holds is a drawing note.
             if (drew && _tooWide) {
                 doc.setFont(_font('spec'), 'normal'); doc.setFontSize(6.5); doc.setTextColor(150, 120, 60);
-                doc.text('Wall exceeds a single-view scale — issue this elevation in sections.',
+                doc.text('Wall exceeds a single-view scale: issue this elevation in sections.',
                     elevLeft, Math.min(dy + dh + 9, SR.B));
             }
         } else {
@@ -48715,7 +48715,7 @@ async function _drawInstallGuidePage(doc, logos, pageNum, meta, arg, ctx) {
                 // say it failed, because "hit Build" is misleading when Build is what
                 // just ran.
                 doc.text(capFailed
-                        ? 'Elevation capture failed — open the Elevations tab and Build again'
+                        ? 'Elevation capture failed: open the Elevations tab and Build again'
                         : 'Updating this elevation drawing\u2026',
                     bx + bw / 2, by + bh / 2, { align: 'center' });
                 doc.setTextColor(20, 20, 20);
@@ -52133,7 +52133,7 @@ function initElevControls() {
                             : `<span class="frame-letter-large">${f.letter}</span>`}
                     </div>
                     <div class="frame-item-icons">
-                        <!-- ITEM CODE — matches header item-code column via shared grid template. -->
+                        <!-- ITEM CODE: matches header item-code column via shared grid template. -->
                         <div class="frame-col">
                             <input type="text" class="frame-item-id frame-item-id-edit frame-item-id-inline"
                                    value="${f.id}"
@@ -52141,9 +52141,9 @@ function initElevControls() {
                                    onchange="renameFrameId(this, ${idx})"
                                    onclick="event.stopPropagation()"
                                    ondragstart="event.preventDefault()"
-                                   title="Edit ITEM CODE — applies to all elevations using this frame">
+                                   title="Edit ITEM CODE: applies to all elevations using this frame">
                         </div>
-                        <!-- WALL ALIGN — 2 sub-buttons inside this column. -->
+                        <!-- WALL ALIGN: 2 sub-buttons inside this column. -->
                         <div class="frame-col" style="gap:0; flex-direction:row;">
                             <div style="width:26px; display:flex; justify-content:center;">
                                 <button class="icon-btn" title="Snap to Hang Height" onclick="snapFrameToHang(${idx}, event)">${svgSnapHang}</button>
@@ -52154,7 +52154,7 @@ function initElevControls() {
                         </div>
                         <!-- EDGE GAP collapsed: opens popover. -->
                         <div class="frame-col">
-                            <button class="icon-btn edge-gap-trigger ${dtActiveCount>0?'has-active':''}" title="Edge Gap — distance to wall edges" onclick="openEdgeGapPopover(${idx}, this, event)">
+                            <button class="icon-btn edge-gap-trigger ${dtActiveCount>0?'has-active':''}" title="Edge Gap: distance to wall edges" onclick="openEdgeGapPopover(${idx}, this, event)">
                                 ${svgEdgeGap}
                                 ${dtActiveCount>0 ? `<span class="edge-gap-badge">${dtActiveCount}</span>` : ''}
                             </button>
@@ -54750,7 +54750,7 @@ The <strong>image size with bleed</strong> is worked out at RFI and never shown 
             },
             {
                 title: `What's new`,
-                body: `<strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
+                body: `<strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
 <strong>20.80</strong> <b>18 new moodboard templates.</b> Templates > Moodboard has the studio's real moodboard layouts, measured from 144 pages across 27 projects: Bleed Mosaic (with or without artist captions), Inset Mosaic, Framed Row 3-Up and 4-Up, Featured Artists 4-Up, Even Grid 2x3, Free Collage + Notes, Gallery Wall, Hero + Stack, Reference Inset + Feature Artworks, Narrative Split, Style Wall, Palette Strip + Interiors, Keyword Overlay, Object Curation, Concept Columns and Material Bands. Each one uses the house heading, keyword line and image area, so pages made from different templates line up. The disclaimer on the older moodboard templates now reads "reference only" (it said "refernence").
 <strong>20.79</strong> Help's Video guides has <b>7. Preflight and Generate PDF</b>. Fixed while filming it: Preflight's <b>Page</b> button opened Deck Studio on the Project tab instead of the page; it now opens that page on the Pages tab. Preflight's spelling check no longer lists the starter deck's own filler text (a new project showed dozens of "possible misspellings" nobody wrote); text you have edited is still checked. The PDF carries its file name as its title, so the preview, Acrobat and Preview show <b>261119.Project.V1</b> instead of a random id.<br><br><strong>20.78</strong> In Help's <b>6. Deck Studio pages</b> video, the split screen now shows the Project tab's Include pages on the left and the Pages rail on the right: untick a page and its thumbnail leaves the deck.<br><br><strong>20.77</strong> Help's <b>6. Deck Studio pages</b> video is rebuilt and longer (about 80 seconds): the four Deck Studio buttons, adding a page with <b>+</b> and turning it into Keywords, a dark page, Group A/B/C, an elevation breaker, making your own template category, and a split screen of Include pages beside the page preview. Fixed while filming it: a spec page could show an old render (a default black frame and no artwork) after a piece was changed outside the Frame Dashboard, and Frame Recommendations could show old frames, until something rebuilt every preview; previews are now keyed on the piece itself. A new elevation breaker could say <b>Elevation capture failed</b> while the wall was only busy being drawn for another page; it now waits its turn. A page added with <b>+</b> takes the name of the template you apply (Keywords instead of New Page). The spec page panel says <b>Presentation layout (whole deck)</b>, and when one set differs from the deck (its own <b>One page</b>) it says so under the set.<br><br><strong>20.76</strong> Help's Video guides has <b>6. Deck Studio pages</b>: edit text on a page, drag a page in the rail, put a set on one page, and choose the presentation type and the pages it includes, in 30 seconds. Fixed while filming it: a page edited on the Pages tab (a retyped cover heading) still showed its old words in the Project tab's page preview until <b>Refresh preview</b>; the preview now redraws when you open the tab.<br><br><strong>20.75</strong> Help's Video guides has <b>5. The Elevation, start to finish</b> (about 2 minutes, in chapters): adding frames to a blank wall, spacing tips, every guide on the Guides tab, dragging the figure and dimensions clear of the art, a 7-piece salon hang, the Wall, Context and Glass tabs, and Elevation settings. Video 4 was re-recorded with a corrected caption.<br><br><strong>20.74</strong> <b>Spacing shows the gaps when you switch it on.</b> On the Elevation tab, Guides, <b>Spacing</b> on a wall with no gaps picked now dimensions every gap between neighbouring frames (the same as <b>Auto space</b> for that wall). It used to show nothing until a gap was picked with the letter chips on the Art tab; the chips still add or remove single gaps.<br><br><strong>20.73</strong> Help's Video guides has <b>4. Lay out the wall</b>: even gaps, hang height, centring, and the dimensions the install page prints, in 30 seconds. A gap is dimensioned by picking the next frame's letter on the Art tab, with <b>Spacing</b> on in Guides.<br><br><strong>20.72</strong> Help's Video guides has <b>3. Spec a piece</b>: on the Frame Dashboard, the overall size, a moulding from the frame library, the mat and the artwork, in 30 seconds.<br><br><strong>20.71</strong> <b>The footer updates as you type it.</b> In Deck Studio's <b>Project</b> tab, the page preview now shows the footer change the moment you type the Project Name, Project Code, Location or Version (it used to wait for <b>Refresh preview</b>). The footer reads: page number, PROJECT NAME – LOCATION | CODE.VERSION. Help's Video guides has a new one: <b>0. Start a new project</b>.<br><br><strong>20.70</strong> <b>Video guides in Help.</b> Help has a new <b>Video guides</b> section with short screen recordings: <b>1. Build the floor plan</b> (upload the plan, pin a placement, draw its wall line, pick a triptych) and <b>2. Add the client elevation</b> (add the sheet, crop what prints, scale it off a printed dimension, fit the art wall, measure the art). The Floor plan guide's Start here tab opens with the first one. They are recorded by Farmhand itself on a made-up hotel, so they can be re-made whenever the screens change.<br><br><strong>20.69</strong> <b>Build your own code style.</b> Categories tab, Item codes, <b>Build your own code…</b> (or Custom in the menu) opens the <b>code builder</b>: put a client's code together from parts, Category, Level (L1, 1 or 01), Plan fields you name yourself (Sector, Zone, Building, Wing...; up to four, each with its own letters such as S or Z), Fixed text and the Number (1, 01 or 001), with the separator you want between each. Drag a part by its grip to move it. A live preview and a table of plans, one column per plan field, show the first code on every plan. <b>Start from</b> has House, Category + number, Level, Level + Sector, Level + Zone and Building + Level. To turn Sector S16 into Zone Z16, rename the part and change its letters. A plan named Level 02 | Building A fills Building A by itself, and + Add code on a plan with no value asks once and keeps it. Item codes shows a column for each new field. The Floor plan guide's Code styles tab explains it, with examples from other kinds of projects.<br><br><strong>20.68</strong> <b>The floor plan says what to do first, and how codes are made.</b> The Items tab on a floor plan page now opens with <b>Set up this floor plan</b>: three steps that tick themselves off. <b>Plans</b> (one plan page per level, or per sector; <b>Plans…</b> opens the markup tool), <b>Code style</b> (<b>Codes…</b> goes to Item codes) and <b>Add and pin</b> (how many on this plan still need a pin, and <b>Show them</b>). It folds to one line once all three are done. Its <b>Guide</b> button opens the <b>Floor plan guide</b>, a small window that stays beside your work: Start here, Plans and sectors, Code styles (which to use for which kind of deck) and the Ford Hub L01 deck as a worked example; it is in Help too. Item codes on the Categories tab says what it does, says when to use the style you picked, and has <b>Which style?</b>. A plan named <b>Level 01 | Sector 10</b> now takes sector 10 the moment you name it (it used to wait until the project was opened again). <b>Size</b>, <b>Sketch</b> and the rate card line are off the floor plan: they are a PM's budget tool, and now appear only after <b>Budget sketch on the floor plan</b> in Production, Pricing (<b>Done budgeting</b> puts them away). The Categories tab's Quick set buttons read <b>Product types</b> and <b>Tiers</b>, so they fit.<br><br><strong>20.67</strong> <b>Fit the crop and the art wall with handles, and a clearer Client elevation panel.</b> The client sheet window no longer asks for one-shot clicks. <b>Crop the elevation</b> opens with a red box: drag it onto the elevation, drag its handles to trim, or drag on the sheet for a new box. In <b>Scale</b>, drag either end of the measure to fine-tune it. <b>The art wall</b> is now a green box at the wall's current size: drag it onto the wall in the drawing and drag its handles so the bottom edge sits on the floor, or type the width and height. A magnifier follows the handle you drag, and the arrow keys nudge (Shift for ten). On the Elevation tab, Wall tab, the Client elevation panel shows <b>Calibrated</b> or <b>Not calibrated</b> at the top and has one button, <b>Edit crop, scale &amp; wall</b>, which reopens the window with everything where you left it (a picture added on its own opens the same way). Page settings are grouped under <b>On the page</b>; the numbers and Place by hand are under <b>Advanced</b>. The red handles round the print area on the wall are gone (crop in the window instead); the wall-size handles stay. <b>Add a cropped image instead</b> is now a readable button.<br><br><strong>20.66</strong> <b>Crop the client drawing on the wall, give it a grey border, and drop a sheet straight in.</b> On the Elevation tab, Wall tab, a drawing that prints whole has <b>Crop the print area</b>: the whole sheet appears faded on the wall with the print area as a red box; drag an edge or corner to trim it (a long elevation trimmed down prints bigger, so its dimensions read), drag inside to slide to another part, then <b>Done cropping</b>. It is cut again from the full sheet, and the scale never changes. Or skip the button: the dashed box on the wall has <b>handles</b>; grab one, drag, and let go. The wall has handles too, on its right edge, top edge and top-right corner: drag to size the wall (quarter inches; the left end and the floor stay put). <b>Grey border</b> puts a thin light grey line round the drawing on the page, like the plan border (on by default; untick per wall, or <b>All walls</b>). Drag a sheet image from Finder onto the Client elevation panel to add it.<br><br><strong>20.65</strong> <b>Add the client's full sheet, pick the elevation on it, and calibrate: always.</b> On the Elevation tab, Wall tab, <b>+ Add client sheet</b> takes the whole elevation sheet as it came (a PNG or JPG of the PDF page) and opens it full screen in three steps: <b>Pick the elevation</b> (drag a box round it; the box is exactly what prints on the page), <b>Scale</b> (click both ends of a dimension printed on the drawing and type it, 11'-0" or 132"), and <b>The art wall</b> (click the floor at the wall's left and right ends, then the ceiling). Finish puts the drawing on the wall to scale, its floor on the wall's floor, and can set the wall to the drawing's size. The sheet is kept whole in the project; <b>Re-crop or recalibrate</b> reopens it, and other walls can <b>Use a sheet in this project</b> without adding it again. On the Elevations tab a dashed red box shows what <b>prints on the page</b>. <b>Calibration is required:</b> a client elevation added any way is marked <b>Not calibrated</b> (a red banner on the wall, Preflight lists it) and cannot be shown in the deck until it is. <b>Calibrate</b> now says on the wall what to click, draws the line it measured, and stops after two clicks.<br><br><strong>20.64</strong> <b>Frames printed as outlines show what's inside them again.</b> On a wall set to <b>Frames as outlines</b>, the install page printed empty black boxes with the client drawing showing through, while the Elevations tab showed the grey blocks lettered A, B, C. Each outline now has a white inside with the grey block and its letter when Wireframe is on, or the artwork once it's placed, the same as the Elevations tab. The frame itself is still a plain black outline with no shadow.<br><br><strong>20.63</strong> <b>The client elevation is cropped to the wall in the editor too, and the caption is plain Elevation again.</b> On a wall whose client elevation prints cropped to the wall, the Elevations tab now crops it at the wall the same way, so the editor shows what the page prints (the whole image still shows while you Place or Calibrate it). The caption under the drawing reads just <b>Elevation</b>; the source sheet is only added when you type one on the Wall tab.<br><br><strong>20.62</strong> <b>A wall page can print the client's whole drawing, with the art as outlines.</b> On the Elevation tab, Wall tab, once a client elevation is <b>Shown in deck</b>: choose <b>Print the whole drawing</b> to print everything you placed (the doors, returns and cabinets either side of the art wall) instead of cutting it off at the wall, so the install team sees the wall in its room and a wrong elevation is easy to spot. Beside it, <b>Frames as outlines</b> prints each piece as a plain black outline so the drawing reads through. The caption under the drawing now names the source sheet (Elevation \u00b7 AI4101-02), read off the drawing's name; type your own, or clear it to print just Elevation. <b>All walls</b> sets the drawing and the frame style on every wall at once.<br><br><strong>20.61</strong> <b>A border on a picture box now prints in the PDF.</b> A stroke set on an image box (a plan, a site photo) showed in Deck Studio but was left out of the exported PDF; it now prints in the same colour and weight.<br><br><strong>20.60</strong> <b>A thin grey border round the plan on floorplan pages.</b> A plan cropped to a section used to end in lines running off into space; a light 0.5 pt grey line round it now shows the crop is on purpose. It is on by default. To turn it off, open a floorplan page in Deck Studio, Plan tab: untick <b>Border round the plan</b> for that page, or use <b>All plans</b> to switch it on or off on every floorplan page at once.<br><br><strong>20.59</strong> <b>The red ELEVATION REQUIRED stamp no longer runs into the plan, and you can click it.</b> On a wall page, a note under the stamp that wraps to two lines now lifts the stamp up instead of growing down into the floor plan thumbnail. In Deck Studio, click the stamp for three choices: <b>Edit the note on this wall</b> (opens the wall in Elevations with the note ready to type), <b>Remove Elevation required</b>, or <b>Make it a movable note on this page</b>, which turns this page's stamp into two ordinary notes you can drag, nudge and retype (the wall's own stamp steps aside on that page).<br><br><strong>20.58</strong> <b>A client or brand logo uploaded as an SVG prints sharp at any zoom.</b> If the logo is one colour, the footer draws it as shapes, the same way it draws the Farmboy logo: in its own colour on light pages, white on dark ones. Logos exported from Illustrator work, rounded corners, circles and transforms included. An SVG with more than one colour, outlines (strokes), gradients, clipping masks or embedded pictures prints as a picture, as before. PNG and JPG logos still print as pictures; for the sharpest footer, upload a one-colour SVG.<br><br><strong>20.57</strong> <b>The Farmboy logo in the PDF is now vector.</b> It used to go in as a picture, which some PDF viewers drew with jagged edges at normal zoom (zoomed in it looked fine). The footer and cover logo are now drawn as shapes, so they stay sharp at any zoom, in any viewer and in print. A client or brand logo you add to the footer is now smoothly scaled to print size when it's added, instead of going in at full upload size, and its white version on dark pages keeps soft edges instead of a stair-stepped outline.<br><br><strong>20.56</strong> <b>Order workbook: one Excel file a PM can start the purchase order from.</b> Frame Dashboard, Export menu, <b>Order workbook (Excel)</b> (also on Production, Pricing). The first tab is a Farmboy-branded order sheet: our logo, the project and client, yellow cells for the PM (Salesforce opportunity, PO, status, dates), then every piece with its picture, item and image code, title, location, sizes, frame, mat, glass, paper, vendor, quantity and prices, with totals that stay live in Excel (shipping, installation and tax are yellow for the PM). The second tab is the Salesforce SF Import Template, its 11 columns at the top and nothing else, so it can be imported as it stands or saved as a CSV; the third is the Vendor codes list. The Salesforce CSV button still works and matches the tab line for line.<br><br><strong>20.55</strong> <b>Clicking a pin on a floor plan highlights it instead of opening its spec page.</b> In Deck Studio, a click on a pin lights it up along with its line in the legend, so a small nudge while moving a pin no longer jumps you to the spec page. The highlighted legend line gets a diamond grip on the left (drag it up or down the list) and up and down arrows on the right (move it one place per click). The pin number and the legend update together and stay highlighted as the code changes. Click the legend line itself to open the spec page. Click the picked pin again, click empty plan, or press Esc to let it go. Hover a legend line to see its pin. Pins in the exported PDF still link to their spec pages.<br><br><strong>20.54</strong> <b>The Coding cheat sheet opens as a popup.</b> The <b>Coding cheat sheet</b> button at the top of Help (or <b>Open as a popup</b> in its Reference section) opens the sheet in a small window that floats over your work and stays open: drag it by its title bar, pick a part from its tabs (naming supporting files, art types, public domain sources and rules, remixing, new asset codes, spec page fields), close it with the x or Esc. Supporting file names now say why the date is the drawing set's: a client's updated set shows at a glance which plan or elevation is current.
 <strong>20.53</strong> <b>The studio's Coding cheat sheet is in Help.</b> Help > Reference has a <b>Coding cheat sheet</b> section: how to name supporting files (PLAN, ELEV, REND, MOCK, FINISH, FRAME and REF codes), the art types and their image codes with Medium or Application, the approved public domain sources, the public domain and Creative Commons rules, which assets can be remixed and under what code, how a new asset is coded, and what each spec page row holds.
@@ -55226,7 +55226,7 @@ async function batchDownloadAllFramesAsZip() {
         return _toast('Nothing to Pack', 'There are no frames in the project yet. Add some via the Dashboard before running a batch export.');
     }
     if (typeof JSZip === 'undefined') {
-        return showInfoModal('Library Not Loaded', 'JSZip failed to load (network issue?). Refresh the page and try again — if it keeps failing the CDN may be blocked by your network.');
+        return showInfoModal('Library Not Loaded', 'JSZip failed to load (network issue?). Refresh the page and try again.');
     }
 
     // Reset cancel flag for this run; show modal in 'running' state
@@ -58498,7 +58498,7 @@ function _printOutputHintText(row) {
     return {
         warn: !n,
         text: n
-            ? n + ' print file' + (n === 1 ? '' : 's') + ' — panel ' + letters + '. Edit in Elevations, Window Panels.'
+            ? n + ' print file' + (n === 1 ? '' : 's') + ': panel ' + letters + '. Edit in Elevations, Window Panels.'
             : 'No window panels on this wall yet. Add them in Elevations, Window Panels, then this graphic splits to match.'
     };
 }
@@ -60643,7 +60643,7 @@ function _underlayCalPreflight() {
     const out = [];
     (elevations || []).forEach((e, i) => {
         const u = _elevUnderlay(e);
-        if (u && !_underlayCalibrated(u)) out.push({ sev: 'warn', text: String((e && e.name) || ('Wall ' + (i + 1))) + ' — client elevation not calibrated, so its scale is a guess. Calibrate it on the Elevation tab, Wall tab, before placing art.', idx: null });
+        if (u && !_underlayCalibrated(u)) out.push({ sev: 'warn', text: String((e && e.name) || ('Wall ' + (i + 1))) + ': client elevation not calibrated, so its scale is a guess. Calibrate it on the Elevation tab, Wall tab, before placing art.', idx: null });
     });
     return out;
 }
@@ -60968,7 +60968,7 @@ function renderUnderlayControls() {
             <div class="gz-run-head"><span class="gz-run-name">Calibrating</span>
               <button class="gz-btn" onclick="_ulCancelCalibrate()">Cancel</button></div>
             <div class="gz-sub" style="margin:0;">Click the two ends of something on the image whose real
-               size you know — the baseboard, a door width, a ceiling height. ${_ulCalFirst ? 'Now click the second point.' : ''}</div>
+               size you know: the baseboard, a door width, a ceiling height. ${_ulCalFirst ? 'Now click the second point.' : ''}</div>
           </div>`;
     }
     const _uncal = !_underlayCalibrated(u);
@@ -61095,7 +61095,7 @@ function renderContextControls() {
         const len = p.lengthIn ? ', ' + _gzFmt(p.lengthIn) + '&quot; long' : '';
         html += `<button class="ctx-chip${armed ? ' ctx-chip-on' : ''}" onclick="armContextShape('${p.key}')"
                     ondblclick="addContextBlock('${p.key}')"
-                    title="${_svgEsc(p.name)} — ${_gzFmt(p.w)}&times;${_gzFmt(p.h)}&quot;${aff}${len}. Click it, then CLICK the wall to place it at exactly this size, or DRAG to give it your own.">
+                    title="${_svgEsc(p.name)}: ${_gzFmt(p.w)}&times;${_gzFmt(p.h)}&quot;${aff}${len}. Click it, then CLICK the wall to place it at exactly this size, or DRAG to give it your own.">
                   <span class="ctx-chip-ico ctx-ico-${p.shape} ctx-ico-fill-${p.fill || 'plain'}"></span><span>${_svgEsc(p.name)}</span>
                 </button>`;
     });
@@ -61109,7 +61109,7 @@ function renderContextControls() {
                   title="Every block in the library on one sheet, drawn to one scale. Click one to place it.">See all blocks</button></div>`;
     if (!blocks.length) {
         html += `<div class="gz-hint">Nothing on this wall but art. Add a block for a door, window,
-                 TV or run of millwork — art draws in front of it, and it prints on the elevation so
+                 TV or run of millwork: art draws in front of it, and it prints on the elevation so
                  the client can see what the art is working around.</div>`;
     } else {
         // Bulk actions, above the list rather than at the bottom of it: the whole point
@@ -61150,7 +61150,7 @@ function renderContextControls() {
                 ${CONTEXT_SHAPES.map(s => `<option value="${s}"${s === shape ? ' selected' : ''}>${s === 'rect' ? 'Box' : s === 'ellipse' ? 'Circle' : s === 'shelf' ? 'Shelf' : 'TV'}</option>`).join('')}
               </select>
               <select class="gz-in ctx-shape-pick" onchange="setContextFill(${ci}, this.value)"
-                      title="Surface — what this thing is made of">
+                      title="Surface: what this thing is made of">
                 ${CONTEXT_FILLS.map(s => `<option value="${s}"${s === fill ? ' selected' : ''}>${s === 'plain' ? 'Plain' : s === 'wood' ? 'Wood' : 'Glass'}</option>`).join('')}
               </select>
               <!-- Disabled rather than hidden when an item has no side: a control that
@@ -61182,7 +61182,7 @@ function renderContextControls() {
             </div>
             <div class="gz-count" style="margin-top:6px;">
               <button class="gz-btn${_ctxLocked(b) ? ' gz-btn-on' : ''}" onclick="toggleContextLock(${ci})"
-                      title="Keep this object's true proportions when either dimension changes — scaling it up can then never stretch or squash the drawing">${_ctxLocked(b) ? '&#128274;' : '&#128275;'} Aspect</button>
+                      title="Keep this object's true proportions when either dimension changes: scaling it up can then never stretch or squash the drawing">${_ctxLocked(b) ? '&#128274;' : '&#128275;'} Aspect</button>
               <button class="gz-btn" onclick="resetContextAspect(${ci})"
                       title="Undo any stretch, keeping the current width">Un-stretch</button>
               <button class="gz-btn${_ctxAvoid(b) ? ' gz-btn-on' : ''}" data-ctx-avoid="${ci}" onclick="toggleContextAvoid(${ci})"
@@ -66529,7 +66529,7 @@ function _samplePreflight() {
     items.forEach(it => {
         if (it.st !== 'rejected') return;
         const what = it.kind === 'f' ? 'frame' : 'mat';
-        out.push({ sev: 'err', text: it.code + ' — ' + what + ' rejected by the client, still on ' + it.ids.join(', ') + (it.use ? ' (replace with ' + it.use + ')' : ''), idx: null, prod: prod });
+        out.push({ sev: 'err', text: it.code + ': ' + what + ' rejected by the client, still on ' + it.ids.join(', ') + (it.use ? ' (replace with ' + it.use + ')' : ''), idx: null, prod: prod });
     });
     if (ifs) {
         const open = items.filter(it => it.st !== 'approved' && it.st !== 'rejected');
@@ -66563,8 +66563,8 @@ function _pinMovePreflight(pages) {
         seen[key] = true;
         const n = _deckLvlOf((tp || ck).lv), i = planIdx(n);
         out.push(tp
-            ? { sev: ifs ? 'err' : 'warn', pinMove: key, text: key + ' \u2014 moved to ' + lvName(n) + ' and has no spot on its plan yet (its amber ? pin is not printed). Drag it into place, or click it to keep it there.', idx: i >= 0 ? i : null }
-            : { sev: ifs ? 'err' : 'warn', pinMove: key, text: key + ' \u2014 changed sector; its pin on ' + lvName(n) + ' may be in the old spot. Check it, then Keep spot or drag it.', idx: i >= 0 ? i : null });
+            ? { sev: ifs ? 'err' : 'warn', pinMove: key, text: key + ': moved to ' + lvName(n) + ' and has no spot on its plan yet (its amber ? pin is not printed). Drag it into place, or click it to keep it there.', idx: i >= 0 ? i : null }
+            : { sev: ifs ? 'err' : 'warn', pinMove: key, text: key + ': changed sector; its pin on ' + lvName(n) + ' may be in the old spot. Check it, then Keep spot or drag it.', idx: i >= 0 ? i : null });
     });
     return out;
 }
@@ -66582,7 +66582,7 @@ function _readinessPreflight() {
     });
     order.forEach(g => {
         if (Object.keys(g.sigs).length < 2) return;
-        out.push({ sev: 'err', text: g.code + ' — one image code on different pictures (' + g.ids.join(', ') + '). Give the changed picture its own code.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: g.ids[0] } });
+        out.push({ sev: 'err', text: g.code + ': one image code on different pictures (' + g.ids.join(', ') + '). Give the changed picture its own code.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: g.ids[0] } });
     });
     if (!ifs) return out;
     const TBD = /\bTBD\b/i;
@@ -66593,12 +66593,12 @@ function _readinessPreflight() {
         if (!ic || TBD.test(ic)) bad.push('Image code');
         try { (buildSpecStrings(r).lines || []).forEach(l => { if (l && TBD.test(String(l.value || ''))) bad.push(l.label); }); } catch (e) {}
         if (TBD.test(String(r.notes || ''))) bad.push('Notes');
-        if (bad.length) out.push({ sev: 'err', text: r.id + ' — still TBD in an IFS: ' + bad.join(', '), idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
+        if (bad.length) out.push({ sev: 'err', text: r.id + ': still TBD in an IFS: ' + bad.join(', '), idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
     });
     try {
         _catPlaces().forEach(place => {
             const n = _catTree(place).reduce((a, t) => a + t.opts.length, 0);
-            if (n > 1) out.push({ sev: 'warn', text: place + ' — still shows ' + n + ' options in an IFS. Delete the ones the client did not choose.', idx: null });
+            if (n > 1) out.push({ sev: 'warn', text: place + ': still shows ' + n + ' options in an IFS. Delete the ones the client did not choose.', idx: null });
         });
     } catch (e) {}
     try {
@@ -66663,17 +66663,17 @@ function _leftoverPreflight(pages) {
                 if (code && body.indexOf(code) >= 0) continue;
                 if (pname.length >= 4 && body.indexOf(pname.slice(0, 12)) >= 0) continue;
                 flagged['s' + x.i] = 1;
-                out.push({ sev: ifs ? 'err' : 'warn', text: _dsPageLabel(x.d) + ' — says “' + m[0] + '”, which is not this project (' + (meta.code || (nmEl && nmEl.value) || 'Project tab') + '). Text copied from another job?', idx: x.i });
+                out.push({ sev: ifs ? 'err' : 'warn', text: _dsPageLabel(x.d) + ': says “' + m[0] + '”, which is not this project (' + (meta.code || (nmEl && nmEl.value) || 'Project tab') + '). Text copied from another job?', idx: x.i });
                 break;
             }
         }
         if (ifs && !flagged['p' + x.i] && /\b(?:elevation|floor ?plan|drawing)s? pending\b/i.test(x.t)) {
             flagged['p' + x.i] = 1;
-            out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ' — says “Pending” in an IFS. If the drawing is on the page, delete the words; if it is missing, say ELEVATION REQUIRED in red and what is needed.', idx: x.i });
+            out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ': says “Pending” in an IFS. If the drawing is on the page, delete the words; if it is missing, say ELEVATION REQUIRED in red and what is needed.', idx: x.i });
         }
         if (ifs && !flagged['n' + x.i] && /\b(?:title|artist)\s*:?\s*n\s*\/\s*a\b/i.test(x.t)) {
             flagged['n' + x.i] = 1;
-            out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ' — a title or artist reads N/A in an IFS. Give the real credit, or delete the box for a piece that has none.', idx: x.i });
+            out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ': a title or artist reads N/A in an IFS. Give the real credit, or delete the box for a piece that has none.', idx: x.i });
         }
     });
     return out;
@@ -66690,14 +66690,14 @@ function _ifsAuditPreflight(pages) {
         if (!c) return;
         (seen[c] = seen[c] || []).push(r.id);
     });
-    Object.keys(seen).forEach(c => { if (seen[c].length > 1) out.push({ sev: 'err', text: seen[c].join(' and ') + ' — two placements with the same code. Each code must mean one place.', idx: null, go: go({ id: seen[c][0] }) }); });
+    Object.keys(seen).forEach(c => { if (seen[c].length > 1) out.push({ sev: 'err', text: seen[c].join(' and ') + ': two placements with the same code. Each code must mean one place.', idx: null, go: go({ id: seen[c][0] }) }); });
     // Words left from a template, and OPTION headings once the deck is final.
     const ifs = _deckIsIFS();
     const flagged = {};
     _pfPageTexts(pages).forEach(x => {
         const m = PAGE_PLACEHOLDER_RE.exec(x.t);
-        if (m && !flagged['p' + x.i]) { flagged['p' + x.i] = 1; out.push({ sev: ifs ? 'err' : 'warn', text: _dsPageLabel(x.d) + ' — still says “' + m[0] + '” (template text)', idx: x.i }); }
-        if (ifs && /\bOPTION\b/.test(x.t) && !flagged['o' + x.i]) { flagged['o' + x.i] = 1; out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ' — an OPTION heading in an IFS. Show only what the client chose.', idx: x.i }); }
+        if (m && !flagged['p' + x.i]) { flagged['p' + x.i] = 1; out.push({ sev: ifs ? 'err' : 'warn', text: _dsPageLabel(x.d) + ': still says “' + m[0] + '” (template text)', idx: x.i }); }
+        if (ifs && /\bOPTION\b/.test(x.t) && !flagged['o' + x.i]) { flagged['o' + x.i] = 1; out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ': an OPTION heading in an IFS. Show only what the client chose.', idx: x.i }); }
     });
     if (!ifs) return out;
     rows.forEach(r => {
@@ -66714,8 +66714,8 @@ function _ifsAuditPreflight(pages) {
             if (bad(r.artworkTitle)) warns.push('title');
             if (bad(r.artist)) warns.push('artist');
         }
-        if (errs.length) out.push({ sev: 'err', text: r.id + ' — no ' + errs.join(' or ') + ' in an IFS', idx: null, go: go(r) });
-        if (warns.length) out.push(Object.assign({ sev: 'warn', text: r.id + ' — no ' + warns.join(', ') + ' in an IFS', idx: null, go: go(r) }, (warns.indexOf('title') >= 0 || warns.indexOf('artist') >= 0) ? { prod: { tab: 'labels' } } : {}));
+        if (errs.length) out.push({ sev: 'err', text: r.id + ': no ' + errs.join(' or ') + ' in an IFS', idx: null, go: go(r) });
+        if (warns.length) out.push(Object.assign({ sev: 'warn', text: r.id + ': no ' + warns.join(', ') + ' in an IFS', idx: null, go: go(r) }, (warns.indexOf('title') >= 0 || warns.indexOf('artist') >= 0) ? { prod: { tab: 'labels' } } : {}));
     });
     return out;
 }
@@ -66739,7 +66739,7 @@ function _artTypePreflight(pages) {
     _deckSpecRows().forEach(r => {
         if (!r || !r.id) return;
         const shop = _shopHostOf(r);
-        if (shop && _rowIsOriginalCode(r)) out.push({ sev: 'warn', text: r.id + ' — bought from ' + shop + ' but coded as an original. A shop piece is sourced (FSO); show its real colour and finish, not the seller’s render.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
+        if (shop && _rowIsOriginalCode(r)) out.push({ sev: 'warn', text: r.id + ': bought from ' + shop + ' but coded as an original. A shop piece is sourced (FSO); show its real colour and finish, not the seller’s render.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
     });
     // Notes against the work on their page: spec pages only, where the page IS the pieces.
     const notes = {};
@@ -66748,8 +66748,8 @@ function _artTypePreflight(pages) {
         if (d.kind !== 'spec' || d._install) return;
         const mem = (d.members && d.members.length) ? d.members : (d.row ? [d.row] : []);
         const comm = mem.filter(_rowIsCommission);
-        if (notes[i] && !comm.length) out.push({ sev: 'warn', text: _dsPageLabel(d) + ' — carries the commission note, but nothing on it is a commission. Use the note that fits the work.', idx: i });
-        if (!notes[i] && comm.length) out.push({ sev: 'warn', text: _dsPageLabel(d) + ' — ' + comm.map(r => r.id).join(', ') + (comm.length === 1 ? ' is a commission' : ' are commissions') + ' with no commission note (Text menu › Commission note).', idx: i });
+        if (notes[i] && !comm.length) out.push({ sev: 'warn', text: _dsPageLabel(d) + ': carries the commission note, but nothing on it is a commission. Use the note that fits the work.', idx: i });
+        if (!notes[i] && comm.length) out.push({ sev: 'warn', text: _dsPageLabel(d) + ': ' + comm.map(r => r.id).join(', ') + (comm.length === 1 ? ' is a commission' : ' are commissions') + ' with no commission note (Text menu › Commission note).', idx: i });
     });
     return out;
 }
@@ -66781,7 +66781,7 @@ function _printResPreflight() {
         if (ppi >= min) return;
         const sz = _rowOpeningAndPrint(r);
         const dims = _fmtUnitNum(sz.printW, dashUnit) + ' × ' + _fmtUnitNum(sz.printH, dashUnit) + ' ' + dashUnit;
-        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ' — the picture is ' + r.artLink.pw + ' × ' + r.artLink.ph + ' px: ' + Math.round(ppi) + ' ppi at its ' + dims + ' print. It needs about ' + min + ' to print sharp; ask for a bigger file.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
+        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ': the picture is ' + r.artLink.pw + ' × ' + r.artLink.ph + ' px: ' + Math.round(ppi) + ' ppi at its ' + dims + ' print. It needs about ' + min + ' to print sharp; ask for a bigger file.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
     });
     return out;
 }
@@ -66797,7 +66797,7 @@ function _sizeMathPreflight() {
         const sz = _rowOpeningAndPrint(r);
         if (!sz.short) return;
         const f = (v) => _fmtUnitNum(parseFloat(v) || 0, dashUnit);
-        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ' — the frame (' + f(r.fW) + ' ' + dashUnit + ' a side) and mats leave no opening in a ' + f(r.extW) + ' × ' + f(r.extH) + ' ' + dashUnit + ' overall. Check the overall size, frame width and mats.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
+        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ': the frame (' + f(r.fW) + ' ' + dashUnit + ' a side) and mats leave no opening in a ' + f(r.extW) + ' × ' + f(r.extH) + ' ' + dashUnit + ' overall. Check the overall size, frame width and mats.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
     });
     return out;
 }
@@ -66897,11 +66897,11 @@ function _canvasSidesPreflight() {
         const info = _canvasSidesInfo(r);
         if (!info) return;
         const go = { kind: 'piece', label: 'Piece', rowId: r.id };
-        if (!info.mode) { out.push({ sev: 'warn', text: r.id + ' — say how the canvas sides are made: the picture wraps (crop into it), mirror the edge, or extend it in production (Sides, on the dashboard).', idx: null, go: go }); return; }
+        if (!info.mode) { out.push({ sev: 'warn', text: r.id + ': say how the canvas sides are made: the picture wraps (crop into it), mirror the edge, or extend it in production (Sides, on the dashboard).', idx: null, go: go }); return; }
         if (info.short.length) {
             const f = (v) => _fmtUnitNum(Math.max(0, v), dashUnit) + ' ' + dashUnit;
             const least = Math.min.apply(null, info.short.map(k => info.spare[k]));
-            out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ' — the picture wraps round the sides, but the crop leaves only ' + f(least) + ' of the ' + f(info.wrap) + ' it needs on the ' + info.short.join(', ') + '. Use Make room on the dashboard, or pick Mirror or Extend.', idx: null, go: go });
+            out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ': the picture wraps round the sides, but the crop leaves only ' + f(least) + ' of the ' + f(info.wrap) + ' it needs on the ' + info.short.join(', ') + '. Use Make room on the dashboard, or pick Mirror or Extend.', idx: null, go: go });
         }
     });
     return out;
@@ -66911,7 +66911,7 @@ function _maxMakePreflight() {
     _deckSpecRows().forEach(r => {
         if (!r || !r.id) return;
         const cd = _canvasDepthIssue(r);
-        _maxMakeIssues(r).concat(cd ? [cd] : []).forEach(t => out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ' — ' + t, idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } }));
+        _maxMakeIssues(r).concat(cd ? [cd] : []).forEach(t => out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ': ' + t, idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } }));
     });
     return out;
 }
@@ -66928,7 +66928,7 @@ function _imgCodeShapePreflight() {
         if (!r || !r.id || !r.artworkUrl) return;
         const ic = _imgCodeClean(r.imageCode || '');
         if (!ic || /\bTBD\b/i.test(ic) || HOUSE_IMG_CODE_RE.test(ic)) return;
-        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ' — image code “' + ic + '” is not a house code (like FAO.010.00031). Give the picture its prefix and number so the vendor can find the file.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
+        out.push({ sev: ifs ? 'err' : 'warn', text: r.id + ': image code “' + ic + '” is not a house code (like FAO.010.00031). Give the picture its prefix and number so the vendor can find the file.', idx: null, go: { kind: 'piece', label: 'Piece', rowId: r.id } });
     });
     return out;
 }
@@ -66971,7 +66971,7 @@ function _stagePreflight(pages) {
         const what = [wrongV, wrongStage.length ? wrongStage[0] : null].filter(Boolean).join(', ');
         const key = x.i + '|' + what;
         if (seen[key]) return; seen[key] = 1;
-        out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ' — says ' + what + ', but this deck is ' + truth + ' (Project tab). Update the page or the Project tab.', idx: x.i });
+        out.push({ sev: 'warn', text: _dsPageLabel(x.d) + ': says ' + what + ', but this deck is ' + truth + ' (Project tab). Update the page or the Project tab.', idx: x.i });
     });
     return out;
 }
