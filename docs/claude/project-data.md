@@ -110,7 +110,7 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **ONE SECOND UNIT PER PROJECT (18.37).** `editorialContent.specDualUnit` drives spec
   pages AND elevations (`_elevDualUnit()` returns `_specDualUnit()`); the old per-computer
   `elevDualUnit` localStorage switch is gone. `setProjectDualUnit` is the one writer.
-  Units UI is Settings > Units (`openUnitMenu`; the header chip was removed in 18.57) and
+  Units UI is Settings > Units (`openAppSettings('units')`; the header chip was removed in 18.57) and
   the Project tab's `#projUnitsHost`; both
   are built by `_unitControlsInto`. New projects get `'mm'` in `_startNewProject` (NOT
   `_editorialDefaults`, or every harness would print dual units); `_editorialFromFile`

@@ -86,7 +86,7 @@ window.JSZip = require(path.join(root, 'lib-jszip.min.js'));
 const TAIL = [
     '_autosaveToldUser = true;',
     'window.__fx = {',
-    '  setup: setupWorkFolder, create: createProjectFolder, dialog: openProjectFolderDialog, legacy: createDesignFolder,',
+    '  setup: setupWorkFolder, create: createProjectFolder, dialog: openProjectFolderDialog,',
     '  deliver: _deliverPdf, looks: _jobCodeLooksRight, subs: DESIGN_SUBFOLDERS, top: PJF_TEMPLATE_TOP,',
     '  safe: _pjfSafeName, levels: _pjfParseLevels, isDropbox: _pjfLooksLikeDropbox, newForm: _startScreenNewForm,',
     '  get root() { return _pjfRoot; }, clearRoot: function () { _pjfRoot = null; _linkMemStore.clear(); },',
@@ -376,16 +376,6 @@ check('the dialog: a remembered folder needing a fresh OK shows Allow access and
     await wait(() => !m.querySelector('.pjf-go').disabled);
     if (m.querySelector('.pjf-go').disabled) throw new Error('Create still off after Allow access');
     m.querySelector('.pjf-cancel').click(); await p;
-});
-
-check('the old entry point opens the dialog and never writes straight away', async () => {
-    reset();
-    const root = makeDir('00 ACTIVE PROJECTS'); nextPick = root;
-    const p = fx.legacy({});
-    await wait(() => doc.querySelector('.pjf-modal'));
-    if (!doc.querySelector('.pjf-modal')) throw new Error('no dialog');
-    if (picks || count(root)) throw new Error('it picked or wrote without the dialog');
-    doc.querySelector('.pjf-modal .pjf-cancel').click(); await p;
 });
 
 // ── no folder access (Safari, Firefox) ──────────────────────────────────

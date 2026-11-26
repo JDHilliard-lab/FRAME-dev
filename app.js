@@ -6,7 +6,7 @@
 // Update APP_VERSION on each release. APP_BUILD is derived from the URL (see
 // below) — the version pill turns orange on the dev site to make it obvious at a
 // glance which build you are looking at.
-const APP_VERSION = '20.82';
+const APP_VERSION = '20.83';
 const IDML_STYLE_SEED = [{"id":"sty_cover_title","name":"Cover Title","group":"Cover","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.01},{"id":"sty_cover_title_centered","name":"Cover Title (Centered)","group":"Cover","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#ffffff","align":"center","caps":"upper","track":0.01},{"id":"sty_cover_location","name":"Cover Location","group":"Cover","font":"serif","size":0.0222,"bold":false,"italic":false,"color":"#ffffff","align":"right","caps":"none","track":0.0},{"id":"sty_cover_project_code","name":"Cover Project Code","group":"Cover","font":"serif","size":0.0222,"bold":false,"italic":false,"color":"#ffffff","align":"right","caps":"none","track":0.0},{"id":"sty_toc_section_title","name":"TOC Section Title","group":"Table of Contents","font":"serif","size":0.0241,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_toc_entry","name":"TOC Entry","group":"Table of Contents","font":"serif","size":0.0185,"bold":false,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_section_heading","name":"Section Heading","group":"Header","font":"display","size":0.0556,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_header_one_xl","name":"Header One (XL)","group":"Header","font":"display","size":0.0444,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_paragraph_heading_right","name":"Paragraph Heading (Right)","group":"Header","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"right","caps":"upper","track":0.01},{"id":"sty_body_copy_standard","name":"Body Copy (Standard)","group":"Body Copy","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"justify","caps":"none","track":0.0},{"id":"sty_body_copy_large_+_bold","name":"Body Copy (Large + Bold)","group":"Body Copy","font":"serif","size":0.0185,"bold":true,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_body_copy_primary","name":"Body Copy (Primary)","group":"Body Copy","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"justify","caps":"none","track":0.0},{"id":"sty_body_description","name":"Body Description","group":"Body Text","font":"serif","size":0.0167,"bold":false,"italic":false,"color":"#333333","align":"left","caps":"none","track":0.0},{"id":"sty_body_subheading","name":"Body Subheading","group":"Body Text","font":"serif","size":0.0204,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_spec_copy","name":"Spec Copy","group":"Spec Page","font":"serif","size":0.0148,"bold":false,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_spec_subject","name":"Spec Subject","group":"Spec Page","font":"serif","size":0.0148,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.01},{"id":"sty_spec_notes","name":"Spec Notes","group":"Spec Page","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#939597","align":"left","caps":"none","track":0.005},{"id":"sty_spec_static_caption","name":"Spec Static Caption","group":"Spec Page","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#999999","align":"left","caps":"none","track":0.0},{"id":"sty_image_code","name":"Image Code","group":"Captions","font":"serif","size":0.012,"bold":false,"italic":true,"color":"#7f7f7f","align":"right","caps":"none","track":0.01},{"id":"sty_caption_image_code","name":"Caption Image Code","group":"Captions","font":"serif","size":0.0111,"bold":false,"italic":false,"color":"#bfbfbf","align":"left","caps":"none","track":0.0},{"id":"sty_artist_name","name":"Artist Name","group":"Captions","font":"serif","size":0.0139,"bold":true,"italic":false,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_artwork_title","name":"Artwork Title","group":"Captions","font":"serif","size":0.013,"bold":false,"italic":true,"color":"#222222","align":"left","caps":"none","track":0.0},{"id":"sty_thank_you_\u2014_name","name":"Thank You \u2014 Name","group":"Thank You","font":"display","size":0.0417,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.0},{"id":"sty_thank_you_\u2014_role","name":"Thank You \u2014 Role","group":"Thank You","font":"serif","size":0.0148,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_thank_you_\u2014_contact","name":"Thank You \u2014 Contact","group":"Thank You","font":"serif","size":0.013,"bold":false,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_subhead","name":"Subhead","group":"Subheadings","font":"display","size":0.0204,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.035},{"id":"sty_section_subheading_left","name":"Section Subheading (Left)","group":"Subheadings","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.01},{"id":"sty_section_subheading_right","name":"Section Subheading (Right)","group":"Subheadings","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#1a1a1a","align":"right","caps":"upper","track":0.01},{"id":"sty_section_subheading_serif","name":"Section Subheading (Serif)","group":"Subheadings","font":"serif","size":0.0139,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_subheading_white,_center","name":"Subheading (White, Center)","group":"Subheadings","font":"serif","size":0.013,"bold":false,"italic":false,"color":"#ffffff","align":"center","caps":"none","track":0.0},{"id":"sty_quote_\u2014_druk","name":"Quote \u2014 Druk","group":"Quotes","font":"display","size":0.0694,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.025},{"id":"sty_quote_\u2014_druk_alt","name":"Quote \u2014 Druk (Alt)","group":"Quotes","font":"display","size":0.0444,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"none","track":0.0},{"id":"sty_quote_\u2014_serif","name":"Quote \u2014 Serif","group":"Quotes","font":"serif","size":0.0417,"bold":false,"italic":false,"color":"#ffffff","align":"left","caps":"none","track":0.0},{"id":"sty_quote_\u2014_serif_white,_cap","name":"Quote \u2014 Serif (White, Caps)","group":"Quotes","font":"display","size":0.0333,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.01},{"id":"sty_display_keyword","name":"Display Keyword","group":"Keywords","font":"display","size":0.1111,"bold":true,"italic":false,"color":"#000000","align":"left","caps":"upper","track":0.01},{"id":"sty_keywords_full_page","name":"Keywords (Full Page)","group":"Keywords","font":"display","size":0.0556,"bold":true,"italic":false,"color":"#ffffff","align":"justify-all","caps":"none","track":0.02},{"id":"sty_brand_keyword","name":"Brand Keyword","group":"Keywords","font":"display","size":0.1852,"bold":true,"italic":false,"color":"#1a1a1a","align":"left","caps":"upper","track":0.01},{"id":"sty_moodboard_keyword","name":"Moodboard Keyword","group":"Keywords","font":"display","size":0.0833,"bold":true,"italic":false,"color":"#ffffff","align":"left","caps":"upper","track":0.0}];
 // The default fill for a placeholder shape, and the ONE definition of it. It was
 // written out nine times: the starter deck, the shape creator, the duplicate
@@ -538,7 +538,6 @@ function _tourDeckPage(kinds) {
     }
     _dsRenderRail(); _dsRenderCenter(); _dsRenderTools();
 }
-function _tourParentOf(id) { const el = document.getElementById(id); return el ? el.parentElement : null; }
 const FRAME_TOUR = [
     { ch: 0, title: 'Welcome to Farmhand',
       body: 'Farmhand turns a list of artwork into a client presentation: spec pages, wall elevations, floor plans and the PDF. This tour walks the job in the order a deck is built. It only looks around, so it cannot change your project. Use the arrow keys or the buttons, and Esc to leave at any point.' },
@@ -1302,12 +1301,6 @@ const FRAME_SWATCH_FAMILIES = [
     { name: 'Neutrals', colors: ['#000000', '#1a1a1a', '#4a4a4a', '#9c9c9c', '#b0b0b0', '#ffffff'] },
     { name: 'Accents',  colors: ['#e00000', '#c0392b', '#1f4e79', '#2e8b6f', '#c07b2e', '#6b4e9a'] },
 ];
-// Flat list, for the compact single-row swatch strips in the gear popups.
-function _frameSwatchList() {
-    const out = [];
-    FRAME_SWATCH_FAMILIES.forEach(f => f.colors.forEach(c => { if (out.indexOf(c) < 0) out.push(c); }));
-    return out;
-}
 // A black-to-grey ramp for things that are drawn as a SILHOUETTE rather than
 // coloured — currently just the scale figure. Same shape as a swatch family so it
 // goes through _frameSwatchesInto and comes out looking like every other swatch
@@ -1970,13 +1963,6 @@ function _fpMigrate() {
     if (_fpLevel < 0 || _fpLevel >= floorplanLevels.length) _fpLevel = 0;
 }
 function _fpActive() { _fpMigrate(); return floorplanLevels[_fpLevel]; }
-// Per-level 1-based callout number for each item (in dashProjectData order),
-// matching the Floorplan Key page numbering exactly.
-function _fpNumbers() {
-    const counts = {}, map = {};
-    (dashProjectData || []).forEach(it => { if (!it) return; const lv = it.level || 0; counts[lv] = (counts[lv] || 0) + 1; map[it.id] = counts[lv]; });
-    return map;
-}
 // Plan callout numbers come from the ART code itself, not a running count.
 // Set-pieces (ART.005-A, -B, -C, -D) share one group → one pin labelled "05".
 function _artGroupKey(code) {
@@ -3725,9 +3711,6 @@ function _wallAllSegs(o) {
     if (o && Array.isArray(o.wallLines) && o.wallLines.length) return o.wallLines.map(l => [l.x1, l.y1, l.x2, l.y2]);
     return (o && o.wallLine) ? _wallSegs(o.wallLine, o.wallPanels) : [];
 }
-function _fpGroupsOnLevel(level) {
-    return (typeof _fpGroups === 'function' ? _fpGroups(level) : []).filter(g => g.wallLine && (g.level || 0) === (level || 0));
-}
 function categoryColor(key) {
     const c = _artCats().find(c => c.key === (key || ''));
     return c ? c.color : '#444444';
@@ -4306,14 +4289,6 @@ function setAnnotFontWeight(wt) {
     applyAnnotationStyleFromModal();
 }
 
-function setSvgFrameMode(mode) {
-    svgFrameMode = mode;
-    saveSvgFrameMode();
-    const mTex = document.getElementById('svgModeTexture');
-    const mCol = document.getElementById('svgModeColor');
-    if (mTex) mTex.classList.toggle('active', mode === 'texture');
-    if (mCol) mCol.classList.toggle('active', mode === 'autocolor');
-}
 
 // Returns array of selected-and-active frames (refs into elevFrames).
 // Selection-only contract per user decision — no fallback to all-active.
@@ -4632,7 +4607,6 @@ let svgFrameMode = 'texture';
 function loadSvgFrameMode() {
     try { localStorage.removeItem('svgFrameMode'); } catch (e) {}   // the old remembered choice
 }
-function saveSvgFrameMode() {}
 
 // Compute the average color of an image (drawn small for speed). Returns a
 // hex string. Used by autocolor SVG mode so a wood-grain swatch becomes a
@@ -7208,12 +7182,6 @@ function applyOuterShadowsState(on) {
     }
 }
 
-function toggleOuterShadows() {
-    applyOuterShadowsState(!dashOuterShadowsOn);
-    try {
-        localStorage.setItem('dashOuterShadowsOn', dashOuterShadowsOn ? '1' : '0');
-    } catch (e) { /* private mode — skip persistence */ }
-}
 
 function initOuterShadowsToggle() {
     try {
@@ -8555,7 +8523,6 @@ function _elevPortalClose() {
     // real view pinned to a stale box.
     host.style.width = ''; host.style.height = '';
 }
-function _elevPortalIsOpen() { return _elevPortalDepth > 0; }
 
 // Helper: turn a free-form string into a filesystem-safe slug.
 // Spaces → underscores; strips anything not alphanumeric / dash / underscore.
@@ -9271,8 +9238,6 @@ function openProjectFolderDialog(opts) {
         })();
     });
 }
-// Kept for the Save menu and old callers: the dialog, never a straight write.
-function createDesignFolder(o) { return openProjectFolderDialog(o || {}); }
 // Safari and Firefox cannot make folders from a web page: hand over the empty structure.
 async function _downloadProjectFolderZip(o) {
     if (typeof JSZip === 'undefined') { showInfoModal('Project folder', 'This browser cannot make folders. Use Chrome or Edge.'); return 'failed'; }
@@ -12116,29 +12081,6 @@ function _catSyncAllOptions() {
     (elevations || []).forEach(e => { if (_catSyncOption(e)) moved = true; });
     return moved;
 }
-// The switch the Elevations panel offers. Per ELEVATION, like EGD wall mode and unlike
-// every deck-wide control near it.
-function toggleCatalogueMaster() {
-    const elev = elevations[currentElevIndex];
-    if (!elev) return;
-    if (_isCatalogueOption(elev)) {
-        _toast('This is an option', 'This wall is an art option of ' + (_catMasterOf(elev).name || 'its master') + '. Mark the master instead.');
-        return;
-    }
-    if (elev.catalogueMaster) {
-        if (_catOptionsOf(elev).length) {
-            _toast('Options are attached', 'Delete this wall\'s art options before turning the mockup off, or they lose the arrangement they follow.');
-            return;
-        }
-        delete elev.catalogueMaster;
-    } else {
-        elev.catalogueMaster = true;
-    }
-    initElevControls(); drawElevAll();
-    if (typeof _syncCatalogueBtn === 'function') _syncCatalogueBtn();
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-}
 // Duplicate, when the wall is a master. One row per SLOT, minted EMPTY: an option that
 // has not been filled in has to read as unfilled rather than as absent, which is the
 // only way a 200-image catalogue can be checked at all.
@@ -12401,76 +12343,6 @@ function _catAddArrangement(srcIdx, opts) {
         + ' by letter; only the positions are its own. It shares the placement\u2019s pin and gets its own breaker page.'
         + (carried.length ? ' Its first option carries the images from the wall you copied.' : ''));
     pushHistory();
-}
-// -- THE CHOICE IS MADE AT CREATION, NOT DEFAULTED -------------------------
-// Linked and free layouts look identical once they exist, so a default is a decision
-// made silently on a designer's behalf that they then have to discover. Asking once, at
-// the moment the wall is made, also puts the distinction in front of whoever meets it
-// first. The NAME is collected here for the same reason: Triptych is known now and gets
-// typed into a dialog that is already open, rather than hunted for in a panel later.
-function catArrangementAction() { _catLayoutChooser(currentElevIndex, 'layout'); }
-function catFrameSetAction() { _catLayoutChooser(currentElevIndex, 'set'); }
-function _catLayoutChooser(srcIdx, kind) {
-    const isSet = (kind === 'set');
-    const src = elevations[srcIdx];
-    if (!src) return;
-    const srcCode = _catBaseCode(src);
-    if (!srcCode) {
-        showInfoModal('No item code on this wall', 'A layout takes its code from the pieces on the wall, so place at least one piece carrying an item code (ART.1A) before adding a second layout for the same spot.');
-        return;
-    }
-    const anchor = _isCatalogueOption(src) ? _catMasterOf(src) : src;
-    const place = _catPlacementKey(_catBaseCode(anchor) || srcCode);
-    const prim = _catPrimaryArr(place);
-    const ov = document.createElement('div');
-    ov.className = 'frame-modal fm-nested';
-    ov.setAttribute('data-modal-backdrop', '');
-    ov.style.display = 'flex';
-    const card = document.createElement('div');
-    card.style.cssText = 'background:var(--bg-panel); border:1px solid var(--border); border-radius:var(--r-8); padding:20px; width:520px; max-width:92vw; max-height:88vh; overflow:auto;';
-    const h = document.createElement('div');
-    h.style.cssText = 'font-size:var(--fs-105); font-weight:700; color:var(--text-strong); margin-bottom:4px;';
-    h.textContent = isSet ? ('Add a frame set to ' + place) : ('Add a layout to ' + _catSetKey(_catBaseCode(anchor) || srcCode));
-    const sub = document.createElement('div');
-    sub.style.cssText = 'font-size:var(--fs-70); color:var(--text-muted); line-height:1.45; margin-bottom:14px;';
-    // The two sentences a designer needs: what this wall will BE, and what it will and
-    // will not follow. Said here rather than discovered later from a drawing that moved.
-    sub.textContent = isSet
-        ? ('A DIFFERENT SET OF FRAMES offered at the same spot: a single piece where this is a salon hang. Its frames are its own: add, remove and resize freely, and nothing reaches the other sets. It shares ' + place + '\u2019s pin on the floorplan and gets its own breaker page.')
-        : ('THE SAME FRAMES, REARRANGED. Sizes, mouldings and mats follow this frame set\u2019s primary layout by letter, so a resize there reaches this wall; only the positions are its own. It shares ' + place + '\u2019s pin and gets its own breaker page.');
-    const lbl = document.createElement('div');
-    lbl.style.cssText = 'font-size:var(--fs-65); color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:5px;';
-    lbl.textContent = 'Name (optional)';
-    const nameIn = document.createElement('input');
-    nameIn.type = 'text';
-    nameIn.placeholder = isSet ? 'Triptych' : 'Stacked right';
-    nameIn.maxLength = 40;
-    nameIn.style.cssText = 'width:100%; height:30px; margin-bottom:16px;';
-    const go = document.createElement('button');
-    go.className = 'action-btn';
-    go.textContent = isSet ? 'ADD FRAME SET' : 'ADD LAYOUT';
-    go.style.cssText = 'width:100%; height:30px; letter-spacing:0.3px; margin-bottom:9px;';
-    go.onclick = () => {
-        const label = nameIn.value.trim();
-        ov.remove();
-        _catAddArrangement(srcIdx, { newSet: isSet, label: label });
-    };
-    nameIn.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go.click(); });
-    const cancel = document.createElement('button');
-    cancel.className = 'action-btn btn-secondary';
-    cancel.textContent = 'Cancel';
-    cancel.style.cssText = 'width:auto; padding:0 16px; height:28px; margin-top:4px;';
-    cancel.onclick = () => ov.remove();
-    cancel.setAttribute('data-modal-close', '');
-    card.appendChild(h); card.appendChild(sub);
-    card.appendChild(lbl); card.appendChild(nameIn);
-    card.appendChild(go);
-    card.appendChild(cancel);
-    ov.appendChild(card);
-    // Backdrop and Escape come from the shared dialog handler, which knows a drag
-    // that started inside the card is not a click on the backdrop.
-    document.body.appendChild(ov);
-    try { nameIn.focus(); } catch (e) {}
 }
 // ── OPTIONS, FROM DECK STUDIO (17.89) ──────────────────────────────────────
 // Options live where they are presented. A designer looking at ART.1's breaker or
@@ -13444,14 +13316,6 @@ function toggleDashSection(id, btn) {
     }
 }
 
-function toggleDashSwatchDropdown() {
-    const s = document.getElementById('swatchDropdownList');
-    s.style.display = s.style.display === 'block' ? 'none' : 'block';
-}
-
-function setDashUnit(newUnit) {
-    setUnit(newUnit);
-}
 
 // Unified unit setter. Called by all 3 toggle locations (dashboard, elevation
 // Settings modal, header bar). Converts dashboard rows AND elevation frames
@@ -13544,7 +13408,6 @@ function _projUnitsSummaryInto(host) {
     txt.title = 'Sizes are typed in ' + NAME[main] + (dual ? ', and ' + dual + ' prints in brackets beside inches' : ', with no second unit') + '. Rounding: ' + used.map(u => pat(u) + ' ' + u).join(', ') + '. Change them in Settings, Units.';
     host.appendChild(txt);
 }
-function openUnitMenu() { openAppSettings('units'); }
 function setUnit(newUnit) {
     if (!UNIT_INFO[newUnit]) return;  // unknown unit, ignore
     if (dashUnit === newUnit && elevUnit === newUnit) return;  // already set
@@ -15961,23 +15824,6 @@ function syncDashLibraryFolder(e, getPath) {
 // (which already expects that property) consumes them unchanged.
 // =====================================================================
 
-function openLibrarySyncModal() {
-    document.getElementById('librarySyncModal').style.display = 'flex';
-    // Reset the drop zone visual to its idle state
-    const zone = document.getElementById('libraryDropZone');
-    zone.classList.remove('drag-over', 'processing');
-    document.getElementById('libraryDropZoneText').innerText = 'Drop folder here';
-    // Refresh the storage indicator each time the modal opens — counts/bytes
-    // are live so the user always sees current state.
-    refreshLibraryStorageStatus();
-    // Reset the clear button to its idle label (in case it was in
-    // confirm-armed state from a previous open).
-    const clearBtn = document.getElementById('libraryClearBtn');
-    if (clearBtn) {
-        clearBtn.textContent = 'Clear My Saved Swatches';
-        clearBtn.dataset.confirmArmed = '0';
-    }
-}
 
 // Populate the saved-swatches status row inside the sync modal. Called on
 // modal open and after every sync. Reads stats directly from localStorage
@@ -19064,56 +18910,6 @@ function buildPngFilename(row) {
 // block, and a footer (page number). Built in-browser with jsPDF (vendored),
 // reusing renderFrameToCanvas (artwork baked in) + buildSpecStrings. This is a
 // clean structural first version — exact styling is meant to be iterated on.
-// Draw the bottom-right scale cluster: a thin-bordered box containing a 6-ft
-// person silhouette and the piece thumbnail(s) drawn at the SAME real-world
-// scale, so viewers can read the art's size against the figure. `pieces` is an
-// array of { dataUrl, wIn, hIn } (overall framed size in inches).
-function _drawScaleCluster(doc, x, y, w, h, pieces) {
-    // Box
-    doc.setDrawColor(180, 180, 180);
-    doc.setLineWidth(0.75);
-    doc.setFillColor(255, 255, 255);
-    doc.rect(x, y, w, h, 'S');
-
-    const pad = 10;
-    const innerH = h - pad * 2;
-    const baseY = y + h - pad;            // feet sit on this baseline
-    // Person is 6 ft = 72". Fit the figure to ~85% of the inner height.
-    const figH = innerH * 0.85;
-    const ptPerIn = figH / 72;            // shared real-world scale for the box
-    const figX = x + pad;
-    // — Person silhouette (simple, drawn in vector) —
-    doc.setFillColor(40, 40, 40);
-    const fw = figH * 0.16;               // shoulder width ~ proportional
-    const cx = figX + fw / 2;
-    const headR = figH * 0.045;
-    // head
-    doc.circle(cx, baseY - figH + headR, headR, 'F');
-    // body (rounded rect-ish: torso + legs as a tapered blob via two rects)
-    const torsoTop = baseY - figH + headR * 2 + 1;
-    const torsoH = (baseY - torsoTop) * 0.55;
-    doc.setFillColor(40, 40, 40);
-    doc.roundedRect(cx - fw / 2, torsoTop, fw, torsoH, fw * 0.3, fw * 0.3, 'F');
-    // legs (two narrow rects)
-    const legW = fw * 0.34, legGap = fw * 0.12;
-    const legTop = torsoTop + torsoH - 1;
-    const legH = baseY - legTop;
-    doc.rect(cx - legGap / 2 - legW, legTop, legW, legH, 'F');
-    doc.rect(cx + legGap / 2, legTop, legW, legH, 'F');
-
-    // — Thumbnails to the right of the figure, same scale, bottom-aligned —
-    let tx = figX + fw + 12;
-    pieces.forEach(pc => {
-        if (!pc.dataUrl || !pc.wIn || !pc.hIn) return;
-        const tw = pc.wIn * ptPerIn, th = pc.hIn * ptPerIn;
-        // clamp to the box if a piece is very tall
-        const scale = Math.min(1, innerH / th);
-        const dw = tw * scale, dh = th * scale;
-        if (tx + dw > x + w - pad) return;  // out of room — skip overflow
-        try { doc.addImage(pc.dataUrl, 'JPEG', tx, baseY - dh, dw, dh); } catch (e) {}
-        tx += dw + 8;
-    });
-}
 
 // Context blocks onto a canvas elevation, in the wall's own geometry. Line art goes
 // through _ctxArtSvg (the one drawing source, ink as a real hex: there is no CSS
@@ -20834,31 +20630,6 @@ function _drawPdfFooter(doc, logos, pageNum, meta) {
     doc.setTextColor(20, 20, 20);
 }
 
-// Placeholder page for deck sections not yet built (floorplan key, frame
-// recommendations, narrative, contacts, slogan). Emits a clearly-labeled page
-// in correct deck order so the full presentation skeleton — order, footer,
-// page count — is visible and reviewable before each section is implemented.
-function _drawPlaceholderPage(doc, logos, pageNum, meta, title, subtitle) {
-    const PW = doc.internal.pageSize.getWidth();
-    const PH = doc.internal.pageSize.getHeight();
-    const B = _titleBand(PW, PH);
-    const M = B.x;
-    // Dashed "to be built" frame on the safety frame itself, so the page it
-    // stands in for is the shape the real one will be.
-    doc.setDrawColor(200, 200, 200);
-    doc.setLineWidth(0.75);
-    doc.setLineDashPattern([4, 4], 0);
-    doc.rect(B.x, B.top, B.w, B.bottom - B.top, 'S');
-    doc.setLineDashPattern([], 0);
-    _drawPageTitle(doc, PW, PH, (title || 'SECTION').toString(), subtitle ? subtitle.toString() : '');
-    // Centered "placeholder" tag.
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(180, 180, 180);
-    doc.text('PLACEHOLDER \u2014 NOT YET BUILT', PW / 2, PH / 2, { align: 'center' });
-    doc.setTextColor(20, 20, 20);
-    _drawPdfFooter(doc, logos, pageNum, meta);
-}
 
 // Single source of truth for the Floorplan Key page's entry list. Both the
 // live preview (renderDeckPageCanvas) and the PDF export build their entries
@@ -22879,7 +22650,6 @@ function _specTplEffective(tplKey, ovKey, slots) {
     tpl._leftX = leftX;
     return tpl;
 }
-function _fixedHidden(f) { return !!(editorialContent.hiddenFixed && editorialContent.hiddenFixed[f]); }
 // ── WHICH ROWS PRODUCE SPEC PAGES: ONE DEFINITION ────────────────────────
 // _deckPageList and the export's old hand-mirrored builder each filtered dashProjectData
 // with their own copy of this expression. Since 18.32 the export walks _deckPageList
@@ -24623,17 +24393,6 @@ function _mergeFlatPages(pages) {
     });
     return drop.size ? pages.filter(p => !drop.has(p)) : pages;
 }
-// Flat graphics that share a WALL share a SHEET, used by the group-mode split.
-function _groupFlatsByElev(flats) {
-    const byElev = [], loose = [];
-    (flats || []).forEach(m => {
-        const el = _flatGraphicElevFor(m);
-        if (!el) { loose.push([m]); return; }
-        const hit = byElev.find(g => g.el === el);
-        if (hit) hit.rows.push(m); else byElev.push({ el: el, rows: [m] });
-    });
-    return byElev.map(g => g.rows).concat(loose);
-}
 function _partitionFlatMembers(members) {
     const m = members || [];
     const flats = m.filter(x => x && _isFlatGraphic(x.product));
@@ -25113,7 +24872,6 @@ function _buildSpecUnits(rs, isGroup) {
     return order.map(k => { const u = map[k]; if (u._mgOrder) { u.members.sort((a, b) => u._mgOrder.indexOf(a.id) - u._mgOrder.indexOf(b.id)); u.rep = u.members[0] || u.rep; } return u; });
 }
 function _approvalOf(ovKey) { return (ovKey && editorialContent.approvalStatus && editorialContent.approvalStatus[ovKey]) || ''; }
-function _pageApproved(ovKey) { return _approvalOf(ovKey) === 'approved'; }
 function _dsCurrentSpecKey() { const d = _dsPages[_dsIndex]; return (d && d.kind === 'spec') ? (d._ovKey || (d.row && d.row.id) || '') : ''; }
 function _dsSetApproval(ovKey, status) {
     if (!ovKey) return;
@@ -26531,19 +26289,6 @@ function _dsPageActionsInto(parent, desc) {
     }
     parent.appendChild(wrap);
 }
-// Move a layout page one slot earlier/later in the DECK order by re-anchoring
-// its afterKey to the neighboring page's key ('__start__' to lead the deck).
-// This makes template pages fully movable anywhere in the presentation.
-// One slot earlier or later, for the page-actions menu. DELEGATES to _dsMovePageTo:
-// this was a second implementation of the same move with its own afterKey arithmetic,
-// so the menu and the rail could disagree about where "one slot later" is.
-function _dsMoveLayoutPage(desc, dir) {
-    if (!_dsPageMovable(desc)) return;
-    const myKey = _deckPageKey(desc);
-    const i = (_dsPages || []).findIndex(d => _deckPageKey(d) === myKey);
-    if (i < 0) return;
-    _dsMovePageTo(desc, i + (dir < 0 ? -1 : 1));
-}
 function _dsDuplicateLayoutPage(desc) {
     if (!desc || desc.kind !== 'layout' || !desc.page) return;
     const pages = editorialContent.layoutPages || [];
@@ -26995,19 +26740,6 @@ function _dsDuplicatePageQuick(desc) {
     }
 }
 let _dsRailFilter = '';
-function _dsCreateInsert(type, afterKey) {
-    _mbMigratePages();
-    const variants = LAYOUT_TEMPLATES[type];
-    const els = (variants && variants[0] && variants[0].els) ? variants[0].els() : [];
-    const pg = { id: 'pg' + Math.random().toString(36).slice(2), type: type, title: _mbDefaultTitle(type), elements: JSON.parse(JSON.stringify(els)), afterKey: afterKey || '__start__' };
-    editorialContent.layoutPages.push(pg);
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsRefresh();
-    const k = 'layout:' + pg.id;
-    const ni = _dsPages.findIndex(d => _deckPageKey(d) === k);
-    if (ni >= 0) _dsSelectPage(ni);
-}
 // ── Template Library (Templates tab) ───────────────────────────────────────
 const DECK_TPL_CATS = [
     { key: 'cover', label: 'Cover' },
@@ -27205,17 +26937,6 @@ function _dsFavStar(key) {
     b.style.cssText = 'width:auto; height:24px; padding:0 6px; font-size:var(--fs-80); line-height:1; cursor:pointer; background:none; border:1px solid var(--border-color); border-radius:var(--r-4); color:' + (on ? '#e5b53a' : 'var(--text-muted)') + '; margin-left:auto;';
     b.onclick = (e) => { e.stopPropagation(); _dsToggleFav(key); };
     return b;
-}
-function _dsResolveFavs() {
-    const out = [];
-    _dsFavs().forEach(key => {
-        try {
-            if (key.slice(0, 2) === 'm:') { const t = IDML_MASTER_TEMPLATES.find(x => x.name === key.slice(2)); if (t) out.push({ key, cat: _IDML_CAT_MAP[t.type] || 'moodboard', name: t.name.replace('Farmboy \u00b7 ', ''), els: JSON.parse(JSON.stringify(t.elements || [])) }); }
-            else if (key.slice(0, 2) === 'u:') { const t = (editorialContent.templates || []).find(x => (x.name || '') === key.slice(2)); if (t) out.push({ key, cat: t.type || 'moodboard', name: t.name || 'Saved', els: JSON.parse(JSON.stringify(t.elements || [])) }); }
-            else if (key.slice(0, 2) === 'b:') { const rest = key.slice(2); const ci2 = rest.indexOf(':'); const bt = (LAYOUT_TEMPLATES[rest.slice(0, ci2)] || []).find(x => x.name === rest.slice(ci2 + 1)); if (bt) out.push({ key, cat: rest.slice(0, ci2), name: bt.name, els: bt.els() }); }
-        } catch (e) {}
-    });
-    return out;
 }
 let _dsToolsActiveTab = 'page';
 let _dsCenterPreviewItem = null;   // template currently previewed in the center canvas, not yet applied
@@ -27987,24 +27708,6 @@ function _dsQuickAddBlankPage(afterKey) {
     const ni = _dsPages.findIndex(d => _deckPageKey(d) === k);
     if (ni >= 0) _dsSelectPage(ni);
 }
-function _dsOpenInsertMenu(anchorBtn, afterKey) {
-    const old = document.getElementById('dsInsMenu'); if (old) { old.remove(); return; }
-    const menu = document.createElement('div'); menu.id = 'dsInsMenu';
-    menu.style.cssText = 'position:fixed; z-index:100030; background:var(--bg-panel,#1d1d20); border:1px solid var(--border-color); border-radius:var(--r-6); padding:4px; box-shadow:0 8px 24px rgba(0,0,0,0.35); min-width:152px;';
-    const r = anchorBtn.getBoundingClientRect();
-    menu.style.left = Math.min(r.left, window.innerWidth - 168) + 'px';
-    menu.style.top = Math.min(r.bottom + 4, window.innerHeight - 230) + 'px';
-    const hdr = document.createElement('div'); hdr.textContent = 'Insert a page'; hdr.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); padding:4px 8px 6px;'; menu.appendChild(hdr);
-    [['breaker', 'Breaker'], ['divider', 'Divider'], ['moodboard', 'Moodboard'], ['bio', 'Artist bio'], ['plan', 'Plan view'], ['custom', 'Custom'], ['toc', 'Contents (auto)'], ['artindex', 'Artwork index (auto)']].forEach(pair => {
-        const b = document.createElement('button'); b.textContent = pair[1];
-        b.style.cssText = 'display:block; width:100%; text-align:left; font-size:var(--fs-70); padding:6px 10px; border:none; background:none; color:var(--text-main); cursor:pointer; border-radius:var(--r-4);';
-        b.onmouseenter = () => b.style.background = 'var(--bg-input)'; b.onmouseleave = () => b.style.background = 'none';
-        b.onclick = () => { menu.remove(); _dsCreateInsert(pair[0], afterKey); };
-        menu.appendChild(b);
-    });
-    document.body.appendChild(menu);
-    setTimeout(() => { const close = (ev) => { if (!menu.contains(ev.target) && ev.target !== anchorBtn) { menu.remove(); document.removeEventListener('mousedown', close); } }; document.addEventListener('mousedown', close); }, 0);
-}
 // The gap between two pages, and the place a new one goes in. It was a permanent 16px
 // lane with a button parked in it - about a fifth of the rail's scroll on a 21-page deck,
 // spent on a control used a handful of times. Now it is a 6px gap that becomes a line and
@@ -28384,16 +28087,6 @@ function _dsResetLayoutOrder() {
             _dsRefresh();
         },
     });
-}
-function _dsDeleteInserted(pageObj) {
-    const delKey = 'layout:' + pageObj.id;
-    const delAfterKey = pageObj.afterKey;
-    (editorialContent.layoutPages || []).forEach(p => { if (p !== pageObj && p.afterKey === delKey) p.afterKey = delAfterKey; });
-    editorialContent.layoutPages = (editorialContent.layoutPages || []).filter(p => p !== pageObj);
-    try { if (editorialContent.annotations) delete editorialContent.annotations[delKey]; } catch (e) {}
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsRefresh();
 }
 // A CACHED THUMBNAIL IS THE SAME <img> EVERY TIME (19.56). The rail is rebuilt on every
 // layout switch, page select and refresh, and Chrome loads a data: image SYNCHRONOUSLY when
@@ -29845,19 +29538,6 @@ function _dsRenderAnnots(page, desc, w, hh) {
         page.appendChild(ov);
     }
 }
-function _dsAddArtDetail() {
-    const desc = _dsPages[_dsIndex];
-    const pid = (desc && desc.kind === 'spec' && ((desc.row && desc.row.id) || (desc.members && desc.members[0] && desc.members[0].id))) || null;
-    if (!pid) return;
-    const key = _deckPageKey(desc); if (!key) return;
-    const list = _dsAnnList(key);
-    list.push({ type: 'artdetail', pieceId: pid, x: 0.30, y: 0.14, w: 0.14 });
-    _dsSelKey = key; _dsSelIdx = list.length - 1;
-    _artDetailEnsure(pid).then(() => { try { _dsRenderCenter(); } catch (e) {} });
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsRenderCenter(); _dsSyncToolbar();
-}
 // Arrow-specific toolbar actions — apply to the selected arrow AND remember
 // the choice as the default for the next new arrow.
 // Shape stroke + fill actions — 3 preset swatches / custom colour / clear,
@@ -29936,14 +29616,6 @@ function _dsShapeFitToImage(a, anyContent) {
     a.zoom = 1; a.panX = 0; a.panY = 0;   // the box matches now; there is nothing to pan
     return true;
 }
-function _dsShapeToggleAspectLock() {
-    const a = _dsCurrentAnnot(); if (!a || a.type !== 'shape') return;
-    a.lockAspect = !a.lockAspect;
-    if (a.lockAspect) a.h = _dsShapeRatioH(a.w || 0.25, _dsShapeHeldRatio(a));
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail();
-}
 // Clear a shape's image fill (back to its colour) — also usable on image
 // boxes, where it empties the frame.
 function _dsClearAnnImage() {
@@ -29962,21 +29634,9 @@ function _dsToggleAnnCaption() {
     if (typeof scheduleAutosave === 'function') scheduleAutosave();
     _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail();
 }
-function _dsCycleAnnCapAlign() {
-    const a = _dsCurrentAnnot(); if (!a || !a.showCaption) return;
-    const order = ['left', 'center', 'right'];
-    a.capAlign = order[(order.indexOf(a.capAlign || 'center') + 1) % 3];
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail();
-}
 function _dsShapeStrokeSwatch(hex) { const a = _dsCurrentAnnot(); if (!a || a.type !== 'shape') return; a.stroke = (a.stroke === hex) ? null : hex; if (!a.strokeW) a.strokeW = 1.5; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
 function _dsShapeStrokeColor(hex) { const a = _dsCurrentAnnot(); if (!a || a.type !== 'shape') return; a.stroke = hex; if (!a.strokeW) a.strokeW = 1.5; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsShapeStrokeBump(d) { const a = _dsCurrentAnnot(); if (!a || a.type !== 'shape' || !a.stroke) return; a.strokeW = Math.max(0.5, Math.min(8, (a.strokeW || 1.5) + d * 0.5)); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
 function _dsShapeToggleFill() { const a = _dsCurrentAnnot(); if (!a || a.type !== 'shape') return; if (a.fill === 'none') { a.fill = SHAPE_DEFAULT_FILL; } else { a.fill = 'none'; if (!a.stroke) { a.stroke = '#c0392b'; a.strokeW = a.strokeW || 1.5; } } if (typeof pushHistory === 'function') pushHistory(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsArrowSwatch(hex) { const a = _dsCurrentAnnot(); if (!a || (a.type !== 'arrow' && a.type !== 'elbow')) return; a.color = hex; _dsSetArrowDefault('color', hex); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnBumpWeight(delta) { const a = _dsCurrentAnnot(); if (!a || (a.type !== 'arrow' && a.type !== 'elbow')) return; const w = Math.max(0.5, Math.min(8, (a.weight || 1.4) + delta * 0.5)); a.weight = w; _dsSetArrowDefault('weight', w); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnCycleTip() { const a = _dsCurrentAnnot(); if (!a || (a.type !== 'arrow' && a.type !== 'elbow')) return; const next = (a.tip === 'none') ? 'arrow' : 'none'; a.tip = next; _dsSetArrowDefault('tip', next); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnToggleStartCap() { const a = _dsCurrentAnnot(); if (!a || (a.type !== 'arrow' && a.type !== 'elbow')) return; const next = (a.startCap === 'circle') ? 'none' : 'circle'; a.startCap = next; _dsSetArrowDefault('startCap', next); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
 function _dsSelectAnnot(key, idx) { if (typeof _mbSel !== 'undefined') { _mbSel = []; _mbSelAnn = []; _mbSelected = -1; } _dsSelKey = key; _dsSelIdx = idx; _dsSyncToolbar(); _dsRenderCenter(); }
 function _dsSyncToolbar() {
     const editable = !!(typeof _dsCurrentEditablePage === 'function' && _dsCurrentEditablePage());
@@ -30790,42 +30450,8 @@ function _dsFillShapeWithImage() {
     _dsFillShapeMode = true;
     const fi = document.getElementById('dsAnnImageFile'); if (fi) fi.click();
 }
-function _dsAnnFit() { _dsOpenFitMenu(); }
-function _dsImageTarget() {
-    if (_dsCurrentEditablePage() && typeof _mbSelEl === 'function' && typeof _mbSelected !== 'undefined' && _mbSelected >= 0) { const el = _mbSelEl(); if (el && _elType(el) === 'image') return { kind: 'mb', el: el, anchor: 'dsMbFit' }; }
-    const a = _dsCurrentAnnot(); if (a && (a.type === 'shape' || a.type === 'image') && a.dataUrl) return { kind: 'ann', el: a, anchor: 'dsAnnFit' };
-    return null;
-}
-function _dsOpenFitMenu() {
-    const t = _dsImageTarget(); if (!t) return;
-    _dsCloseFitMenu();
-    const btn = document.getElementById(t.anchor);
-    const m = document.createElement('div'); m.id = 'dsFitMenu';
-    m.style.cssText = 'position:fixed; z-index:100000; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:var(--r-8); box-shadow:0 10px 30px rgba(0,0,0,0.4); padding:5px; min-width:220px;';
-    const r = btn ? btn.getBoundingClientRect() : { left: 200, bottom: 80 };
-    m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round((r.bottom || 80) + 6) + 'px';
-    [['Fill frame proportionally', 'fill'], ['Fit content proportionally', 'contain'], ['Fit content to frame', 'stretch'], ['Fit frame to content', 'frame'], ['Center content', 'center']].forEach(p => {
-        const b = document.createElement('button'); b.textContent = p[0]; b.style.cssText = 'display:block; width:100%; text-align:left; background:transparent; border:none; border-radius:var(--r-4); padding:8px 10px; cursor:pointer; color:var(--text-main); font-size:var(--fs-75);';
-        b.onmouseenter = () => b.style.background = 'var(--bg-input)'; b.onmouseleave = () => b.style.background = 'transparent';
-        b.onclick = () => { _dsShapeFitOp(p[1]); _dsCloseFitMenu(); }; m.appendChild(b);
-    });
-    document.body.appendChild(m);
-    setTimeout(() => document.addEventListener('mousedown', _dsFitMenuOutside), 0);
-}
 function _dsFitMenuOutside(e) { const m = document.getElementById('dsFitMenu'); if (m && !m.contains(e.target)) _dsCloseFitMenu(); }
 function _dsCloseFitMenu() { const m = document.getElementById('dsFitMenu'); if (m) m.remove(); document.removeEventListener('mousedown', _dsFitMenuOutside); }
-function _dsShapeFitOp(op) {
-    const t = _dsImageTarget(); if (!t) return; const a = t.el;
-    if (op === 'fill') { a.fit = 'cover'; a.zoom = 1; a.panX = 0; a.panY = 0; }
-    else if (op === 'contain') { a.fit = 'contain'; a.zoom = 1; a.panX = 0; a.panY = 0; }
-    else if (op === 'stretch') { a.fit = 'stretch'; }
-    else if (op === 'center') { a.panX = 0; a.panY = 0; }
-    else if (op === 'frame') { _dsShapeFitToImage(a, true); if (a.fit === 'stretch') a.fit = 'cover'; }
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    if (t.kind === 'mb') { try { renderMoodboardCanvas(); } catch (e) {} }
-    _dsRenderCenter(); _dsRenderRail();
-}
 function _dsShapeDropImage(e, key, idx) {
     e.preventDefault(); e.stopPropagation();
     const list = (editorialContent.annotations || {})[key]; const a = list && list[idx];
@@ -31571,19 +31197,6 @@ function _dsImgZoomPill(box, opts) {
     else _dsPinChrome(box, zWrap, 4, 30, _zw, _zh);
     box.appendChild(zWrap);
 }
-// Subtle centre pan handle: four small chevrons (\u2039 \u203a and up/down) on a
-// translucent disc. Drag to pan with LIVE feedback; only shown when zoomed in.
-function _dsImgPanHandle(box, onDown) {
-    const ph = document.createElement('div');
-    ph.className = '_dsChrome';
-    ph.title = 'Drag to pan the image \u00b7 scroll to zoom';
-    ph.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 5 12 1 16 5" transform="translate(0,2)"/><polyline points="8 19 12 23 16 19" transform="translate(0,-2)"/><polyline points="5 8 1 12 5 16" transform="translate(2,0)"/><polyline points="19 8 23 12 19 16" transform="translate(-2,0)"/></svg>';
-    ph.style.cssText = 'position:absolute; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.82); border:1px solid rgba(120,120,130,0.6); cursor:move; display:flex; align-items:center; justify-content:center; z-index:23; box-shadow:0 1px 4px rgba(0,0,0,0.2);';
-    { const _b = _dsBoxWH(box); _dsPinChrome(box, ph, (_b.w - 24) / 2, (_b.h - 24) / 2, 24, 24); }
-    ph.onmousedown = onDown;
-    box.appendChild(ph);
-    return ph;
-}
 function _dsShapePanDown(e, key, idx, bw, bh) {
     e.preventDefault(); e.stopPropagation();
     const list = (editorialContent.annotations || {})[key]; const a = list && list[idx]; if (!a) return;
@@ -31597,21 +31210,6 @@ function _dsShapePanDown(e, key, idx, bw, bh) {
     };
     const up = () => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); _dsDragDone(_dsGeo0, a); if (typeof scheduleAutosave === 'function') scheduleAutosave(); };
     document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
-}
-// A styled note callout: Messina Serif Regular Italic, 14pt / 18pt leading,
-// fixed by design (not tied to the deck's general paragraph style) — height
-// is dynamic since the box just wraps and grows with its text, same as any
-// other text annotation.
-function _dsAddNote() {
-    if (_dsActiveTab !== 'pages') return;
-    const desc = _dsPages[_dsIndex]; const key = _deckPageKey(desc);
-    if (!key) { _toast('Not available here', 'This page type doesn\u2019t support notes.'); return; }
-    const list = _dsAnnList(key);
-    list.push({ type: 'note', text: 'New note', x: 0.1, y: 0.12, w: 0.3, size: 14 / 540, leading: 18, font: 'serif', italic: true, bold: false, color: '#222222', align: 'left' });
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsSelectAnnot(key, list.length - 1);
-    _dsRenderRail();
 }
 function _dsAddTextBox() {
     if (_dsActiveTab !== 'pages') return;
@@ -31754,22 +31352,6 @@ function _dsTypeDefaultsInto(host) {
     host.appendChild(sfWrap);
     // The note is on the heading's tooltip; see lbl above.
 }
-// The page-settings GEAR lived here and is gone. Of its four items, two could not
-// work and two belonged somewhere else:
-//
-// 'Show alignment guides' was a SECOND toggle for the dedicated Guides button's own
-// 'Show guides' checkbox, and the two disagreed by construction: that one persists
-// deck-wide through _setDeckGuide, this one was a module flag OR'd into the paint call,
-// so switching it on left the Guides menu still reading off, and switching the Guides
-// menu on made this item do nothing visible.
-//
-// 'Fit page to window' re-rendered the centre and nothing else. There is no zoom or pan
-// state for the centre preview, so there was never anything to re-centre or re-fit.
-//
-// The two real ones (clear overlays, revert a built render) are now in the Page tab of
-// the tools panel, which is already this page's settings home and is always on screen
-// rather than behind a popup — the same move the type defaults made off the Aa button.
-function _dsAnnCycleAlign() { _dsOpenAlignMenu(); }
 // Leading (line spacing) nudge for the selected text — works on both page
 // annotations and template text boxes. Steps in 1pt (at the 540pt page scale);
 // starts from the text's own size * 1.15 if never set.
@@ -32048,28 +31630,8 @@ function _dsAlignIconSVG(align) {
     else rows = L(4, 20, 6) + L(4, 15, 11) + L(4, 20, 16) + L(4, 15, 21);
     return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + rows + '</svg>';
 }
-function _dsAlignApply(val) { const t = _dsAlignTarget(); if (!t) return; t.el.align = val; if (typeof scheduleAutosave === 'function') scheduleAutosave(); if (t.kind === 'mb') { try { renderMoodboardCanvas(); } catch (e) {} } else { _dsRenderCenter(); } _dsRenderRail(); _dsSyncToolbar(); }
-function _dsOpenAlignMenu() {
-    const t = _dsAlignTarget(); if (!t) return; _dsCloseAlignMenu();
-    const btn = document.getElementById(t.kind === 'mb' ? 'dsMbAlign' : 'dsAnnAlignBtn');
-    const m = document.createElement('div'); m.id = 'dsAlignMenu';
-    m.style.cssText = 'position:fixed; z-index:100000; background:var(--bg-panel); border:1px solid var(--border-color); border-radius:var(--r-8); box-shadow:0 10px 30px rgba(0,0,0,0.4); padding:5px; min-width:240px;';
-    const r = btn ? btn.getBoundingClientRect() : { left: 200, bottom: 80 };
-    m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round((r.bottom || 80) + 6) + 'px';
-    [['Align left', 'left'], ['Align center', 'center'], ['Align right', 'right'], ['Justify · last line left', 'justify'], ['Justify · last line center', 'justify-center'], ['Justify all lines', 'justify-all']].forEach(p => {
-        const b = document.createElement('button');
-        b.innerHTML = '<span style="display:inline-flex; vertical-align:middle; margin-right:8px;">' + _dsAlignIconSVG(p[1]) + '</span>' + p[0];
-        const onSel = (t.el.align || 'left') === p[1];
-        b.style.cssText = 'display:flex; align-items:center; width:100%; text-align:left; background:' + (onSel ? 'var(--bg-input)' : 'transparent') + '; border:none; border-radius:var(--r-4); padding:8px 10px; cursor:pointer; color:var(--text-main); font-size:var(--fs-75);';
-        b.onmouseenter = () => b.style.background = 'var(--bg-input)'; b.onmouseleave = () => b.style.background = (onSel ? 'var(--bg-input)' : 'transparent');
-        b.onclick = () => { _dsAlignApply(p[1]); _dsCloseAlignMenu(); }; m.appendChild(b);
-    });
-    document.body.appendChild(m); setTimeout(() => document.addEventListener('mousedown', _dsAlignMenuOutside), 0);
-}
 function _dsAlignMenuOutside(e) { const m = document.getElementById('dsAlignMenu'); if (m && !m.contains(e.target)) _dsCloseAlignMenu(); }
 function _dsCloseAlignMenu() { const m = document.getElementById('dsAlignMenu'); if (m) m.remove(); document.removeEventListener('mousedown', _dsAlignMenuOutside); }
-function _dsAnnSet(prop, val) { const a = _dsCurrentAnnot(); if (!a) return; if (a.type === 'shape' && prop === 'color') { a.fill = val; a.dataUrl = null; } else { a[prop] = val; } if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnSetWeight(v) { const a = _dsCurrentAnnot(); if (!a) return; a.weight = parseInt(v, 10) || 400; a.bold = a.weight >= 600; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
 function _dsAnnHandles(box, a, w, hh) {
     const _lockH = () => { if (a.lockAspect && a.type === 'shape') a.h = _dsShapeRatioH(a.w || 0.25, _dsShapeHeldRatio(a)); };
     const dirs = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
@@ -32146,8 +31708,6 @@ function _dsSelToBack() { if (_dsMbHasSel()) _mbToBack(); else _dsAnnToBack(); }
 function _dsSelDelete() { if (_dsMbHasSel()) _mbDelete(); else _dsDeleteAnnot(); }
 function _dsAnnToFront() { const a = _dsCurrentAnnot(); if (!a) return; const list = (editorialContent.annotations || {})[_dsSelKey]; if (!list) return; const i = _dsSelIdx; if (i < 0 || i >= list.length) return; list.splice(i, 1); list.push(a); _dsSelIdx = list.length - 1; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderCenter(); _dsRenderRail(); }
 function _dsAnnToBack() { const a = _dsCurrentAnnot(); if (!a) return; const list = (editorialContent.annotations || {})[_dsSelKey]; if (!list) return; const i = _dsSelIdx; if (i < 0 || i >= list.length) return; list.splice(i, 1); list.unshift(a); _dsSelIdx = 0; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnBump(d) { const a = _dsCurrentAnnot(); if (!a) return; a.size = Math.max(0.012, Math.min(0.2, (a.size || 0.03) + d * 0.004)); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
-function _dsAnnToggle(prop) { const a = _dsCurrentAnnot(); if (!a) return; a[prop] = !a[prop]; if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); _dsRenderCenter(); _dsRenderRail(); }
 let _dsClipboard = null;   // { kind: 'ann'|'mb', items: [...] } — deep copies
 // Bullets / numbered lists for text boxes and annotations. Applied at render
 // time to each hard line ('\n'); the stored text stays clean.
@@ -33421,7 +32981,6 @@ function _deckSpecTpl(desc) {
     if (desc._tplFixed && desc._specTpl) return desc._specTpl;   // not in the deck's mode (19.62)
     return (!desc._manual && !desc._install) ? _specTplResolve(ok) : (desc._specTpl || _specTplResolve(ok));
 }
-function _descTpl(desc) { return _deckSpecTpl(desc); }
 async function _drawDeckSpecPage(doc, desc, env) {
     const logos = env.logos || {}, meta = env.meta || {}, pn = env.pageNum || 1;
     const ctx = { PW: env.PW, PH: env.PH, M: env.M, swatch: !!env.swatch, members: desc.members };
@@ -34351,8 +33910,6 @@ function _dsThumbObserve(thumb, desc) {
     _dsThumbPending.set(thumb, desc);
     _dsThumbObserver.observe(thumb);
 }
-// Back-compat shim (some callers may still reference it).
-function _dsThumbRender(desc, thumb) { _dsThumbObserve(thumb, desc); }
 // Paint a rendered thumbnail into whatever rail element currently holds that key.
 // Tiny badge shown in a thumbnail's corner once it holds a REAL render (vs the
 // rough mock or an unrendered lazy placeholder), so designers can tell at a
@@ -34612,19 +34169,6 @@ function _dsUpdateThumbProgress() {
     el.innerHTML = '<span style="display:flex; gap:6px;"><span>Updating previews: ' + done + ' of ' + total + '</span>' + stop + '</span>' + bar(pct);
     wire();
 }
-function _dsShowPreviewModal(url, title) {
-    let m = document.getElementById('_dsPreviewModal'); if (m) m.remove();
-    m = document.createElement('div'); m.id = '_dsPreviewModal';
-    m.style.cssText = 'position:fixed; inset:0; z-index:100002; background:rgba(10,10,12,0.88); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; gap:14px;';
-    const cap = document.createElement('div'); cap.textContent = (title || 'Page') + ': exact export preview'; cap.style.cssText = 'color:#fff; font-size:var(--fs-80);';
-    const img = document.createElement('img'); img.src = url; img.style.cssText = 'max-width:92vw; max-height:78vh; box-shadow:0 12px 48px rgba(0,0,0,0.6); border-radius:var(--r-4); background:#fff;';
-    const close = document.createElement('button'); close.textContent = 'Close'; close.className = 'action-btn'; close.style.cssText = 'padding:8px 20px;'; close.onclick = () => m.remove();
-    m.appendChild(cap); m.appendChild(img); m.appendChild(close);
-    // The shared dialog shell: Escape closes it, and the backdrop only on a press that
-    // started there (the old e.target test closed on a drag released past the image).
-    m.className = 'frame-modal fm-nested'; m.setAttribute('data-modal-backdrop', ''); close.setAttribute('data-modal-close', '');
-    document.body.appendChild(m);
-}
 async function _dsBuildPage(silent) {
     const desc = _dsPages[_dsIndex];
     if (!desc) return;
@@ -34759,17 +34303,6 @@ function _dsManualSection(desc) {
     }
     return wrap;
 }
-function _dsAddMockup(pieceId) {
-    const desc = _dsPages[_dsIndex]; if (!desc) return;
-    const key = _deckPageKey(desc); if (!key) return;
-    const m = editorialContent.annotations || (editorialContent.annotations = {});
-    const list = m[key] || (m[key] = []);
-    const nMock = list.filter(a => a.type === 'mockup').length;
-    list.push({ type: 'mockup', pieceId: pieceId, x: Math.min(0.7, 0.1 + nMock * 0.05), y: 0.2, w: 0.3, showCode: true });
-    if (typeof pushHistory === 'function') pushHistory(); if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    if (pieceId) _mockupEnsure(pieceId).then(() => { _dsRenderCenter(); _dsRenderRail(); });
-    _dsRenderCenter(); _dsRenderRail(); _dsRenderTools();
-}
 function _dsSeedCustom(desc) {
     const key = _deckPageKey(desc); if (!key) return;
     const m = editorialContent.annotations || (editorialContent.annotations = {});
@@ -34778,40 +34311,6 @@ function _dsSeedCustom(desc) {
     const ids = ((desc.members && desc.members.length) ? desc.members.map(x => x && x.id) : [desc.row && desc.row.id]).filter(Boolean);
     const n = Math.max(1, ids.length);
     ids.forEach((id, i) => { list.push({ type: 'mockup', pieceId: id, x: 0.06 + i * (0.9 / n), y: 0.2, w: Math.min(0.42, 0.84 / n), showCode: true }); if (id) _mockupEnsure(id); });
-}
-function _dsStatusSection(desc) {
-    const wrap = document.createElement('div');
-    wrap.style.cssText = 'margin-top:12px; padding-top:10px; border-top:1px dashed var(--border-color);';
-    const title = document.createElement('div'); title.style.cssText = 'font-size:var(--fs-70); font-weight:700; color:var(--text-main); margin-bottom:6px;'; title.textContent = 'Artwork status'; wrap.appendChild(title);
-    const pieces = (desc.members && desc.members.length) ? desc.members.filter(Boolean) : (desc.row ? [desc.row] : []);
-    if (!pieces.length) { const n = document.createElement('div'); n.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted);'; n.textContent = 'No piece on this page.'; wrap.appendChild(n); return wrap; }
-    const same = pieces.every(p => _pieceStatus(p) === _pieceStatus(pieces[0]));
-    const cur = same ? _pieceStatus(pieces[0]) : null;
-    const grid = document.createElement('div'); grid.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:6px;';
-    STATUS_ORDER.forEach(s => {
-        const d = STATUS_DEFS[s], active = (cur === s);
-        const b = document.createElement('button'); b.textContent = d.label;
-        b.style.cssText = 'font-size:var(--fs-65); font-weight:700; padding:7px 6px; border-radius:var(--r-4); cursor:pointer; border:1px solid ' + d.color + '; background:' + (active ? d.color : 'transparent') + '; color:' + (active ? '#fff' : d.color) + ';';
-        b.onclick = () => { pieces.forEach(p => { if (p) p.status = s; }); if (typeof pushHistory === 'function') pushHistory(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsRenderRail(); _dsRenderTools(); };
-        grid.appendChild(b);
-    });
-    wrap.appendChild(grid);
-    if (!same) { const m = document.createElement('div'); m.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin-top:6px;'; m.textContent = 'Pieces on this page have mixed statuses: choose one to set them all.'; wrap.appendChild(m); }
-    return wrap;
-}
-function _dsCustomSection(desc) {
-    const wrap = document.createElement('div');
-    wrap.style.cssText = 'margin-top:12px; padding-top:10px; border-top:1px dashed var(--border-color);';
-    const title = document.createElement('div'); title.style.cssText = 'font-size:var(--fs-70); font-weight:700; color:var(--text-main); margin-bottom:6px;'; title.textContent = 'Custom layout'; wrap.appendChild(title);
-    title.appendChild(_dsHelpDot('Drag mockups anywhere, resize from the corner, double-click one to swap its artwork. Use the toolbar for text, images and arrows.'));
-    const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:6px;';
-    const sel = document.createElement('select'); sel.style.cssText = 'flex:1; font-size:var(--fs-65); padding:5px; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
-    const ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Add a mockup\u2026'; sel.appendChild(ph);
-    (typeof dashProjectData !== 'undefined' ? dashProjectData : []).forEach(r => { if (!r || !r.id) return; const o = document.createElement('option'); o.value = r.id; o.textContent = r.id; sel.appendChild(o); });
-    const add = document.createElement('button'); add.textContent = 'Add'; add.style.cssText = 'font-size:var(--fs-65); font-weight:700; padding:5px 14px; border-radius:var(--r-4); cursor:pointer; border:1px solid var(--ui-active); background:var(--ui-active); color:#fff;';
-    add.onclick = () => { if (sel.value) _dsAddMockup(sel.value); };
-    row.appendChild(sel); row.appendChild(add); wrap.appendChild(row);
-    return wrap;
 }
 function _dsPickMockupPiece(a) {
     const old = document.getElementById('dsMockPick'); if (old) old.remove();
@@ -36224,66 +35723,6 @@ function _dsTemplateCategory(desc) {
     if (desc.kind === 'fixed') return LAYOUT_TEMPLATES[desc.fixed] ? desc.fixed : null;
     if (desc.kind === 'layout') return LAYOUT_TEMPLATES[desc.type] ? desc.type : null;
     return null;
-}
-function _dsApplyTemplate(els, type) {
-    const desc = _dsPages[_dsIndex];
-    if (!desc || !desc.page) return;
-    desc.page.elements = JSON.parse(JSON.stringify(els || []));
-    if (desc.kind === 'layout' && type) desc.page.type = type;
-    if (typeof pushHistory === 'function') pushHistory();
-    if (typeof scheduleAutosave === 'function') scheduleAutosave();
-    _dsRefresh();
-}
-function _dsLayoutStyleControls(t) {
-    // A clear gap above: the footer is a different subject from the theme and background
-    // controls it follows, and sharing their spacing made the section read as one list.
-    const wrap = document.createElement('div'); wrap.style.cssText = 'border:1px solid var(--border-color); border-radius:var(--r-6); padding:10px; margin:0 0 10px; background:var(--bg-input);';
-    const lbl = document.createElement('div'); lbl.textContent = 'Edit this page'; lbl.style.cssText = 'font-size:var(--fs-70); font-weight:700; color:var(--text-main); margin-bottom:8px;'; wrap.appendChild(lbl);
-    const addRow = document.createElement('div'); addRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;';
-    const ab = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.className = 'action-btn btn-secondary'; b.style.cssText = 'width:auto; height:28px; padding:0 9px; font-size:var(--fs-65);'; b.onclick = fn; addRow.appendChild(b); };
-    ab('+ Text', () => { addMoodboardText(); });
-    ab('+ Image', () => { const fi = document.getElementById('moodboardFile'); if (fi) fi.click(); });
-    ab('Arrow', () => { addMoodboardArrow(); });
-    ab('Elbow', () => { addMoodboardElbow(); });
-    wrap.appendChild(addRow);
-    const sel = document.createElement('div');
-    const tc = document.createElement('div'); tc.id = 'dsLayTextCtl'; tc.style.cssText = 'display:none; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;';
-    const font = _fillFontSelect(document.createElement('select')); font.id = 'dsLayFont'; font.style.cssText = 'flex:1 1 100%; height:28px; font-size:var(--fs-65); background:var(--bg-panel); color:var(--text-main); border:1px solid var(--border-color); border-radius:var(--r-4);';
-    font.onchange = () => _mbSetFont(font.value); tc.appendChild(font);
-    const sizeWrap = document.createElement('div'); sizeWrap.style.cssText = 'display:flex; align-items:center; gap:4px;';
-    const am = document.createElement('button'); am.textContent = 'A\u2212'; am.className = 'action-btn btn-secondary'; am.style.cssText = 'width:30px; height:28px; padding:0; font-size:var(--fs-70);'; am.onclick = () => _mbNudgeSize(-0.005);
-    const sv = document.createElement('span'); sv.id = 'dsLaySizeVal'; sv.style.cssText = 'font-size:var(--fs-65); color:var(--text-muted); min-width:26px; text-align:center;';
-    const ap = document.createElement('button'); ap.textContent = 'A+'; ap.className = 'action-btn btn-secondary'; ap.style.cssText = 'width:30px; height:28px; padding:0; font-size:var(--fs-70);'; ap.onclick = () => _mbNudgeSize(0.005);
-    sizeWrap.appendChild(am); sizeWrap.appendChild(sv); sizeWrap.appendChild(ap); tc.appendChild(sizeWrap);
-    const col = document.createElement('input'); col.type = 'color'; col.id = 'dsLayColor'; col.style.cssText = 'flex:0 0 auto;'; col.onchange = () => _mbSetTextColor(col.value); _dsInkQuickPicks(col, (hex) => _mbSetTextColor(hex)); tc.appendChild(col);
-    sel.appendChild(tc);
-    const lr = document.createElement('div'); lr.id = 'dsLayActions'; lr.style.cssText = 'display:none; flex-wrap:wrap; gap:5px;';
-    const fr = document.createElement('button'); fr.textContent = 'Front'; fr.className = 'action-btn btn-secondary'; fr.style.cssText = 'width:auto; height:28px; padding:0 9px; font-size:var(--fs-65);'; fr.onclick = () => _mbToFront();
-    const bk = document.createElement('button'); bk.textContent = 'Back'; bk.className = 'action-btn btn-secondary'; bk.style.cssText = 'width:auto; height:28px; padding:0 9px; font-size:var(--fs-65);'; bk.onclick = () => _mbToBack();
-    const dl = document.createElement('button'); dl.textContent = 'Delete'; dl.className = 'action-btn btn-secondary'; dl.style.cssText = 'width:auto; height:28px; padding:0 9px; font-size:var(--fs-65);'; dl.onclick = () => { _mbDelete(); };
-    lr.appendChild(fr); lr.appendChild(bk); lr.appendChild(dl); sel.appendChild(lr);
-    const hint = document.createElement('div'); hint.id = 'dsLayHint'; hint.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin-top:4px;'; hint.textContent = 'Click an element to style it \u00b7 double-click text to edit.';
-    sel.appendChild(hint);
-    wrap.appendChild(sel);
-    t.appendChild(wrap);
-    _dsUpdateLayoutStyleBar();
-}
-function _dsUpdateLayoutStyleBar() {
-    const el = (typeof _mbSelEl === 'function') ? _mbSelEl() : null;
-    const ty = el ? _elType(el) : null;
-    const tc = document.getElementById('dsLayTextCtl'), lr = document.getElementById('dsLayActions'), hint = document.getElementById('dsLayHint');
-    if (!tc && !lr) return;
-    if (lr) lr.style.display = el ? 'flex' : 'none';
-    if (tc) tc.style.display = (ty === 'text') ? 'flex' : 'none';
-    if (hint) hint.style.display = el ? 'none' : 'block';
-    if (ty === 'text') {
-        const f = document.getElementById('dsLayFont'); if (f) f.value = _fontToken(el.font, 'serif');
-        // TRUE PDF points (size × 540, same conversion the popup and the PDF
-        // drawer use) — this readout used an arbitrary ×1000 scale before, so
-        // the toolbar said 19 while the popup said 10 for the same box.
-        const sv = document.getElementById('dsLaySizeVal'); if (sv) sv.textContent = Math.round((el.size || 0.045) * 540) + 'pt';
-        const c = document.getElementById('dsLayColor'); if (c) c.value = el.color || '#222222';
-    }
 }
 // DECK-WIDE footer branding, on the Project tab. Which logo the deck carries, what the
 // copyright line says, and whether either appears at all, are facts about the
@@ -41792,10 +41231,6 @@ function _specPdfPrefill() {
     const mbCount = document.getElementById('specPdfMoodboardCount');
     if (mbCount) { _mbMigratePages(); const n = (editorialContent.layoutPages || []).length; mbCount.textContent = n + ' page' + (n === 1 ? '' : 's'); }
 }
-// Compat entry point. The Spec PDF button that used to call this is gone (the
-// Deck tab replaces it), but _dsPreflightGo and any saved onclick still route
-// here. Goes through switchView so the view actually becomes visible.
-function openSpecPdfModal() { switchView('deck'); }
 
 function applySpecPdfModal() {
     const g = (id) => { const el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
@@ -42523,7 +41958,6 @@ function _contactsCommit() {
     if (typeof markDirty === 'function') markDirty();
     if (typeof scheduleAutosave === 'function') scheduleAutosave();
 }
-function _contactsPersistOrderHide() { _contactsCommit(); }
 function _contactsRender() {
     const wrap = document.getElementById('contactsRows'); if (!wrap) return;
     wrap.innerHTML = '';
@@ -42792,7 +42226,6 @@ function _guidePref() {
     } catch (e) {}
     return editorialContent.guidePref;
 }
-function _pageGuideKey() { try { const d = _dsPages[_dsIndex]; return d ? _deckPageKey(d) : null; } catch (e) { return null; } }
 function _pageGuide() {
     // Deck-wide resolution only — the whole presentation shares one guide
     // configuration (per-page overrides were retired; see _guidePref).
@@ -43478,8 +42911,6 @@ function _textExtraCss(t, resolvedInk) {
     if (t.outline) { const oc = resolvedInk || t.color || '#ffffff'; const ow = t.outlineW || 1.4; s += '-webkit-text-stroke:' + ow + 'px ' + oc + '; text-stroke:' + ow + 'px ' + oc + '; color:transparent; -webkit-text-fill-color:transparent;'; }
     return s;
 }
-// Map our six alignment modes to what jsPDF understands.
-function _pdfAlign(align) { return (align === 'center' || align === 'justify-center') ? 'center' : align === 'right' ? 'right' : (align === 'justify' || align === 'justify-all') ? 'justify' : 'left'; }
 // Faded, non-interactive guides showing where the title and page margins
 // print, plus a thin line marking the footer band — so elements don't get
 // buried under deck chrome. The footer's actual CONTENT (page #, project
@@ -43602,9 +43033,6 @@ function _mbReapplyStyles() {
 }
 function _mbSelEl() { return (_mbSelected >= 0) ? _mbEls()[_mbSelected] : null; }
 function _mbSetFont(v) { const el = _mbSelEl(); if (el) { el.font = v; renderMoodboardCanvas(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); } }
-function _mbSetWeight(v) { const el = _mbSelEl(); if (el) { el.weight = parseInt(v, 10) || 400; el.bold = el.weight >= 600; renderMoodboardCanvas(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); } }
-function _mbToggleOutline() { const el = _mbSelEl(); if (el) { el.outline = !el.outline; renderMoodboardCanvas(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); } }
-function _mbToggleShadow() { const el = _mbSelEl(); if (el) { el.shadow = !el.shadow; renderMoodboardCanvas(); if (typeof scheduleAutosave === 'function') scheduleAutosave(); _dsSyncToolbar(); } }
 function _mbCloseAlignMenu() { const m = document.getElementById('_mbAlignMenu'); if (m) m.remove(); document.removeEventListener('mousedown', _mbAlignMenuOutside, true); }
 function _mbAlignMenuOutside(e) { const m = document.getElementById('_mbAlignMenu'); const btn = document.getElementById('dsMbArrange'); if (m && !m.contains(e.target) && e.target !== btn) _mbCloseAlignMenu(); }
 function _mbOpenAlignMenu() {
@@ -43722,16 +43150,6 @@ function _mbTileDown(e, i) {
     document.addEventListener('mousemove', _mbMove);
     document.addEventListener('mouseup', _mbUp);
     renderMoodboardCanvas();
-}
-function _mbResizeDown(e, i) {
-    e.preventDefault(); e.stopPropagation();
-    const canvas = _mbCanvas();
-    const r = canvas ? canvas.getBoundingClientRect() : null;
-    if (!r) return;
-    const t = _mbEls()[i];
-    _mbDrag = { mode: 'resize', i, dir: 'se', startX: e.clientX, startY: e.clientY, r, ox: t.x, oy: t.y, ow: t.w, oh: t.h, os: t.size };
-    document.addEventListener('mousemove', _mbMove);
-    document.addEventListener('mouseup', _mbUp);
 }
 function _mbHandleDown(e, i, dir) {
     { const _t = (_mbEls() || [])[i]; if (_t && _t.locked) { e.preventDefault(); e.stopPropagation(); return; } }
@@ -45813,8 +45231,6 @@ function _takeReturnTrip() {
         if (i >= 0) { try { selectDashRow(i); } catch (e) {} }
     }
 }
-// The deck-specific name the rest of the file and the tests already call.
-function _elevReturnToDeck() { _takeReturnTrip(); }
 
 // ONE renderer for both bars. Shown only when there is somewhere to go back TO: a
 // permanently parked "back" button that does nothing most of the time is furniture.
@@ -45849,8 +45265,6 @@ function _returnBarInto(bar, wantView) {
     b.onclick = () => _takeReturnTrip();
     bar.appendChild(b);
 }
-// The name the rest of the file and the tests already call.
-function _elevSyncReturnBtn() { _syncReturnBars(); }
 // ── Layout guides, from the page that shows them ──────────────────────────
 // Turning the scale character on meant leaving Deck Studio for the Elevations tab,
 // finding the button, coming back and rebuilding the page. The state is one line of DOM
@@ -50237,9 +49651,6 @@ function _approvalStamps(desc) {
     }
     return [{ txt: 'PENDING APPROVAL', st: 'pending' }];
 }
-function _drawApprovalStamp(doc, PW, PH, M, status) {
-    _drawApprovalStamps(doc, PW, PH, M, [{ txt: status === 'approved' ? 'APPROVED' : 'PENDING APPROVAL', st: status }]);
-}
 // Right to left from the margin, the first stamp outermost.
 function _drawApprovalStamps(doc, PW, PH, M, stamps) {
     let right = PW - M;             // right-aligned, same edge as the back-link
@@ -50623,21 +50034,6 @@ function validateRow(r) {
     return warnings;
 }
 
-// Floater-specific helper: derive the suggested canvasWrap from the rabbet
-// depth. Used by the dashboard form to auto-fill canvasWrap when rabbet
-// changes on a floater row. Formula per studio convention: wrap = rabbet + 0.5"
-// (the +0.5" is safety margin for the printer + stretching allowance).
-//
-// Returns null when the input doesn't make sense (no rabbet, or product isn't
-// a floater) — caller should leave canvasWrap untouched in that case.
-function suggestedCanvasWrapFromRabbet(r) {
-    if (r.product !== "Framed Canvas (Floater)") return null;
-    const rabbet = parseFloat(r.rabbetDepth) || 0;
-    if (rabbet <= 0) return null;
-    // 20.17: the standard stretcher the rabbet takes, + 0.5" (was rabbet + 0.5)
-    const k = unitFactor(dashUnit, 'in'), d = _stdStretcherFor(rabbet * k);
-    return d ? (d + 0.5) / k : null;
-}
 
 // buildSpecStrings — single source of truth for spec block content.
 //
@@ -52221,23 +51617,6 @@ function openElevLayerMenu(idx, btn, e) {
     }))));
 }
 
-// Per-frame distance dimension toggle. Stores under f.distToggles[which].
-// Re-renders both the panel (to flip active state) and the wall (to draw or
-// hide the dim line).
-function toggleFrameDistDim(idx, which, e) {
-    e.stopPropagation();
-    const f = elevFrames[idx];
-    if (!f.distToggles) f.distToggles = { ceiling: false, floor: false, left: false, right: false };
-    f.distToggles[which] = !f.distToggles[which];
-    // If enabling, make sure edge-gap dims are visible so it shows.
-    if (f.distToggles[which] && typeof dimVisibility !== 'undefined') {
-        dimVisibility.edgeGap = true;
-        saveDimVisibility();
-    }
-    initElevControls();
-    drawElevAll();
-    pushHistory();
-}
 
 // ──────────────────────────────────────────────────────────────────────────
 // EDGE GAP POPOVER
@@ -54750,7 +54129,7 @@ The <strong>image size with bleed</strong> is worked out at RFI and never shown 
             },
             {
                 title: `What's new`,
-                body: `<strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
+                body: `<strong>20.83</strong> <b>Leftover code cleared out.</b> 82 functions nothing in the app could reach any more are gone (about 800 lines): the old + LAYOUT and + SET buttons' chooser (options are made in Deck Studio), the toolbar fit and align menus, the dimension drag handles from before the current ones, and thin wrappers left by earlier redesigns. Nothing you can click changes. A new check fails the build if a function is left with no caller.<br><br><strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
 <strong>20.80</strong> <b>18 new moodboard templates.</b> Templates > Moodboard has the studio's real moodboard layouts, measured from 144 pages across 27 projects: Bleed Mosaic (with or without artist captions), Inset Mosaic, Framed Row 3-Up and 4-Up, Featured Artists 4-Up, Even Grid 2x3, Free Collage + Notes, Gallery Wall, Hero + Stack, Reference Inset + Feature Artworks, Narrative Split, Style Wall, Palette Strip + Interiors, Keyword Overlay, Object Curation, Concept Columns and Material Bands. Each one uses the house heading, keyword line and image area, so pages made from different templates line up. The disclaimer on the older moodboard templates now reads "reference only" (it said "refernence").
 <strong>20.79</strong> Help's Video guides has <b>7. Preflight and Generate PDF</b>. Fixed while filming it: Preflight's <b>Page</b> button opened Deck Studio on the Project tab instead of the page; it now opens that page on the Pages tab. Preflight's spelling check no longer lists the starter deck's own filler text (a new project showed dozens of "possible misspellings" nobody wrote); text you have edited is still checked. The PDF carries its file name as its title, so the preview, Acrobat and Preview show <b>261119.Project.V1</b> instead of a random id.<br><br><strong>20.78</strong> In Help's <b>6. Deck Studio pages</b> video, the split screen now shows the Project tab's Include pages on the left and the Pages rail on the right: untick a page and its thumbnail leaves the deck.<br><br><strong>20.77</strong> Help's <b>6. Deck Studio pages</b> video is rebuilt and longer (about 80 seconds): the four Deck Studio buttons, adding a page with <b>+</b> and turning it into Keywords, a dark page, Group A/B/C, an elevation breaker, making your own template category, and a split screen of Include pages beside the page preview. Fixed while filming it: a spec page could show an old render (a default black frame and no artwork) after a piece was changed outside the Frame Dashboard, and Frame Recommendations could show old frames, until something rebuilt every preview; previews are now keyed on the piece itself. A new elevation breaker could say <b>Elevation capture failed</b> while the wall was only busy being drawn for another page; it now waits its turn. A page added with <b>+</b> takes the name of the template you apply (Keywords instead of New Page). The spec page panel says <b>Presentation layout (whole deck)</b>, and when one set differs from the deck (its own <b>One page</b>) it says so under the set.<br><br><strong>20.76</strong> Help's Video guides has <b>6. Deck Studio pages</b>: edit text on a page, drag a page in the rail, put a set on one page, and choose the presentation type and the pages it includes, in 30 seconds. Fixed while filming it: a page edited on the Pages tab (a retyped cover heading) still showed its old words in the Project tab's page preview until <b>Refresh preview</b>; the preview now redraws when you open the tab.<br><br><strong>20.75</strong> Help's Video guides has <b>5. The Elevation, start to finish</b> (about 2 minutes, in chapters): adding frames to a blank wall, spacing tips, every guide on the Guides tab, dragging the figure and dimensions clear of the art, a 7-piece salon hang, the Wall, Context and Glass tabs, and Elevation settings. Video 4 was re-recorded with a corrected caption.<br><br><strong>20.74</strong> <b>Spacing shows the gaps when you switch it on.</b> On the Elevation tab, Guides, <b>Spacing</b> on a wall with no gaps picked now dimensions every gap between neighbouring frames (the same as <b>Auto space</b> for that wall). It used to show nothing until a gap was picked with the letter chips on the Art tab; the chips still add or remove single gaps.<br><br><strong>20.73</strong> Help's Video guides has <b>4. Lay out the wall</b>: even gaps, hang height, centring, and the dimensions the install page prints, in 30 seconds. A gap is dimensioned by picking the next frame's letter on the Art tab, with <b>Spacing</b> on in Guides.<br><br><strong>20.72</strong> Help's Video guides has <b>3. Spec a piece</b>: on the Frame Dashboard, the overall size, a moulding from the frame library, the mat and the artwork, in 30 seconds.<br><br><strong>20.71</strong> <b>The footer updates as you type it.</b> In Deck Studio's <b>Project</b> tab, the page preview now shows the footer change the moment you type the Project Name, Project Code, Location or Version (it used to wait for <b>Refresh preview</b>). The footer reads: page number, PROJECT NAME – LOCATION | CODE.VERSION. Help's Video guides has a new one: <b>0. Start a new project</b>.<br><br><strong>20.70</strong> <b>Video guides in Help.</b> Help has a new <b>Video guides</b> section with short screen recordings: <b>1. Build the floor plan</b> (upload the plan, pin a placement, draw its wall line, pick a triptych) and <b>2. Add the client elevation</b> (add the sheet, crop what prints, scale it off a printed dimension, fit the art wall, measure the art). The Floor plan guide's Start here tab opens with the first one. They are recorded by Farmhand itself on a made-up hotel, so they can be re-made whenever the screens change.<br><br><strong>20.69</strong> <b>Build your own code style.</b> Categories tab, Item codes, <b>Build your own code…</b> (or Custom in the menu) opens the <b>code builder</b>: put a client's code together from parts, Category, Level (L1, 1 or 01), Plan fields you name yourself (Sector, Zone, Building, Wing...; up to four, each with its own letters such as S or Z), Fixed text and the Number (1, 01 or 001), with the separator you want between each. Drag a part by its grip to move it. A live preview and a table of plans, one column per plan field, show the first code on every plan. <b>Start from</b> has House, Category + number, Level, Level + Sector, Level + Zone and Building + Level. To turn Sector S16 into Zone Z16, rename the part and change its letters. A plan named Level 02 | Building A fills Building A by itself, and + Add code on a plan with no value asks once and keeps it. Item codes shows a column for each new field. The Floor plan guide's Code styles tab explains it, with examples from other kinds of projects.<br><br><strong>20.68</strong> <b>The floor plan says what to do first, and how codes are made.</b> The Items tab on a floor plan page now opens with <b>Set up this floor plan</b>: three steps that tick themselves off. <b>Plans</b> (one plan page per level, or per sector; <b>Plans…</b> opens the markup tool), <b>Code style</b> (<b>Codes…</b> goes to Item codes) and <b>Add and pin</b> (how many on this plan still need a pin, and <b>Show them</b>). It folds to one line once all three are done. Its <b>Guide</b> button opens the <b>Floor plan guide</b>, a small window that stays beside your work: Start here, Plans and sectors, Code styles (which to use for which kind of deck) and the Ford Hub L01 deck as a worked example; it is in Help too. Item codes on the Categories tab says what it does, says when to use the style you picked, and has <b>Which style?</b>. A plan named <b>Level 01 | Sector 10</b> now takes sector 10 the moment you name it (it used to wait until the project was opened again). <b>Size</b>, <b>Sketch</b> and the rate card line are off the floor plan: they are a PM's budget tool, and now appear only after <b>Budget sketch on the floor plan</b> in Production, Pricing (<b>Done budgeting</b> puts them away). The Categories tab's Quick set buttons read <b>Product types</b> and <b>Tiers</b>, so they fit.<br><br><strong>20.67</strong> <b>Fit the crop and the art wall with handles, and a clearer Client elevation panel.</b> The client sheet window no longer asks for one-shot clicks. <b>Crop the elevation</b> opens with a red box: drag it onto the elevation, drag its handles to trim, or drag on the sheet for a new box. In <b>Scale</b>, drag either end of the measure to fine-tune it. <b>The art wall</b> is now a green box at the wall's current size: drag it onto the wall in the drawing and drag its handles so the bottom edge sits on the floor, or type the width and height. A magnifier follows the handle you drag, and the arrow keys nudge (Shift for ten). On the Elevation tab, Wall tab, the Client elevation panel shows <b>Calibrated</b> or <b>Not calibrated</b> at the top and has one button, <b>Edit crop, scale &amp; wall</b>, which reopens the window with everything where you left it (a picture added on its own opens the same way). Page settings are grouped under <b>On the page</b>; the numbers and Place by hand are under <b>Advanced</b>. The red handles round the print area on the wall are gone (crop in the window instead); the wall-size handles stay. <b>Add a cropped image instead</b> is now a readable button.<br><br><strong>20.66</strong> <b>Crop the client drawing on the wall, give it a grey border, and drop a sheet straight in.</b> On the Elevation tab, Wall tab, a drawing that prints whole has <b>Crop the print area</b>: the whole sheet appears faded on the wall with the print area as a red box; drag an edge or corner to trim it (a long elevation trimmed down prints bigger, so its dimensions read), drag inside to slide to another part, then <b>Done cropping</b>. It is cut again from the full sheet, and the scale never changes. Or skip the button: the dashed box on the wall has <b>handles</b>; grab one, drag, and let go. The wall has handles too, on its right edge, top edge and top-right corner: drag to size the wall (quarter inches; the left end and the floor stay put). <b>Grey border</b> puts a thin light grey line round the drawing on the page, like the plan border (on by default; untick per wall, or <b>All walls</b>). Drag a sheet image from Finder onto the Client elevation panel to add it.<br><br><strong>20.65</strong> <b>Add the client's full sheet, pick the elevation on it, and calibrate: always.</b> On the Elevation tab, Wall tab, <b>+ Add client sheet</b> takes the whole elevation sheet as it came (a PNG or JPG of the PDF page) and opens it full screen in three steps: <b>Pick the elevation</b> (drag a box round it; the box is exactly what prints on the page), <b>Scale</b> (click both ends of a dimension printed on the drawing and type it, 11'-0" or 132"), and <b>The art wall</b> (click the floor at the wall's left and right ends, then the ceiling). Finish puts the drawing on the wall to scale, its floor on the wall's floor, and can set the wall to the drawing's size. The sheet is kept whole in the project; <b>Re-crop or recalibrate</b> reopens it, and other walls can <b>Use a sheet in this project</b> without adding it again. On the Elevations tab a dashed red box shows what <b>prints on the page</b>. <b>Calibration is required:</b> a client elevation added any way is marked <b>Not calibrated</b> (a red banner on the wall, Preflight lists it) and cannot be shown in the deck until it is. <b>Calibrate</b> now says on the wall what to click, draws the line it measured, and stops after two clicks.<br><br><strong>20.64</strong> <b>Frames printed as outlines show what's inside them again.</b> On a wall set to <b>Frames as outlines</b>, the install page printed empty black boxes with the client drawing showing through, while the Elevations tab showed the grey blocks lettered A, B, C. Each outline now has a white inside with the grey block and its letter when Wireframe is on, or the artwork once it's placed, the same as the Elevations tab. The frame itself is still a plain black outline with no shadow.<br><br><strong>20.63</strong> <b>The client elevation is cropped to the wall in the editor too, and the caption is plain Elevation again.</b> On a wall whose client elevation prints cropped to the wall, the Elevations tab now crops it at the wall the same way, so the editor shows what the page prints (the whole image still shows while you Place or Calibrate it). The caption under the drawing reads just <b>Elevation</b>; the source sheet is only added when you type one on the Wall tab.<br><br><strong>20.62</strong> <b>A wall page can print the client's whole drawing, with the art as outlines.</b> On the Elevation tab, Wall tab, once a client elevation is <b>Shown in deck</b>: choose <b>Print the whole drawing</b> to print everything you placed (the doors, returns and cabinets either side of the art wall) instead of cutting it off at the wall, so the install team sees the wall in its room and a wrong elevation is easy to spot. Beside it, <b>Frames as outlines</b> prints each piece as a plain black outline so the drawing reads through. The caption under the drawing now names the source sheet (Elevation \u00b7 AI4101-02), read off the drawing's name; type your own, or clear it to print just Elevation. <b>All walls</b> sets the drawing and the frame style on every wall at once.<br><br><strong>20.61</strong> <b>A border on a picture box now prints in the PDF.</b> A stroke set on an image box (a plan, a site photo) showed in Deck Studio but was left out of the exported PDF; it now prints in the same colour and weight.<br><br><strong>20.60</strong> <b>A thin grey border round the plan on floorplan pages.</b> A plan cropped to a section used to end in lines running off into space; a light 0.5 pt grey line round it now shows the crop is on purpose. It is on by default. To turn it off, open a floorplan page in Deck Studio, Plan tab: untick <b>Border round the plan</b> for that page, or use <b>All plans</b> to switch it on or off on every floorplan page at once.<br><br><strong>20.59</strong> <b>The red ELEVATION REQUIRED stamp no longer runs into the plan, and you can click it.</b> On a wall page, a note under the stamp that wraps to two lines now lifts the stamp up instead of growing down into the floor plan thumbnail. In Deck Studio, click the stamp for three choices: <b>Edit the note on this wall</b> (opens the wall in Elevations with the note ready to type), <b>Remove Elevation required</b>, or <b>Make it a movable note on this page</b>, which turns this page's stamp into two ordinary notes you can drag, nudge and retype (the wall's own stamp steps aside on that page).<br><br><strong>20.58</strong> <b>A client or brand logo uploaded as an SVG prints sharp at any zoom.</b> If the logo is one colour, the footer draws it as shapes, the same way it draws the Farmboy logo: in its own colour on light pages, white on dark ones. Logos exported from Illustrator work, rounded corners, circles and transforms included. An SVG with more than one colour, outlines (strokes), gradients, clipping masks or embedded pictures prints as a picture, as before. PNG and JPG logos still print as pictures; for the sharpest footer, upload a one-colour SVG.<br><br><strong>20.57</strong> <b>The Farmboy logo in the PDF is now vector.</b> It used to go in as a picture, which some PDF viewers drew with jagged edges at normal zoom (zoomed in it looked fine). The footer and cover logo are now drawn as shapes, so they stay sharp at any zoom, in any viewer and in print. A client or brand logo you add to the footer is now smoothly scaled to print size when it's added, instead of going in at full upload size, and its white version on dark pages keeps soft edges instead of a stair-stepped outline.<br><br><strong>20.56</strong> <b>Order workbook: one Excel file a PM can start the purchase order from.</b> Frame Dashboard, Export menu, <b>Order workbook (Excel)</b> (also on Production, Pricing). The first tab is a Farmboy-branded order sheet: our logo, the project and client, yellow cells for the PM (Salesforce opportunity, PO, status, dates), then every piece with its picture, item and image code, title, location, sizes, frame, mat, glass, paper, vendor, quantity and prices, with totals that stay live in Excel (shipping, installation and tax are yellow for the PM). The second tab is the Salesforce SF Import Template, its 11 columns at the top and nothing else, so it can be imported as it stands or saved as a CSV; the third is the Vendor codes list. The Salesforce CSV button still works and matches the tab line for line.<br><br><strong>20.55</strong> <b>Clicking a pin on a floor plan highlights it instead of opening its spec page.</b> In Deck Studio, a click on a pin lights it up along with its line in the legend, so a small nudge while moving a pin no longer jumps you to the spec page. The highlighted legend line gets a diamond grip on the left (drag it up or down the list) and up and down arrows on the right (move it one place per click). The pin number and the legend update together and stay highlighted as the code changes. Click the legend line itself to open the spec page. Click the picked pin again, click empty plan, or press Esc to let it go. Hover a legend line to see its pin. Pins in the exported PDF still link to their spec pages.<br><br><strong>20.54</strong> <b>The Coding cheat sheet opens as a popup.</b> The <b>Coding cheat sheet</b> button at the top of Help (or <b>Open as a popup</b> in its Reference section) opens the sheet in a small window that floats over your work and stays open: drag it by its title bar, pick a part from its tabs (naming supporting files, art types, public domain sources and rules, remixing, new asset codes, spec page fields), close it with the x or Esc. Supporting file names now say why the date is the drawing set's: a client's updated set shows at a glance which plan or elevation is current.
 <strong>20.53</strong> <b>The studio's Coding cheat sheet is in Help.</b> Help > Reference has a <b>Coding cheat sheet</b> section: how to name supporting files (PLAN, ELEV, REND, MOCK, FINISH, FRAME and REF codes), the art types and their image codes with Medium or Application, the approved public domain sources, the public domain and Creative Commons rules, which assets can be remixed and under what code, how a new asset is coded, and what each spec page row holds.
@@ -55169,15 +54548,6 @@ function toggleElevLayer(id, btn) {
     try { _elevGuidesMasterSync(); } catch (e) {}
 }
 
-function selectAllElevFrames() {
-    elevFrames.forEach(f => f.active = true);
-    initElevControls(); drawElevAll(); recalculateDashboardQuantities();
-}
-
-function deselectAllElevFrames() {
-    elevFrames.forEach(f => f.active = false);
-    initElevControls(); drawElevAll(); recalculateDashboardQuantities();
-}
 
 function toggleGroupAllElevFrames(e) {
     e.stopPropagation();
@@ -57008,8 +56378,6 @@ function _elevDualPart(val) {
 // memory has to live in its OWN variable: elevDualUnit becomes '' when off, so
 // reading the choice back out of it would always give the default.
 let _elevDualLast = 'mm';
-function toggleElevDualUnit(on) { setProjectDualUnit(on ? (_elevDualLast || 'mm') : ''); }
-function setElevDualUnit(mode) { setProjectDualUnit(mode); }
 // THE one writer for the project's second unit: the header chip, the Elevations
 // Settings modal and anything else all come through here, so every view repaints.
 function setProjectDualUnit(mode) {
@@ -57043,10 +56411,6 @@ function seedElevDualUnitInputs() {
 
 
 // ── Annotation style modal ──
-function openAnnotationStyleModal() {
-    // The standalone style modal was merged into Settings. Redirect.
-    openPrecisionModal();
-}
 
 function closeAnnotationStyleModal() {
     document.getElementById('precisionModal').style.display = 'none';
@@ -61370,11 +60734,6 @@ function hideDim(id) {
     if (typeof pushHistory === 'function') pushHistory();
     drawElevAll();
 }
-function restoreHiddenDims() {
-    const ce = elevations[currentElevIndex];
-    if (ce) ce.hiddenDims = {};
-    drawElevAll();
-}
 // Offset stored in INCHES (unit-independent). Returns offset in the CURRENT
 // elevation unit for use in rendering math.
 function getDimOffset(id) {
@@ -61427,10 +60786,6 @@ function resetDimOffsets() {
     if (ce) { ce.dimOffsets = {}; ce.hiddenDims = {}; delete ce.dimLiftSide; (ce.customLines || []).forEach(l => { if (l) delete l.lblSide; }); }
     drawElevAll();
     if (typeof pushHistory === 'function') pushHistory();
-}
-function anyDimOffsetsSet() {
-    const offs = getElevDimOffsets();
-    return Object.keys(offs).some(k => Math.abs(offs[k]) > 0.001);
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -64023,119 +63378,6 @@ function buildDimControls(opts) {
 // Drag the number/label ALONG the line (h-dim: left/right; v-dim: up/down) to
 // separate overlapping numbers. Updates the label-along offset for dimId.
 
-// Drag the number/label ALONG the line (h-dim: left/right; v-dim: up/down) to
-// separate overlapping numbers. Updates the label-along offset for dimId.
-function attachLabelDrag(lblEl, type, dimId) {
-    lblEl.addEventListener('mousedown', (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const startX = e.clientX, startY = e.clientY;
-        const startOff = getLabelOffset(dimId); // current unit
-        document.body.style.cursor = 'move';
-        const onMove = (mv) => {
-            let deltaPx, newOff;
-            if (type === 'h') {
-                deltaPx = mv.clientX - startX;       // along x
-                newOff = startOff + deltaPx / elevScale;
-            } else {
-                deltaPx = mv.clientY - startY;       // screen down → along -y(up=+)
-                newOff = startOff - deltaPx / elevScale;
-            }
-            setLabelOffset(dimId, newOff);
-            drawElevAll();
-        };
-        const onUp = () => {
-            document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup', onUp);
-            document.body.style.cursor = '';
-            if (typeof pushHistory === 'function') pushHistory();
-        };
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup', onUp);
-    });
-}
-
-// Attach an arrow-style drag handle to a dimension line. Horizontal lines
-// (drag up/down) get stacked up/down chevrons at the midpoint. Vertical lines
-// (drag left/right) get left/right chevrons flanking the number. Faded at
-// rest, prominent on hover. Excluded from exports. Value never changes.
-function attachDimDragHandle(dim, type, dimId, lblOffPx) {
-    lblOffPx = lblOffPx || 0;
-    const grip = document.createElement('div');
-    grip.className = 'dim-drag-grip';
-    grip.setAttribute('data-export-skip', '1');
-    grip.setAttribute('data-html2canvas-ignore', 'true');
-    grip.title = 'Drag to reposition this dimension';
-
-    const chevron = (dir) => {
-        // dir: 'up','down','left','right'
-        const pts = {
-            up:    '4,11 8,5 12,11',
-            down:  '4,5 8,11 12,5',
-            left:  '11,4 5,8 11,12',
-            right: '5,4 11,8 5,12',
-        }[dir];
-        return `<svg viewBox="0 0 16 16" width="13" height="13" style="display:block;"><polyline points="${pts}" fill="none" stroke="var(--dim-color)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    };
-
-    if (type === 'h') {
-        // Stacked up/down chevrons, centered on the line + label offset so they
-        // follow the number when it's slid along the line.
-        grip.style.cssText =
-            `position:absolute; left:calc(50% + ${lblOffPx}px); top:50%; transform:translate(-50%,-50%);` +
-            'display:flex; flex-direction:column; align-items:center; line-height:0;' +
-            'cursor:ns-resize; z-index:50; pointer-events:auto; opacity:0.35; transition:opacity 0.12s;';
-        grip.innerHTML = chevron('up') + chevron('down');
-    } else {
-        // Left/right chevrons flanking the number; gap sized to the label
-        // width so the arrows stay just OUTSIDE the white box as it grows or
-        // shrinks (e.g. unit changes). Measured once the dim is in the DOM.
-        // top offset follows the number along the vertical line (up = +).
-        grip.style.cssText =
-            `position:absolute; left:50%; top:calc(50% - ${lblOffPx}px); transform:translate(-50%,-50%);` +
-            'display:flex; flex-direction:row; align-items:center; gap:30px; line-height:0;' +
-            'cursor:ew-resize; z-index:50; pointer-events:auto; opacity:0.35; transition:opacity 0.12s;';
-        grip.innerHTML = chevron('left') + chevron('right');
-        // After layout, set the gap to the label's width + margin.
-        requestAnimationFrame(() => {
-            const lbl = dim.querySelector('.arch-label-new');
-            if (lbl) {
-                const w = lbl.getBoundingClientRect().width;
-                if (w > 0) grip.style.gap = (w + 14) + 'px';
-            }
-        });
-    }
-    grip.onmouseenter = () => { grip.style.opacity = '1'; };
-    grip.onmouseleave = () => { grip.style.opacity = '0.35'; };
-
-    grip.onmousedown = (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const startX = e.clientX, startY = e.clientY;
-        const startOffset = getDimOffset(dimId); // current unit
-        document.body.style.cursor = (type === 'h') ? 'ns-resize' : 'ew-resize';
-        const onMove = (mv) => {
-            let deltaPx, newOffset;
-            if (type === 'h') {
-                deltaPx = mv.clientY - startY;
-                newOffset = startOffset - (deltaPx / elevScale); // screen-down → elevation-down
-            } else {
-                deltaPx = mv.clientX - startX;
-                newOffset = startOffset + (deltaPx / elevScale);
-            }
-            const snapped = snapDimOffset(newOffset, dimId);
-            setDimOffset(dimId, snapped.value);
-            drawElevAll();
-        };
-        const onUp = () => {
-            document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup', onUp);
-            document.body.style.cursor = '';
-            if (typeof pushHistory === 'function') pushHistory();
-        };
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup', onUp);
-    };
-    dim.appendChild(grip);
-}
 
 // Arrow drag handle for a GROUP-BOX dimension line. Unlike spacing dims, the
 // group dim lines are loose elements in the group-dim-layer, so the handle is
@@ -64261,60 +63503,6 @@ function attachGroupLabelDrag(lblEl, type, lblId, halfSpanPx, groupId) {
     });
 }
 
-function attachGroupDimHandle(layer, type, id, cxPx, cyPx) {
-    const grip = document.createElement('div');
-    grip.className = 'dim-drag-grip';
-    grip.setAttribute('data-export-skip', '1');
-    grip.setAttribute('data-html2canvas-ignore', 'true');
-    grip.title = 'Drag to reposition this dimension';
-    const chevron = (dir) => {
-        const pts = { up:'4,11 8,5 12,11', down:'4,5 8,11 12,5', left:'11,4 5,8 11,12', right:'5,4 11,8 5,12' }[dir];
-        return `<svg viewBox="0 0 16 16" width="13" height="13" style="display:block;"><polyline points="${pts}" fill="none" stroke="var(--dim-color)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    };
-    const common = `position:absolute; left:${cxPx}px; top:${cyPx}px; z-index:50; pointer-events:auto; opacity:0.35; transition:opacity 0.12s; line-height:0;`;
-    if (type === 'h') {
-        grip.style.cssText = common + 'transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; cursor:ns-resize;';
-        grip.innerHTML = chevron('up') + chevron('down');
-    } else {
-        grip.style.cssText = common + 'transform:translate(-50%,-50%); display:flex; flex-direction:row; align-items:center; gap:6px; cursor:ew-resize;';
-        grip.innerHTML = chevron('left') + chevron('right');
-    }
-    grip.onmouseenter = () => { grip.style.opacity = '1'; };
-    grip.onmouseleave = () => { grip.style.opacity = '0.35'; };
-    grip.onmousedown = (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const startX = e.clientX, startY = e.clientY;
-        const startOffset = getDimOffset(id);
-        document.body.style.cursor = (type === 'h') ? 'ns-resize' : 'ew-resize';
-        const onMove = (mv) => {
-            let newOffset;
-            if (type === 'h') {
-                // drag UP (screen -clientY) → larger gap above box → larger offset
-                newOffset = startOffset + ((startY - mv.clientY) / elevScale);
-            } else {
-                // drag LEFT (screen -clientX) → larger gap left of box → larger offset
-                newOffset = startOffset + ((startX - mv.clientX) / elevScale);
-            }
-            if (newOffset < 0) newOffset = 0; // can't go inside the box
-            const snapped = snapDimOffset(newOffset, id);
-            setDimOffset(id, Math.max(0, snapped.value));
-            drawElevAll();
-        };
-        const onUp = () => {
-            document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup', onUp);
-            document.body.style.cursor = '';
-            if (typeof pushHistory === 'function') pushHistory();
-        };
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup', onUp);
-    };
-    layer.appendChild(grip);
-}
-
-function setElevUnit(u) {
-    setUnit(u);
-}
 
 // Helper: load an image from a data URL and resolve when ready (or reject on error)
 // DECODED ONCE (18.80): one export decoded 43 images 218 times. A `data:` image is kept
@@ -66407,7 +65595,6 @@ function _sampleOf(kind, code) {
     const m = editorialContent && editorialContent.samples;
     return (m && m[_sampleKey(kind, code)]) || null;
 }
-function _sampleStatus(kind, code) { const s = _sampleOf(kind, code); return (s && s.st) || ''; }
 function _rowTakesFrameSample(r) {
     const p = r && r.product;
     return !!p && p !== 'Frameless Canvas (Wrapped)' && p !== 'Sourced Object' && !_isFlatGraphic(p);
