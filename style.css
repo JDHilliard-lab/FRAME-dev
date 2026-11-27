@@ -1727,6 +1727,10 @@ body.dragging-frame #frame-layer .frame-vis:hover { z-index: calc(var(--lz, 10) 
  * this reads exactly as --dim-weight did. */
 .dim-line-segment { flex: 1; height: var(--dim-line-w, var(--dim-weight)); background: var(--arch-line); }
 .dim-line-segment-v { flex: 1; width: var(--dim-line-w, var(--dim-weight)); background: var(--arch-line); }
+/* A number on a leader (20.90, _dimDrawCallout): a solid hairline. */
+/* Half the dimension pen, as leaders are drawn (_elevPenWeight matches it for the exports). */
+.dim-callout-v { width: max(1px, calc(var(--dim-line-w, var(--dim-weight, 2px)) * 0.5)); background: var(--arch-line); }
+.dim-callout-h { height: max(1px, calc(var(--dim-line-w, var(--dim-weight, 2px)) * 0.5)); background: var(--arch-line); }
 
 /* ARCHITECTURAL TICK — the oblique stroke where a dimension line meets its
  * extension line. A vertical border rotated 45deg draws bottom-left to
@@ -2360,12 +2364,17 @@ input[type=range]:focus-visible::-moz-range-thumb {
     color: var(--text-muted); cursor: pointer; padding: 3px 0; user-select: none; list-style-position: inside;
 }
 .lg-group > summary:hover { color: var(--text-strong); }
+/* Reset dimension positions (20.89): a small icon on the Dimensions row, since it only touches dimensions. */
+.lg-sum-btn { float: right; width: 20px; height: 18px; padding: 0; margin: -1px 0 0; border: 1px solid transparent; border-radius: var(--r-4); background: none; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.lg-sum-btn:hover { color: var(--text-strong); border-color: var(--border-color); background: var(--bg-input); }
+.lg-sum-btn .svg-icon { width: 12px; height: 12px; }
 .layout-guides-grid.lg-captioned { grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 2px 0 4px; }
 .lg-captioned .layout-guide-btn { flex-direction: column; gap: 2px; height: 42px; font-size: var(--fs-50); }
 .lg-captioned .layout-guide-btn .svg-icon { width: 15px; height: 15px; }
 /* 20.86: Auto space is an action under the Dimensions tiles, not a tile. */
-.lg-action { width: 100%; height: 26px; margin: 0 0 4px; font-size: var(--fs-60); letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.lg-action .svg-icon { width: 13px; height: 13px; }
+/* Auto space (20.88): a tile like the toggles, but an action, so a dashed edge and it never fills blue. */
+.lg-captioned .layout-guide-btn.lg-action { border-style: dashed; }
+.lg-captioned .layout-guide-btn.lg-action.active { border-color: var(--accent); color: var(--text-strong); }
 .lg-cap { font-size: var(--fs-50); line-height: 1.05; font-weight: 600; letter-spacing: 0.1px; white-space: nowrap; color: inherit; }
 .elev-mini-label {
     display: flex; align-items: center; font-size: var(--fs-60); font-weight: 700;
@@ -3628,6 +3637,8 @@ html.phone .frame-tour .tour-card { left: 8px !important; right: 8px !important;
 /* THIS WALL set-out switches in the Guides tab (19.44, _elevWallGuidesSync). */
 .elev-wall-guides { margin-top: 8px; }
 .elev-wall-guides .ewg-row { display: flex; align-items: center; gap: 6px; font-size: var(--fs-65); color: var(--text-main); padding: 3px 0; cursor: pointer; }
+/* 20.89: sentence case like every other control here; the global label rule uppercased them. */
+.elev-wall-guides label.ewg-row { text-transform: none; font-weight: 400; margin-bottom: 0; overflow: visible; white-space: normal; }
 .elev-wall-guides .ewg-sub { font-size: var(--fs-60); color: var(--text-muted); margin: 6px 0 4px; }
 .elev-wall-guides .ewg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .elev-wall-guides .ewg-note { font-size: var(--fs-60); color: var(--text-muted); line-height: 1.4; margin-top: 4px; }
@@ -3670,8 +3681,14 @@ html.phone .frame-tour .tour-card { left: 8px !important; right: 8px !important;
 .fp-cat-q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #fff; font-size: var(--fs-70); font-weight: 800; line-height: 1; }
 
 /* My guides / All (19.53): two half-width switches on one row. */
-.elev-guides-master { display: flex; gap: 6px; margin-top: 6px; }
-.elev-guides-master > .action-btn { flex: 1 1 0; min-width: 0; width: auto; height: 26px; font-size: var(--fs-60); letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+/* SHOW GUIDES SWITCH on the Layout Guides header (20.89). */
+.lg-switch { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text-muted); font: inherit; }
+.lg-switch-lbl { font-family: inherit; font-size: var(--fs-55); font-weight: 600; letter-spacing: 0.3px; text-transform: none; }
+.lg-switch-track { position: relative; width: 26px; height: 14px; border-radius: var(--r-8); background: var(--border-color); transition: background 0.15s; }
+.lg-switch-knob { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-strong); transition: transform 0.15s; }
+.lg-switch.on .lg-switch-track { background: var(--accent); }
+.lg-switch.on .lg-switch-knob { transform: translateX(12px); background: #fff; }
+.lg-switch:hover .lg-switch-lbl { color: var(--text-strong); }
 
 /* FLOOR PLAN LINE TOOL (19.55): the tip under the loupe, and a selected line's end handles. */
 .fp-tip { position: fixed; z-index: 4000; pointer-events: none; max-width: 240px; padding: 6px 9px; border-radius: var(--r-6); background: rgba(20,20,22,0.92); color: #fff; font-size: var(--fs-65); line-height: 1.35; box-shadow: 0 3px 12px rgba(0,0,0,0.35); }

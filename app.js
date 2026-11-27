@@ -6,7 +6,7 @@
 // Update APP_VERSION on each release. APP_BUILD is derived from the URL (see
 // below) — the version pill turns orange on the dev site to make it obvious at a
 // glance which build you are looking at.
-const APP_VERSION = '20.87';
+const APP_VERSION = '20.90';
 // Tape measure state (20.87). Up here because _elevLoadWall and the wall listeners, far above
 // the tool's own code, read it, and a let read before its declaration throws.
 let tapeToolActive = false;
@@ -5783,6 +5783,8 @@ function initMasterApp() {
             toggleMarkTool();   // free lines (19.47)
         } else if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) {
             toggleTapeTool();   // tape measure (20.87)
+        } else if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            toggleMyElevGuides();   // show / hide layout guides (20.89; Ctrl+G is group)
         } else if (e.key === 'Escape' && tapeToolActive) {
             // A held or half-taken reading clears first; then the tape goes down.
             if (_tapeA) { _tapeA = null; _tapeB = null; _tapeRender(); }
@@ -54101,7 +54103,7 @@ const HELP_REFERENCE_DATA = [
             { title: 'Grouping and aligning', body: `Select frames and press <span class="help-kbd">Ctrl+G</span> to group them so they move as one. The <strong>Align</strong> icon opens equal-gap, align-edge and distribute tools for the selection.` },
             { title: 'Sort A&ndash;Z', body: `Re-letters the frames by their position from left to right, so A is the leftmost piece. The letters print on the drawings and the spec pages, so sort before the deck goes out.` },
             { title: 'Wall size and Settings', body: `The W and H fields set the wall. The gear beside them opens <strong>Settings</strong>: units, hang height, baseboard, label and dimension style, grid, drag snap and nudge steps.` },
-            { title: 'Layout guides', body: `The guide toggles switch on-drawing overlays: frame letters, outside dimensions, spacing dimensions, the lines you drew, the scale figure, and the centre and hang lines. Grid and Centers are under <strong>Drafting aids</strong>. <strong>Auto space every gap</strong> adds a spacing dimension to every gap (or clears them), and <strong>My guides off</strong> hides them all and brings back the ones you had on. They are shared by every wall, and Deck Studio's breaker and install pages show the same ones.` },
+            { title: 'Layout guides', body: `The guide toggles switch on-drawing overlays: frame letters, outside dimensions, spacing dimensions, the lines you drew, the scale figure, and the centre and hang lines. Grid and Centers are under <strong>Drafting aids</strong>. <strong>Auto space</strong> (the dashed tile) adds a spacing dimension to every gap (or clears them), and the <strong>Show</strong> switch on the Layout Guides header (<span class="help-kbd">G</span>) hides them all and brings back the ones you had on. They are shared by every wall, and Deck Studio's breaker and install pages show the same ones.` },
             { title: 'Dimensions', body: `Every dimension line works the same way: click it, drag its arrows to move the line, drag the number to slide it along, and use the &times; to hide it. Press <span class="help-kbd">M</span> to draw your own; its ends snap to frame corners, frame edges and the wall. <strong>Double-click a spacing or edge-gap number to type it</strong>: the frame on the far side (right or upper, or the frame itself for an edge gap) moves to match. Inches, 1'6", 3 1/2 or 10cm all work; Enter sets it, Esc leaves it.` },
             { title: 'Baseboard, hang height, units on labels', body: `The baseboard (4" by default) and hang height (57") are in Elevation settings (the gear in Layout Guides, or Settings, Elevations). Every number on an elevation carries its unit mark. How many decimal places each unit prints is <strong>Rounding</strong> in Settings, Units.` },
             { title: 'Exporting walls', body: `The download icon beside the wall size exports this wall as a PNG. <strong>ALL PNG</strong> and <strong>ALL SVG</strong> put every wall in one ZIP, named like the walls. The SVG opens as real line work in Illustrator.` },
@@ -54392,7 +54394,7 @@ The <strong>image size with bleed</strong> is worked out at RFI and never shown 
             },
             {
                 title: `What's new`,
-                body: `<strong>20.87</strong> <b>Type a gap, and a tape measure.</b> Double-click a spacing or edge-gap number on the wall and type the size you want: the frame on the far side moves to make it so, the way SketchUp and Revit let you type a distance instead of dragging until the number reads right. Grouped or selected frames move together. Inches, feet and inches (1'6"), fractions (3 1/2) and a typed unit (10cm) all work. New <b>Tape</b> tool (<b>T</b>, in the tool bar under Measure): click two points to read the distance across, up or down, and direct, without drawing a line; it snaps like Measure and never prints.<br><br><strong>20.86</strong> <b>Layout Guides, trimmed.</b> Lines and Free lines are one <b>Lines</b> button that shows or hides every line you drew (measurement lines and free lines, CL and level lines). <b>Auto space</b> is a labelled button under the Dimensions tiles, since it adds or clears spacing rather than showing it, and it says which it will do. <b>EQ</b> on spacing moved to Elevation settings (the gear), as a tick box under Dimensions. Grid and Centers are in a <b>Drafting aids</b> group that starts folded. One <b>My guides</b> switch hides every guide and brings back exactly the ones you had on; All on / off is gone, since it also lit the grid, centres and outlines. Nothing in a saved project changes.<br><br><strong>20.85</strong> <b>Sourced Object is its own product.</b> It used to draw and spec as Framed Art. Now it has a width, a height and a <b>Depth</b>, <b>Hardware (custom)</b>, and no frame, mat, glass, mount, backing or bleed; its spec reads Application, Hardware and Overall Dimensions (W x H x D). On a wall, and in every export, it is a dashed outline until a photo of the object is dropped on it. A <b>Sourcing</b> panel follows the studio's FSO tracker: Source (approved shops suggested), Purchasing link with an Open button, Lead time, Cost each (the same quote Production prices with), In stock (under 10, or fewer than the walls need, is flagged) and Alternatives. Preflight lists an object with no link or no cost, and the Production pack's Purchases sheet now uses the tracker's columns with the design half filled in. Also: nine em dashes written as HTML entities are gone from option text and tooltips.<br><br><strong>20.84</strong> <b>Sixteenths stay sixteenths, and Continue keeps your units.</b> Sizes were rounded to three decimals as they were stored, so a 13/16" rabbet became 0.813 the moment a frame was picked, and a 24-1/16" piece became 24.063 the next time anything on it was edited. They are kept exactly now, and a project with values the old rounding changed is put back when it opens. <b>Continue</b>, a restored version and undo now bring back the units the numbers were in: a centimetre project used to come back reading its sizes as inches. The Project Code example no longer runs out of its box.<br><br><strong>20.83</strong> <b>Leftover code cleared out.</b> 82 functions nothing in the app could reach any more are gone (about 800 lines): the old + LAYOUT and + SET buttons' chooser (options are made in Deck Studio), the toolbar fit and align menus, the dimension drag handles from before the current ones, and thin wrappers left by earlier redesigns. Nothing you can click changes. A new check fails the build if a function is left with no caller.<br><br><strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
+                body: `<strong>20.90</strong> <b>Dimension numbers stay off the art.</b> When a spacing number is too big for its gap (a 2" gap in a stack), the dimension line now stays in the gap and only the number moves, on a thin leader, the way AutoCAD and Revit do it. The leader runs out through the gap and, when frames sit close on both sides, turns once in the space between them to reach open wall. Drag the number with its arrows and the leader follows; F mirrors it to the other side. Extension lines and leaders are now broken where they cross a frame, so a dimension pulled past a piece no longer strikes through it. The number's hover tip is shorter, so it no longer covers the number beside it. Reset dimension positions puts numbers back where the drawing places them.<br><br><strong>20.89</strong> <b>Layout Guides, tidied.</b> Showing or hiding every guide is a <b>Show</b> switch on the Layout Guides header, and <b>G</b> flips it; it was a bright bar reading My guides off. <b>Reset dimension positions</b> is a small reset icon on the Dimensions row, and says so when it has run. The This wall tick boxes (Baseboard, Hang height, Wall centre line) are no longer in capitals. Nothing in a saved project changes.<br><br><strong>20.88</strong> <b>Auto space is a tile.</b> It sits with the other Dimensions buttons at the same size instead of a long bar across the panel. A dashed edge marks it as a one-off action rather than a show/hide, and its caption reads Clear spacing once a wall has spacing.<br><br><strong>20.87</strong> <b>Type a gap, and a tape measure.</b> Double-click a spacing or edge-gap number on the wall and type the size you want: the frame on the far side moves to make it so, the way SketchUp and Revit let you type a distance instead of dragging until the number reads right. Grouped or selected frames move together. Inches, feet and inches (1'6"), fractions (3 1/2) and a typed unit (10cm) all work. New <b>Tape</b> tool (<b>T</b>, in the tool bar under Measure): click two points to read the distance across, up or down, and direct, without drawing a line; it snaps like Measure and never prints.<br><br><strong>20.86</strong> <b>Layout Guides, trimmed.</b> Lines and Free lines are one <b>Lines</b> button that shows or hides every line you drew (measurement lines and free lines, CL and level lines). <b>Auto space</b> is a labelled button under the Dimensions tiles, since it adds or clears spacing rather than showing it, and it says which it will do. <b>EQ</b> on spacing moved to Elevation settings (the gear), as a tick box under Dimensions. Grid and Centers are in a <b>Drafting aids</b> group that starts folded. One <b>My guides</b> switch hides every guide and brings back exactly the ones you had on; All on / off is gone, since it also lit the grid, centres and outlines. Nothing in a saved project changes.<br><br><strong>20.85</strong> <b>Sourced Object is its own product.</b> It used to draw and spec as Framed Art. Now it has a width, a height and a <b>Depth</b>, <b>Hardware (custom)</b>, and no frame, mat, glass, mount, backing or bleed; its spec reads Application, Hardware and Overall Dimensions (W x H x D). On a wall, and in every export, it is a dashed outline until a photo of the object is dropped on it. A <b>Sourcing</b> panel follows the studio's FSO tracker: Source (approved shops suggested), Purchasing link with an Open button, Lead time, Cost each (the same quote Production prices with), In stock (under 10, or fewer than the walls need, is flagged) and Alternatives. Preflight lists an object with no link or no cost, and the Production pack's Purchases sheet now uses the tracker's columns with the design half filled in. Also: nine em dashes written as HTML entities are gone from option text and tooltips.<br><br><strong>20.84</strong> <b>Sixteenths stay sixteenths, and Continue keeps your units.</b> Sizes were rounded to three decimals as they were stored, so a 13/16" rabbet became 0.813 the moment a frame was picked, and a 24-1/16" piece became 24.063 the next time anything on it was edited. They are kept exactly now, and a project with values the old rounding changed is put back when it opens. <b>Continue</b>, a restored version and undo now bring back the units the numbers were in: a centimetre project used to come back reading its sizes as inches. The Project Code example no longer runs out of its box.<br><br><strong>20.83</strong> <b>Leftover code cleared out.</b> 82 functions nothing in the app could reach any more are gone (about 800 lines): the old + LAYOUT and + SET buttons' chooser (options are made in Deck Studio), the toolbar fit and align menus, the dimension drag handles from before the current ones, and thin wrappers left by earlier redesigns. Nothing you can click changes. A new check fails the build if a function is left with no caller.<br><br><strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
 <strong>20.80</strong> <b>18 new moodboard templates.</b> Templates > Moodboard has the studio's real moodboard layouts, measured from 144 pages across 27 projects: Bleed Mosaic (with or without artist captions), Inset Mosaic, Framed Row 3-Up and 4-Up, Featured Artists 4-Up, Even Grid 2x3, Free Collage + Notes, Gallery Wall, Hero + Stack, Reference Inset + Feature Artworks, Narrative Split, Style Wall, Palette Strip + Interiors, Keyword Overlay, Object Curation, Concept Columns and Material Bands. Each one uses the house heading, keyword line and image area, so pages made from different templates line up. The disclaimer on the older moodboard templates now reads "reference only" (it said "refernence").
 <strong>20.79</strong> Help's Video guides has <b>7. Preflight and Generate PDF</b>. Fixed while filming it: Preflight's <b>Page</b> button opened Deck Studio on the Project tab instead of the page; it now opens that page on the Pages tab. Preflight's spelling check no longer lists the starter deck's own filler text (a new project showed dozens of "possible misspellings" nobody wrote); text you have edited is still checked. The PDF carries its file name as its title, so the preview, Acrobat and Preview show <b>261119.Project.V1</b> instead of a random id.<br><br><strong>20.78</strong> In Help's <b>6. Deck Studio pages</b> video, the split screen now shows the Project tab's Include pages on the left and the Pages rail on the right: untick a page and its thumbnail leaves the deck.<br><br><strong>20.77</strong> Help's <b>6. Deck Studio pages</b> video is rebuilt and longer (about 80 seconds): the four Deck Studio buttons, adding a page with <b>+</b> and turning it into Keywords, a dark page, Group A/B/C, an elevation breaker, making your own template category, and a split screen of Include pages beside the page preview. Fixed while filming it: a spec page could show an old render (a default black frame and no artwork) after a piece was changed outside the Frame Dashboard, and Frame Recommendations could show old frames, until something rebuilt every preview; previews are now keyed on the piece itself. A new elevation breaker could say <b>Elevation capture failed</b> while the wall was only busy being drawn for another page; it now waits its turn. A page added with <b>+</b> takes the name of the template you apply (Keywords instead of New Page). The spec page panel says <b>Presentation layout (whole deck)</b>, and when one set differs from the deck (its own <b>One page</b>) it says so under the set.<br><br><strong>20.76</strong> Help's Video guides has <b>6. Deck Studio pages</b>: edit text on a page, drag a page in the rail, put a set on one page, and choose the presentation type and the pages it includes, in 30 seconds. Fixed while filming it: a page edited on the Pages tab (a retyped cover heading) still showed its old words in the Project tab's page preview until <b>Refresh preview</b>; the preview now redraws when you open the tab.<br><br><strong>20.75</strong> Help's Video guides has <b>5. The Elevation, start to finish</b> (about 2 minutes, in chapters): adding frames to a blank wall, spacing tips, every guide on the Guides tab, dragging the figure and dimensions clear of the art, a 7-piece salon hang, the Wall, Context and Glass tabs, and Elevation settings. Video 4 was re-recorded with a corrected caption.<br><br><strong>20.74</strong> <b>Spacing shows the gaps when you switch it on.</b> On the Elevation tab, Guides, <b>Spacing</b> on a wall with no gaps picked now dimensions every gap between neighbouring frames (the same as <b>Auto space</b> for that wall). It used to show nothing until a gap was picked with the letter chips on the Art tab; the chips still add or remove single gaps.<br><br><strong>20.73</strong> Help's Video guides has <b>4. Lay out the wall</b>: even gaps, hang height, centring, and the dimensions the install page prints, in 30 seconds. A gap is dimensioned by picking the next frame's letter on the Art tab, with <b>Spacing</b> on in Guides.<br><br><strong>20.72</strong> Help's Video guides has <b>3. Spec a piece</b>: on the Frame Dashboard, the overall size, a moulding from the frame library, the mat and the artwork, in 30 seconds.<br><br><strong>20.71</strong> <b>The footer updates as you type it.</b> In Deck Studio's <b>Project</b> tab, the page preview now shows the footer change the moment you type the Project Name, Project Code, Location or Version (it used to wait for <b>Refresh preview</b>). The footer reads: page number, PROJECT NAME – LOCATION | CODE.VERSION. Help's Video guides has a new one: <b>0. Start a new project</b>.<br><br><strong>20.70</strong> <b>Video guides in Help.</b> Help has a new <b>Video guides</b> section with short screen recordings: <b>1. Build the floor plan</b> (upload the plan, pin a placement, draw its wall line, pick a triptych) and <b>2. Add the client elevation</b> (add the sheet, crop what prints, scale it off a printed dimension, fit the art wall, measure the art). The Floor plan guide's Start here tab opens with the first one. They are recorded by Farmhand itself on a made-up hotel, so they can be re-made whenever the screens change.<br><br><strong>20.69</strong> <b>Build your own code style.</b> Categories tab, Item codes, <b>Build your own code…</b> (or Custom in the menu) opens the <b>code builder</b>: put a client's code together from parts, Category, Level (L1, 1 or 01), Plan fields you name yourself (Sector, Zone, Building, Wing...; up to four, each with its own letters such as S or Z), Fixed text and the Number (1, 01 or 001), with the separator you want between each. Drag a part by its grip to move it. A live preview and a table of plans, one column per plan field, show the first code on every plan. <b>Start from</b> has House, Category + number, Level, Level + Sector, Level + Zone and Building + Level. To turn Sector S16 into Zone Z16, rename the part and change its letters. A plan named Level 02 | Building A fills Building A by itself, and + Add code on a plan with no value asks once and keeps it. Item codes shows a column for each new field. The Floor plan guide's Code styles tab explains it, with examples from other kinds of projects.<br><br><strong>20.68</strong> <b>The floor plan says what to do first, and how codes are made.</b> The Items tab on a floor plan page now opens with <b>Set up this floor plan</b>: three steps that tick themselves off. <b>Plans</b> (one plan page per level, or per sector; <b>Plans…</b> opens the markup tool), <b>Code style</b> (<b>Codes…</b> goes to Item codes) and <b>Add and pin</b> (how many on this plan still need a pin, and <b>Show them</b>). It folds to one line once all three are done. Its <b>Guide</b> button opens the <b>Floor plan guide</b>, a small window that stays beside your work: Start here, Plans and sectors, Code styles (which to use for which kind of deck) and the Ford Hub L01 deck as a worked example; it is in Help too. Item codes on the Categories tab says what it does, says when to use the style you picked, and has <b>Which style?</b>. A plan named <b>Level 01 | Sector 10</b> now takes sector 10 the moment you name it (it used to wait until the project was opened again). <b>Size</b>, <b>Sketch</b> and the rate card line are off the floor plan: they are a PM's budget tool, and now appear only after <b>Budget sketch on the floor plan</b> in Production, Pricing (<b>Done budgeting</b> puts them away). The Categories tab's Quick set buttons read <b>Product types</b> and <b>Tiers</b>, so they fit.<br><br><strong>20.67</strong> <b>Fit the crop and the art wall with handles, and a clearer Client elevation panel.</b> The client sheet window no longer asks for one-shot clicks. <b>Crop the elevation</b> opens with a red box: drag it onto the elevation, drag its handles to trim, or drag on the sheet for a new box. In <b>Scale</b>, drag either end of the measure to fine-tune it. <b>The art wall</b> is now a green box at the wall's current size: drag it onto the wall in the drawing and drag its handles so the bottom edge sits on the floor, or type the width and height. A magnifier follows the handle you drag, and the arrow keys nudge (Shift for ten). On the Elevation tab, Wall tab, the Client elevation panel shows <b>Calibrated</b> or <b>Not calibrated</b> at the top and has one button, <b>Edit crop, scale &amp; wall</b>, which reopens the window with everything where you left it (a picture added on its own opens the same way). Page settings are grouped under <b>On the page</b>; the numbers and Place by hand are under <b>Advanced</b>. The red handles round the print area on the wall are gone (crop in the window instead); the wall-size handles stay. <b>Add a cropped image instead</b> is now a readable button.<br><br><strong>20.66</strong> <b>Crop the client drawing on the wall, give it a grey border, and drop a sheet straight in.</b> On the Elevation tab, Wall tab, a drawing that prints whole has <b>Crop the print area</b>: the whole sheet appears faded on the wall with the print area as a red box; drag an edge or corner to trim it (a long elevation trimmed down prints bigger, so its dimensions read), drag inside to slide to another part, then <b>Done cropping</b>. It is cut again from the full sheet, and the scale never changes. Or skip the button: the dashed box on the wall has <b>handles</b>; grab one, drag, and let go. The wall has handles too, on its right edge, top edge and top-right corner: drag to size the wall (quarter inches; the left end and the floor stay put). <b>Grey border</b> puts a thin light grey line round the drawing on the page, like the plan border (on by default; untick per wall, or <b>All walls</b>). Drag a sheet image from Finder onto the Client elevation panel to add it.<br><br><strong>20.65</strong> <b>Add the client's full sheet, pick the elevation on it, and calibrate: always.</b> On the Elevation tab, Wall tab, <b>+ Add client sheet</b> takes the whole elevation sheet as it came (a PNG or JPG of the PDF page) and opens it full screen in three steps: <b>Pick the elevation</b> (drag a box round it; the box is exactly what prints on the page), <b>Scale</b> (click both ends of a dimension printed on the drawing and type it, 11'-0" or 132"), and <b>The art wall</b> (click the floor at the wall's left and right ends, then the ceiling). Finish puts the drawing on the wall to scale, its floor on the wall's floor, and can set the wall to the drawing's size. The sheet is kept whole in the project; <b>Re-crop or recalibrate</b> reopens it, and other walls can <b>Use a sheet in this project</b> without adding it again. On the Elevations tab a dashed red box shows what <b>prints on the page</b>. <b>Calibration is required:</b> a client elevation added any way is marked <b>Not calibrated</b> (a red banner on the wall, Preflight lists it) and cannot be shown in the deck until it is. <b>Calibrate</b> now says on the wall what to click, draws the line it measured, and stops after two clicks.<br><br><strong>20.64</strong> <b>Frames printed as outlines show what's inside them again.</b> On a wall set to <b>Frames as outlines</b>, the install page printed empty black boxes with the client drawing showing through, while the Elevations tab showed the grey blocks lettered A, B, C. Each outline now has a white inside with the grey block and its letter when Wireframe is on, or the artwork once it's placed, the same as the Elevations tab. The frame itself is still a plain black outline with no shadow.<br><br><strong>20.63</strong> <b>The client elevation is cropped to the wall in the editor too, and the caption is plain Elevation again.</b> On a wall whose client elevation prints cropped to the wall, the Elevations tab now crops it at the wall the same way, so the editor shows what the page prints (the whole image still shows while you Place or Calibrate it). The caption under the drawing reads just <b>Elevation</b>; the source sheet is only added when you type one on the Wall tab.<br><br><strong>20.62</strong> <b>A wall page can print the client's whole drawing, with the art as outlines.</b> On the Elevation tab, Wall tab, once a client elevation is <b>Shown in deck</b>: choose <b>Print the whole drawing</b> to print everything you placed (the doors, returns and cabinets either side of the art wall) instead of cutting it off at the wall, so the install team sees the wall in its room and a wrong elevation is easy to spot. Beside it, <b>Frames as outlines</b> prints each piece as a plain black outline so the drawing reads through. The caption under the drawing now names the source sheet (Elevation \u00b7 AI4101-02), read off the drawing's name; type your own, or clear it to print just Elevation. <b>All walls</b> sets the drawing and the frame style on every wall at once.<br><br><strong>20.61</strong> <b>A border on a picture box now prints in the PDF.</b> A stroke set on an image box (a plan, a site photo) showed in Deck Studio but was left out of the exported PDF; it now prints in the same colour and weight.<br><br><strong>20.60</strong> <b>A thin grey border round the plan on floorplan pages.</b> A plan cropped to a section used to end in lines running off into space; a light 0.5 pt grey line round it now shows the crop is on purpose. It is on by default. To turn it off, open a floorplan page in Deck Studio, Plan tab: untick <b>Border round the plan</b> for that page, or use <b>All plans</b> to switch it on or off on every floorplan page at once.<br><br><strong>20.59</strong> <b>The red ELEVATION REQUIRED stamp no longer runs into the plan, and you can click it.</b> On a wall page, a note under the stamp that wraps to two lines now lifts the stamp up instead of growing down into the floor plan thumbnail. In Deck Studio, click the stamp for three choices: <b>Edit the note on this wall</b> (opens the wall in Elevations with the note ready to type), <b>Remove Elevation required</b>, or <b>Make it a movable note on this page</b>, which turns this page's stamp into two ordinary notes you can drag, nudge and retype (the wall's own stamp steps aside on that page).<br><br><strong>20.58</strong> <b>A client or brand logo uploaded as an SVG prints sharp at any zoom.</b> If the logo is one colour, the footer draws it as shapes, the same way it draws the Farmboy logo: in its own colour on light pages, white on dark ones. Logos exported from Illustrator work, rounded corners, circles and transforms included. An SVG with more than one colour, outlines (strokes), gradients, clipping masks or embedded pictures prints as a picture, as before. PNG and JPG logos still print as pictures; for the sharpest footer, upload a one-colour SVG.<br><br><strong>20.57</strong> <b>The Farmboy logo in the PDF is now vector.</b> It used to go in as a picture, which some PDF viewers drew with jagged edges at normal zoom (zoomed in it looked fine). The footer and cover logo are now drawn as shapes, so they stay sharp at any zoom, in any viewer and in print. A client or brand logo you add to the footer is now smoothly scaled to print size when it's added, instead of going in at full upload size, and its white version on dark pages keeps soft edges instead of a stair-stepped outline.<br><br><strong>20.56</strong> <b>Order workbook: one Excel file a PM can start the purchase order from.</b> Frame Dashboard, Export menu, <b>Order workbook (Excel)</b> (also on Production, Pricing). The first tab is a Farmboy-branded order sheet: our logo, the project and client, yellow cells for the PM (Salesforce opportunity, PO, status, dates), then every piece with its picture, item and image code, title, location, sizes, frame, mat, glass, paper, vendor, quantity and prices, with totals that stay live in Excel (shipping, installation and tax are yellow for the PM). The second tab is the Salesforce SF Import Template, its 11 columns at the top and nothing else, so it can be imported as it stands or saved as a CSV; the third is the Vendor codes list. The Salesforce CSV button still works and matches the tab line for line.<br><br><strong>20.55</strong> <b>Clicking a pin on a floor plan highlights it instead of opening its spec page.</b> In Deck Studio, a click on a pin lights it up along with its line in the legend, so a small nudge while moving a pin no longer jumps you to the spec page. The highlighted legend line gets a diamond grip on the left (drag it up or down the list) and up and down arrows on the right (move it one place per click). The pin number and the legend update together and stay highlighted as the code changes. Click the legend line itself to open the spec page. Click the picked pin again, click empty plan, or press Esc to let it go. Hover a legend line to see its pin. Pins in the exported PDF still link to their spec pages.<br><br><strong>20.54</strong> <b>The Coding cheat sheet opens as a popup.</b> The <b>Coding cheat sheet</b> button at the top of Help (or <b>Open as a popup</b> in its Reference section) opens the sheet in a small window that floats over your work and stays open: drag it by its title bar, pick a part from its tabs (naming supporting files, art types, public domain sources and rules, remixing, new asset codes, spec page fields), close it with the x or Esc. Supporting file names now say why the date is the drawing set's: a client's updated set shows at a glance which plan or elevation is current.
 <strong>20.53</strong> <b>The studio's Coding cheat sheet is in Help.</b> Help > Reference has a <b>Coding cheat sheet</b> section: how to name supporting files (PLAN, ELEV, REND, MOCK, FINISH, FRAME and REF codes), the art types and their image codes with Medium or Application, the approved public domain sources, the public domain and Creative Commons rules, which assets can be remixed and under what code, how a new asset is coded, and what each spec page row holds.
@@ -61056,11 +61058,35 @@ function setDimLiftSide(id, s) {
     if (!ce.dimLiftSide || typeof ce.dimLiftSide !== 'object') ce.dimLiftSide = {};
     ce.dimLiftSide[id] = s;
 }
-function resetDimOffsets() {
+// WHERE A NUMBER ON A LEADER SITS (20.90): its centre relative to the midpoint of its line,
+// in inches. Its own map, like dimLiftSide, so snapDimOffset never aligns against it. An
+// untouched dim has none and is placed by the drawing (_dimAutoCallout holds that, for the
+// current wall, so a drag starts from the number you can see). Returned in elevUnit.
+let _dimAutoCallout = { elev: null, m: {} };
+function getDimCallout(id) {
     const ce = elevations[currentElevIndex];
-    if (ce) { ce.dimOffsets = {}; ce.hiddenDims = {}; delete ce.dimLiftSide; (ce.customLines || []).forEach(l => { if (l) delete l.lblSide; }); }
+    const v = ce && ce.dimCallout && ce.dimCallout[id];
+    const k = unitFactor('in', elevUnit);
+    if (v && isFinite(v.x) && isFinite(v.y)) return { x: v.x * k, y: v.y * k, stored: true };
+    const a = (ce && _dimAutoCallout.elev === _elevId(ce)) ? _dimAutoCallout.m[id] : null;
+    return a ? { x: a.x * k, y: a.y * k, stored: false } : null;
+}
+function setDimCallout(id, v) {
+    const ce = elevations[currentElevIndex];
+    if (!ce) return;
+    if (!v) { if (ce.dimCallout) { delete ce.dimCallout[id]; if (!Object.keys(ce.dimCallout).length) delete ce.dimCallout; } return; }
+    if (!isFinite(v.x) || !isFinite(v.y)) return;
+    const k = unitFactor(elevUnit, 'in');
+    if (!ce.dimCallout || typeof ce.dimCallout !== 'object') ce.dimCallout = {};
+    ce.dimCallout[id] = { x: v.x * k, y: v.y * k };
+}
+function resetDimOffsets(tell) {
+    const ce = elevations[currentElevIndex];
+    if (ce) { ce.dimOffsets = {}; ce.hiddenDims = {}; delete ce.dimLiftSide; delete ce.dimCallout; (ce.customLines || []).forEach(l => { if (l) delete l.lblSide; }); }
     drawElevAll();
     if (typeof pushHistory === 'function') pushHistory();
+    // 20.89: the button is a small icon now, so say it worked.
+    if (tell) { try { _toast('Dimension positions reset', 'Ctrl+Z puts them back.'); } catch (e) {} }
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -62608,7 +62634,7 @@ function _syncMagnetBtn() {
     btn.classList.toggle('active', anyDims);
     // 20.86: a labelled action now, so it says what the next click does.
     const lbl = document.getElementById('autoSpacingLbl');
-    if (lbl) lbl.textContent = anyDims ? 'Clear spacing on this wall' : 'Auto space every gap';
+    if (lbl) lbl.textContent = anyDims ? 'Clear spacing' : 'Auto space';   // 20.88: a tile caption, so short
 }
 // Magnet quick-button: if any spacing dims exist, clear them all; otherwise
 // auto-dimension the gap between every pair of ADJACENT frames — each frame to
@@ -62684,11 +62710,12 @@ function toggleMyElevGuides() {
     }
     _elevGuidesMasterSync();
 }
-// The button says what it will do next.
+// The header switch shows whether any guide is on.
 function _elevGuidesMasterSync() {
     const on = _elevAnyGuideOn();
-    const ml = document.getElementById('myGuidesLbl'); if (ml) ml.textContent = on ? 'My guides off' : 'My guides on';
-    const mb = document.getElementById('myGuidesToggle'); if (mb) mb.classList.toggle('active', on);
+    // 20.89: a switch on the header shows the state (it was a button naming the next click).
+    const mb = document.getElementById('myGuidesToggle');
+    if (mb) { mb.classList.toggle('on', on); mb.setAttribute('aria-checked', on ? 'true' : 'false'); }
 }
 function _spacingScopePopup() {
     const old = document.getElementById('spacingScopePopup'); if (old) old.remove();
@@ -62826,12 +62853,8 @@ function _spacingAutoPlace(o) {
     const mid = (o.lo + o.hi) / 2;
     const toW = (a0, a1, p0, p1) => H ? { x0: a0, x1: a1, y0: p0, y1: p1 } : { x0: p0, x1: p1, y0: a0, y1: a1 };
     const obst = o.obstacles.map(r => ({ x0: r.x0 - pad, y0: r.y0 - pad, x1: r.x1 + pad, y1: r.y1 + pad }));
-    // Covering the edge of one of the two frames being measured is a sliver beside the
-    // gap; covering any other piece (or another number) is worse, so it counts triple.
-    const wt = o.obstacles.map(r => (r.f && (o.own || []).indexOf(r.f) >= 0) ? 1 : 3);
     const wallP = H ? o.wallH : o.wallW;
     const bands = [o.band1, o.band2].filter(Boolean);
-    const ovLo = Math.max(...bands.map(b => b.lo)), ovHi = Math.min(...bands.map(b => b.hi));
     // What a line at P with its number on `side` puts on the wall.
     const parts = (P, side) => {
         const lab = side > 0 ? [P + lift, P + lift + lp] : [P - lift - lp, P - lift];
@@ -62844,57 +62867,118 @@ function _spacingAutoPlace(o) {
         });
         return out;
     };
-    const score = (P, side) => {
+    // ── THE NUMBER GOES OUT ON A LEADER (20.90) ──────────────────────────────
+    // A number too big for its gap used to move the WHOLE LINE: along the column, which
+    // put a tight stack's number over its own frames, or out past the group, with dashed
+    // extension lines running back across whatever was in the way. AutoCAD and Revit keep
+    // the dimension line where it measures and move only the text, with a leader. Same
+    // here: the line stays in the gap, the leader leaves its midpoint THROUGH the gap
+    // (clear by definition), and either runs straight out to the number or turns once in
+    // the gutter beside the column and runs to open space above or below. Covering any
+    // frame or number is equally bad now (weight 3 for all), and a leader pays for what
+    // it crosses at its real thickness.
+    const am = mid, P0 = o.base;
+    const A = (r) => H ? [r.x0, r.x1] : [r.y0, r.y1];          // a rect's extent along the line
+    const Pp = (r) => H ? [r.y0, r.y1] : [r.x0, r.x1];         // ...and across it
+    const lt = 1 / S;                                          // a leader is a hairline
+    const numRect = (na, np) => toW(na - la / 2, na + la / 2, np - lp / 2, np + lp / 2);
+    // The leader for a number centred at (na, np): across the line first, then along it.
+    const leaderOf = (na, np) => {
+        const sp = Math.sign(np - P0) || 1;
+        if (Math.abs(na - am) <= la / 2) {                     // straight out
+            const pEnd = np - sp * lp / 2;
+            return { segs: [toW(am - lt / 2, am + lt / 2, Math.min(P0, pEnd), Math.max(P0, pEnd))], len: Math.abs(pEnd - P0), bend: 0 };
+        }
+        const sa = Math.sign(na - am), aEnd = na - sa * la / 2;
+        return { segs: [toW(am - lt / 2, am + lt / 2, Math.min(P0, np), Math.max(P0, np)),
+                        toW(Math.min(am, aEnd), Math.max(am, aEnd), np - lt / 2, np + lt / 2)],
+                 len: Math.abs(np - P0) + Math.abs(aEnd - am), bend: 1 };
+    };
+    const offWall = (rc) => {
+        const l0 = H ? rc.y0 : rc.x0, l1 = H ? rc.y1 : rc.x1, m0 = H ? rc.x0 : rc.y0, m1 = H ? rc.x1 : rc.y1;
+        const wallA = H ? o.wallW : o.wallH;
+        return 2 * ((Math.max(0, l1 - wallP) + Math.max(0, -l0)) * la + (Math.max(0, m1 - wallA) + Math.max(0, -m0)) * lp);
+    };
+    // Obstacles are frames, placed numbers, and LINES (every spacing line on the wall, known
+    // up front since lines no longer move, plus leaders already drawn). Worst first: a
+    // number on a frame or another number (any touch costs a whole number's area A, plus
+    // its cover), a leader across one (2A: a frame cuts it in two), a number on a line
+    // (A/2), a leader across a line (A/4). The dim's own line is never an obstacle.
+    const AREA = la * lp;
+    const mine = (r) => r.id && r.id === o.id;
+    const coverCost = (rc, i) => {
+        const r = o.obstacles[i];
+        if (mine(r)) return 0;
+        if (r.kind === 'line') return _dimOverlapArea(rc, obst[i]) > 0 ? AREA / 2 : 0;
+        const ov = _dimOverlapArea(rc, r);
+        return (ov > 0 ? AREA + 3 * ov : 0) + 0.25 * _dimOverlapArea(rc, obst[i]);
+    };
+    const crossCost = (q, i) => {
+        const r = o.obstacles[i];
+        if (mine(r)) return 0;
+        if (r.kind === 'line') return _dimOverlapArea(q, obst[i]) > 0 ? AREA / 4 : 0;
+        const ov = _dimOverlapArea(q, r);
+        return ov > 0 ? 2 * AREA + 3 * ov : 0;
+    };
+    const scoreCallout = (na, np) => {
+        const rc = numRect(na, np), ld = leaderOf(na, np);
         let s = 0;
-        const ps = parts(P, side);
-        // True cover, plus a quarter for merely crowding inside the padding.
-        ps.forEach(q => o.obstacles.forEach((r, i) => { s += wt[i] * (_dimOverlapArea(q, r) + 0.25 * _dimOverlapArea(q, obst[i])); }));
-        // Off the wall it would fight the outer wall dims: count it double.
-        const lab = ps[0], l0 = H ? lab.y0 : lab.x0, l1 = H ? lab.y1 : lab.x1;
-        s += 2 * (Math.max(0, l1 - wallP) + Math.max(0, -l0)) * la;
-        // A line still inside the column both frames share whose number hangs off the
-        // side of it: that overhang lands in the next gap, where other dims and their
-        // extension lines run. Counted like covering a frame edge, or a number half off
-        // a tight stack scores better than one sitting squarely over its gap.
-        if (bands.length === 2 && ovHi > ovLo && P >= ovLo && P <= ovHi) {
-            s += ((l1 - l0) - Math.max(0, Math.min(l1, ovHi) - Math.max(l0, ovLo))) * la;
-        }
-        return s;
+        o.obstacles.forEach((r, i) => {
+            s += coverCost(rc, i);
+            ld.segs.forEach(q => { s += crossCost(q, i); });
+        });
+        return s + offWall(rc);
     };
-    // Walk outward until nothing is hit: from just past both frames, hop over whatever
-    // the number, line or extensions land on.
-    const walk = (side) => {
-        let P = side > 0 ? Math.max(...bands.map(b => b.hi)) + t + pad : Math.min(...bands.map(b => b.lo)) - t - pad;
-        for (let i = 0; i < 24; i++) {
-            const hits = obst.filter(r => parts(P, side).some(q => _dimOverlapArea(q, r) > 0));
-            if (!hits.length) break;
-            P = side > 0 ? Math.max(...hits.map(r => H ? r.y1 : r.x1)) + t
-                         : Math.min(...hits.map(r => H ? r.y0 : r.x0)) - t;
-        }
-        return P;
-    };
-    const cands = [{ P: o.base, side: 1 }, { P: o.base, side: -1 }];
-    if (bands.length) { cands.push({ P: walk(1), side: 1 }); cands.push({ P: walk(-1), side: -1 }); }
-    // The number centred across the column both frames share, inside the gap.
-    if (bands.length === 2 && ovHi > ovLo) {
-        const c = (ovLo + ovHi) / 2;
-        cands.push({ P: c - lift - lp / 2, side: 1 }, { P: c + lift + lp / 2, side: -1 });
-    }
-    // Least cover wins. Within 10% of it, the number that stays inside the column the
-    // two frames share (it does not hang into the next gap, where other dims run), then
-    // the shorter move, then above / right (the default side).
-    const ovw = (lo, hi) => Math.max(0, hi - lo);
-    cands.forEach(c => {
-        c.s = score(c.P, c.side); c.d = Math.abs(c.P - o.base);
-        const lab = parts(c.P, c.side)[0], l0 = H ? lab.y0 : lab.x0, l1 = H ? lab.y1 : lab.x1;
-        c.o = (bands.length === 2 && ovHi > ovLo) ? (l1 - l0) - ovw(Math.max(l0, ovLo), Math.min(l1, ovHi)) : 0;
+    const hitsAt = (rc) => obst.filter((r, i) => !mine(o.obstacles[i]) && _dimOverlapArea(rc, r) > 0);
+    const cands = [];
+    // In place: the number lifted beside its line, no leader (a gap that is nearly wide enough).
+    [1, -1].forEach(side => {
+        const rc = parts(P0, side)[0];
+        let s = 0; o.obstacles.forEach((r, i) => { s += coverCost(rc, i); });
+        cands.push({ s: s + offWall(rc), len: 0, bend: 0, side, rect: rc });
     });
+    if (bands.length) [1, -1].forEach(side => {
+        const E = side > 0 ? Math.max(...bands.map(b => b.hi)) : Math.min(...bands.map(b => b.lo));
+        // Straight: just past the column, hopping anything the number lands on.
+        let np = E + side * (pad * 2 + lp / 2);
+        for (let i = 0; i < 24; i++) {
+            const h = hitsAt(numRect(am, np));
+            if (!h.length) break;
+            np = side > 0 ? Math.max(...h.map(r => Pp(r)[1])) + lp / 2 + pad : Math.min(...h.map(r => Pp(r)[0])) - lp / 2 - pad;
+        }
+        cands.push({ na: am, np, side });
+        // Bent: turn in the gutter between the column and the next thing beside it, then
+        // run along to open space. The gutter is found from what the straight leader meets.
+        const near = o.obstacles.filter(r => { if (r.kind === 'line') return false; const [a0, a1] = A(r), [p0, p1] = Pp(r); return a0 < am && a1 > am && (side > 0 ? p0 >= E - 1e-6 : p1 <= E + 1e-6); });
+        const N = near.length ? (side > 0 ? Math.min(...near.map(r => Pp(r)[0])) : Math.max(...near.map(r => Pp(r)[1]))) : null;
+        if (N === null) return;
+        const g = (E + N) / 2;
+        [1, -1].forEach(u => {
+            let na = am + u * (la / 2 + pad);
+            for (let i = 0; i < 24; i++) {
+                const h = hitsAt(numRect(na, g));
+                if (!h.length) break;
+                na = u > 0 ? Math.max(...h.map(r => A(r)[1])) + la / 2 + pad : Math.min(...h.map(r => A(r)[0])) - la / 2 - pad;
+            }
+            cands.push({ na, np: g, side });
+        });
+    });
+    cands.forEach(c => {
+        if (c.rect) return;
+        const ld = leaderOf(c.na, c.np);
+        c.s = scoreCallout(c.na, c.np); c.len = ld.len; c.bend = ld.bend; c.rect = numRect(c.na, c.np);
+    });
+    // Least cover wins; within 10% of it, the shorter leader, a straight one before a bend,
+    // then above / right (the default side).
     const sMin = Math.min(...cands.map(c => c.s));
-    const near = cands.filter(c => c.s <= sMin * 1.1 + 1e-6);
-    near.sort((a, b) => (a.o - b.o) || (a.d - b.d) || (b.side - a.side));
-    const best = near[0];
+    const pick = cands.filter(c => c.s <= sMin * 1.1 + 1e-6);
+    pick.sort((x, y) => (x.len - y.len) || (x.bend - y.bend) || (y.side - x.side));
+    const best = pick[0];
     if (!best) return null;
-    return { off: best.P - o.base, side: best.side, rect: parts(best.P, best.side)[0] };
+    if (!('na' in best)) return { off: 0, side: best.side, rect: best.rect };
+    // The number's centre in world coords (elevUnit), for createElevArchSpacing.
+    const cx = H ? best.na : best.np, cy = H ? best.np : best.na;
+    return { off: 0, side: best.side, rect: best.rect, callout: { x: cx, y: cy }, segs: leaderOf(best.na, best.np).segs };
 }
 // ── TYPE A SIZE TO MOVE A FRAME (20.87) ────────────────────────────────────
 // SketchUp and Revit both let you set a distance by typing it: drag, then type, or click
@@ -63118,60 +63202,78 @@ function drawElevTargetedSpacing() {
     // Auto placement (19.15): frames are obstacles; each placed number joins them.
     const _ce = elevations[currentElevIndex];
     _dimAutoOff = { elev: _ce ? _elevId(_ce) : null, m: {} };
+    _dimAutoCallout = { elev: _ce ? _elevId(_ce) : null, m: {} };
     const _stored = getElevDimOffsets();
     const _obst = elevFrames.filter(f => f && f.active).map(f => ({ x0: f.x, y0: f.y, x1: f.x + f.w, y1: f.y + f.h, f }));
     const _lblCache = {};
     const _auto = (id, o) => {
         if (typeof _stored[id] === 'number' || isDimHidden(id)) return null;
+        if (_ce && _ce.dimCallout && _ce.dimCallout[id]) return null;   // the designer placed this number
         o.lbl = _dimLabelPx(layer, o.label, _lblCache);
         o.obstacles = _obst; o.wallW = elevResolvedWallW; o.wallH = elevResolvedWallH;
         const r = _spacingAutoPlace(o);
         if (!r) return null;
         _obst.push(r.rect);
+        (r.segs || []).forEach(q => _obst.push(Object.assign({ kind: 'line', id: id + ':lead' }, q)));
         _dimAutoOff.m[id] = r.off * unitFactor(elevUnit, 'in');
+        if (r.callout) {
+            // Relative to the line's midpoint, in inches (the shape getDimCallout returns).
+            const mx = o.type === 'h' ? (o.lo + o.hi) / 2 : o.base, my = o.type === 'h' ? o.base : (o.lo + o.hi) / 2;
+            const k = unitFactor(elevUnit, 'in');
+            _dimAutoCallout.m[id] = { x: (r.callout.x - mx) * k, y: (r.callout.y - my) * k };
+        }
         return r;
     };
+    // A number on a leader (20.90): only while the line itself has not been dragged.
+    const _callout = (id) => (typeof _stored[id] === 'number') ? null : getDimCallout(id);
+    // 20.90: every pair first. A line no longer moves to make room for its number, so all
+    // the spacing lines are known before any number is placed, and a leader can be routed
+    // around lines that are drawn after it.
+    const jobs = [];
     elevFrames.forEach(f1 => {
         if (!f1.active || !f1.dimTo) return;
         f1.dimTo.forEach(targetLetter => {
-            let f2 = elevFrames.find(tf => tf.letter === targetLetter && tf.active);
-            if(f2) {
-                let pairId = [f1.letter, f2.letter].sort().join('-');
-                if(!drawnPairs.has(pairId)) {
-                    let leftF = f1.x < f2.x ? f1 : f2; let rightF = f1.x < f2.x ? f2 : f1;
-                    if (rightF.x >= leftF.x + leftF.w) {
-                        let gapX = rightF.x - (leftF.x + leftF.w);
-                        let oTop = Math.max(leftF.y, rightF.y); let oBot = Math.min(leftF.y + leftF.h, rightF.y + rightF.h);
-                        let anchorY = oBot > oTop ? oTop + (oBot - oTop)/2 : (leftF.y + leftF.h/2 + rightF.y + rightF.h/2)/2;
-                        const hId = 'spacing-h-' + pairId;
-                        const hBand1 = { lo: leftF.y, hi: leftF.y + leftF.h }, hBand2 = { lo: rightF.y, hi: rightF.y + rightF.h };
-                        const hLbl = _spacingLabel(gapX);
-                        const hAuto = _auto(hId, { own: [leftF, rightF], type: 'h', lo: leftF.x + leftF.w, hi: rightF.x, base: anchorY, band1: hBand1, band2: hBand2, label: hLbl });
-                        const hOff = getDimOffset(hId);
-                        anchorY += hOff;
-                        createElevArchSpacing(leftF.x + leftF.w, anchorY, rightF.x, anchorY, 'h', layer, hLbl, hId, hOff, {
-                            band1: hBand1, band2: hBand2, autoSide: hAuto ? hAuto.side : 0,
-                        });
-                    }
-                    let botF = f1.y < f2.y ? f1 : f2; let topF = f1.y < f2.y ? f2 : f1;
-                    if (topF.y >= botF.y + botF.h) {
-                        let gapY = topF.y - (botF.y + botF.h);
-                        let oLeft = Math.max(botF.x, topF.x); let oRight = Math.min(botF.x + botF.w, topF.x + topF.w);
-                        let anchorX = oRight > oLeft ? oLeft + (oRight - oLeft)/2 : (botF.x + botF.w/2 + topF.x + topF.w/2)/2;
-                        const vId = 'spacing-v-' + pairId;
-                        const vBand1 = { lo: botF.x, hi: botF.x + botF.w }, vBand2 = { lo: topF.x, hi: topF.x + topF.w };
-                        const vLbl = _spacingLabel(gapY);
-                        const vAuto = _auto(vId, { own: [botF, topF], type: 'v', lo: botF.y + botF.h, hi: topF.y, base: anchorX, band1: vBand1, band2: vBand2, label: vLbl });
-                        const vOff = getDimOffset(vId);
-                        anchorX += vOff;
-                        createElevArchSpacing(anchorX, botF.y + botF.h, anchorX, topF.y, 'v', layer, vLbl, vId, vOff, { rotateLabel: 'auto',
-                            band1: vBand1, band2: vBand2, autoSide: vAuto ? vAuto.side : 0,
-                        });
-                    }
-                    drawnPairs.add(pairId);
-                }
+            const f2 = elevFrames.find(tf => tf.letter === targetLetter && tf.active);
+            if (!f2) return;
+            const pairId = [f1.letter, f2.letter].sort().join('-');
+            if (drawnPairs.has(pairId)) return;
+            drawnPairs.add(pairId);
+            const leftF = f1.x < f2.x ? f1 : f2, rightF = f1.x < f2.x ? f2 : f1;
+            if (rightF.x >= leftF.x + leftF.w) {
+                const oTop = Math.max(leftF.y, rightF.y), oBot = Math.min(leftF.y + leftF.h, rightF.y + rightF.h);
+                const anchorY = oBot > oTop ? oTop + (oBot - oTop)/2 : (leftF.y + leftF.h/2 + rightF.y + rightF.h/2)/2;
+                jobs.push({ id: 'spacing-h-' + pairId, own: [leftF, rightF], type: 'h', lo: leftF.x + leftF.w, hi: rightF.x, base: anchorY,
+                    band1: { lo: leftF.y, hi: leftF.y + leftF.h }, band2: { lo: rightF.y, hi: rightF.y + rightF.h }, label: _spacingLabel(rightF.x - (leftF.x + leftF.w)) });
+            }
+            const botF = f1.y < f2.y ? f1 : f2, topF = f1.y < f2.y ? f2 : f1;
+            if (topF.y >= botF.y + botF.h) {
+                const oLeft = Math.max(botF.x, topF.x), oRight = Math.min(botF.x + botF.w, topF.x + topF.w);
+                const anchorX = oRight > oLeft ? oLeft + (oRight - oLeft)/2 : (botF.x + botF.w/2 + topF.x + topF.w/2)/2;
+                jobs.push({ id: 'spacing-v-' + pairId, own: [botF, topF], type: 'v', lo: botF.y + botF.h, hi: topF.y, base: anchorX,
+                    band1: { lo: botF.x, hi: botF.x + botF.w }, band2: { lo: topF.x, hi: topF.x + topF.w }, label: _spacingLabel(topF.y - (botF.y + botF.h)) });
             }
         });
+    });
+    // Every line as an obstacle, where it will be drawn (a dragged line where it was dragged).
+    const _tickW = ((_dimEndStyle() === 'tick') ? DIM_TICK_LEN / 2 : 1) / (elevScale || 1);
+    jobs.forEach(j => {
+        if (isDimHidden(j.id)) return;
+        const P = j.base + (typeof _stored[j.id] === 'number' ? getDimOffset(j.id) : 0);
+        _obst.push(j.type === 'h' ? { x0: j.lo, x1: j.hi, y0: P - _tickW, y1: P + _tickW, kind: 'line', id: j.id }
+                                  : { x0: P - _tickW, x1: P + _tickW, y0: j.lo, y1: j.hi, kind: 'line', id: j.id });
+    });
+    jobs.forEach(j => {
+        const auto = _auto(j.id, j);
+        const off = getDimOffset(j.id);
+        const opt = { band1: j.band1, band2: j.band2, autoSide: auto ? auto.side : 0, callout: _callout(j.id) };
+        if (j.type === 'h') {
+            const y = j.base + off;
+            createElevArchSpacing(j.lo, y, j.hi, y, 'h', layer, j.label, j.id, off, opt);
+        } else {
+            const x = j.base + off;
+            opt.rotateLabel = 'auto';
+            createElevArchSpacing(x, j.lo, x, j.hi, 'v', layer, j.label, j.id, off, opt);
+        }
     });
     _syncMagnetBtn();
 }
@@ -63384,9 +63486,10 @@ function createElevArchSpacing(x1, y1, x2, y2, type, container, label, dimId, of
                 const frameEnd = edgeY * elevScale;
                 const lo = (bottom < frameEnd) ? bottom - ov : frameEnd;
                 const hi = (bottom < frameEnd) ? frameEnd : bottom + ov;
-                container.appendChild(_mkDashLine('v',
-                    `position:absolute; left:${xv*elevScale}px; bottom:${lo}px; height:${(hi-lo)}px; pointer-events:none;`,
-                    'dim-leader'));
+                // 20.90: broken where it crosses a frame, so it never runs over art.
+                _dimClearRuns('v', xv * elevScale, lo, hi).forEach(([r0, r1]) => container.appendChild(_mkDashLine('v',
+                    `position:absolute; left:${xv*elevScale}px; bottom:${r0}px; height:${(r1-r0)}px; pointer-events:none;`,
+                    'dim-leader')));
             });
             // Leaders all run down to the frames: number above. All up: number below.
             if (_up && !_dn) dim.setAttribute('data-lift-force', '1');
@@ -63399,6 +63502,7 @@ function createElevArchSpacing(x1, y1, x2, y2, type, container, label, dimId, of
         // the 1px floor border, so they sit flush on the floor.
         if (Math.min(y1, y2) < 0.001) { bottom = -1; height += 1; }
         if (bandOpt.rotateLabel === 'auto') bandOpt.rotateLabel = _dimRotateFits(container, label, height);
+        if (bandOpt.callout) bandOpt.rotateLabel = false;   // a number on a leader reads upright (20.90)
         // A flipped number stands upright so it can lift to the side asked for (19.80).
         if (bandOpt.rotateLabel && dimId && Math.abs(getDimLiftSide(dimId)) === 2) bandOpt.rotateLabel = false;
         dim.style.cssText = `height:${height}px; width:1.2px; left:${left}px; bottom:${bottom}px;`;
@@ -63429,15 +63533,16 @@ function createElevArchSpacing(x1, y1, x2, y2, type, container, label, dimId, of
                 const frameEnd = edgeX * elevScale;
                 const lo = (left < frameEnd) ? left - ov : frameEnd;
                 const hi = (left < frameEnd) ? frameEnd : left + ov;
-                container.appendChild(_mkDashLine('h',
-                    `position:absolute; bottom:${yv*elevScale}px; left:${lo}px; width:${(hi-lo)}px; pointer-events:none;`,
-                    'dim-leader'));
+                _dimClearRuns('h', yv * elevScale, lo, hi).forEach(([r0, r1]) => container.appendChild(_mkDashLine('h',
+                    `position:absolute; bottom:${yv*elevScale}px; left:${r0}px; width:${(r1-r0)}px; pointer-events:none;`,
+                    'dim-leader')));
             });
             if (_rt && !_lf) dim.setAttribute('data-lift-force', '1');
             else if (_lf && !_rt) dim.setAttribute('data-lift-force', '-1');
         }
     }
     if (bandOpt.autoSide === 1 || bandOpt.autoSide === -1) dim.setAttribute('data-lift-auto', String(bandOpt.autoSide));
+    if (bandOpt.callout) dim.setAttribute('data-callout', bandOpt.callout.stored ? 'stored' : 'auto');
     // Unified 4-way controls (arrows around the number + select + ×). The
     // line's pixel span sets the clamp so the number can't slide past the ends.
     if (dimId) {
@@ -63455,16 +63560,97 @@ function createElevArchSpacing(x1, y1, x2, y2, type, container, label, dimId, of
             setLineOff: (v) => setDimOffset(dimId, snapDimOffset(v, dimId).value),
             getLiftSide: () => getDimLiftSide(dimId),
             setLiftSide: (s) => setDimLiftSide(dimId, s),
+            getCallout: () => getDimCallout(dimId),
+            setCallout: (v) => setDimCallout(dimId, v),
             onDelete: () => hideDim(dimId),
             spanPx,
             // 20.87: double-click a gap's number to type it.
             onDoubleTap: _dimTypeTarget(dimId) ? () => _dimTypeOpen(dimId, dim.querySelector('.arch-label-new')) : undefined,
-            tapHint: _dimTypeTarget(dimId) ? 'Double-click to type a new size' : '',
+            tapHint: _dimTypeTarget(dimId) ? 'Double-click to type a size' : '',
         });
     }
     container.appendChild(dim);
+    // A number on a leader (20.90) is placed here; anything else lifts as before.
+    if (bandOpt.callout) _dimDrawCallout(dim, type, container, x1, y1, x2, y2, bandOpt.callout, label);
     // After append — measuring the number needs it in the document.
-    _autoLiftDimLabel(dim, type);
+    else _autoLiftDimLabel(dim, type);
+}
+
+// ── A LINE NEVER RUNS OVER ART (20.90) ──────────────────────────────────────
+// Extension lines and leaders run from a frame edge to wherever the line or number was
+// put, and dragged past another frame they struck straight through it (Revit stops a
+// witness line short of what it crosses). The pieces of a run that are NOT over a frame,
+// in px: dir 'v' is a line at x = at from bottom lo to hi, 'h' a line at y = at from left
+// lo to hi (y up, as `bottom`). A frame whose edge the line sits ON does not cut it, so
+// an extension line still reaches its own frame.
+const DIM_RUN_GAP_PX = 2;      // clearance a broken line keeps from the frame it crosses
+function _dimClearRuns(dir, at, lo, hi) {
+    const S = elevScale || 1, e = 0.5;
+    const cuts = [];
+    (elevFrames || []).forEach(f => {
+        if (!f || !f.active) return;
+        const x0 = f.x * S, x1 = (f.x + f.w) * S, y0 = f.y * S, y1 = (f.y + f.h) * S;
+        if (dir === 'v') { if (at > x0 + e && at < x1 - e) cuts.push([y0 - DIM_RUN_GAP_PX, y1 + DIM_RUN_GAP_PX]); }
+        else if (at > y0 + e && at < y1 - e) cuts.push([x0 - DIM_RUN_GAP_PX, x1 + DIM_RUN_GAP_PX]);
+    });
+    cuts.sort((p, q) => p[0] - q[0]);
+    const out = [];
+    let cur = lo;
+    cuts.forEach(([c0, c1]) => {
+        if (c1 <= cur || c0 >= hi) return;
+        if (c0 > cur) out.push([cur, c0]);
+        cur = Math.max(cur, c1);
+    });
+    if (cur < hi) out.push([cur, hi]);
+    return out.filter(([r0, r1]) => r1 - r0 >= 2);
+}
+// ── A NUMBER ON A LEADER (20.90) ────────────────────────────────────────────
+// The line stays in its gap; the number sits at callout {x, y} (its centre, relative to
+// the line's midpoint, elevUnit) and a solid hairline leader runs from the midpoint across
+// the line through the gap, turning once if the number is off to the side. Leader pieces
+// over a frame are left out (_dimClearRuns). They carry data-svg-pen so every export
+// draws them at the dimension pen's weight.
+function _dimDrawCallout(dim, type, container, x1, y1, x2, y2, c, label) {
+    const lbl = dim.querySelector('.arch-label-new');
+    if (!lbl) return;
+    const S = elevScale || 1;
+    const H = type === 'h';
+    const mx = H ? (x1 + x2) / 2 : x1, my = H ? y1 : (y1 + y2) / 2;
+    const cx = (mx + c.x) * S, cy = (my + c.y) * S;          // px, y up
+    const dl = parseFloat(dim.style.left) || 0, db = parseFloat(dim.style.bottom) || 0;
+    dim.querySelectorAll('.dim-line-segment, .dim-line-segment-v').forEach(s => { s.style.flex = '1 1 50%'; });
+    lbl.classList.remove('arch-label-rot');
+    lbl.setAttribute('data-callout-lbl', '1');
+    lbl.style.position = 'absolute';
+    lbl.style.left = (cx - dl) + 'px'; lbl.style.bottom = (cy - db) + 'px';
+    lbl.style.top = 'auto'; lbl.style.right = 'auto'; lbl.style.margin = '0';
+    lbl.style.transform = 'translate(-50%, 50%)';
+    let w = lbl.offsetWidth, h = lbl.offsetHeight;
+    if (!(w > 0) || !(h > 0)) { const m = _dimLabelPx(container, label); w = m.w; h = m.h; }
+    const la = H ? w : h, lp = H ? h : w;
+    const am = (H ? mx : my) * S, P0 = (H ? my : mx) * S, na = H ? cx : cy, np = H ? cy : cx;
+    const segs = [];   // [axis 'a'|'p', at, lo, hi]
+    if (Math.abs(na - am) <= la / 2) {
+        const pEnd = np - (Math.sign(np - P0) || 1) * lp / 2;
+        segs.push(['p', am, Math.min(P0, pEnd), Math.max(P0, pEnd)]);
+    } else {
+        const aEnd = na - Math.sign(na - am) * la / 2;
+        segs.push(['p', am, Math.min(P0, np), Math.max(P0, np)]);
+        segs.push(['a', np, Math.min(am, aEnd), Math.max(am, aEnd)]);
+    }
+    segs.forEach(([ax, at, lo, hi]) => {
+        // Across a horizontal line is up the page ('v'); across a vertical one is along it.
+        const dir = (ax === 'p') === H ? 'v' : 'h';
+        _dimClearRuns(dir, at, lo, hi).forEach(([r0, r1]) => {
+            const d = document.createElement('div');
+            d.className = 'dim-callout dim-callout-' + dir;
+            d.setAttribute('data-svg-pen', 'line');
+            d.style.cssText = dir === 'v'
+                ? 'position:absolute; left:' + at.toFixed(2) + 'px; bottom:' + r0.toFixed(2) + 'px; height:' + (r1 - r0).toFixed(2) + 'px; pointer-events:none;'
+                : 'position:absolute; bottom:' + at.toFixed(2) + 'px; left:' + r0.toFixed(2) + 'px; width:' + (r1 - r0).toFixed(2) + 'px; pointer-events:none;';
+            container.appendChild(d);
+        });
+    });
 }
 
 // ── UNIFIED DIMENSION CONTROLS ──────────────────────────────────────────────
@@ -63512,6 +63698,7 @@ function _dimLabelLift() {
 function _autoLiftDimLabel(dim, type) {
     const lbl = dim && dim.querySelector('.arch-label-new');
     if (!lbl) return false;
+    if (dim.getAttribute('data-callout')) return false;   // placed on its leader (20.90)
     // Already rotated and out of flow (the vertical wall dims). Its offsetHeight is
     // the UNROTATED height, so the measurement below would compare the wrong extent
     // against the span — and there is nothing to fix anyway: rotated text is already
@@ -63618,6 +63805,10 @@ function buildDimControls(opts) {
     // The side a lifted number is pinned to (18.58; see _autoLiftDimLabel). Optional:
     // a dim type that does not store one keeps the old offset-sign rule.
     const getLiftSide = opts.getLiftSide || null, setLiftSide = opts.setLiftSide || null;
+    // A number on a leader (20.90): every arrow moves the NUMBER (left/right across, up/down
+    // up), and the leader follows. The line stays where it measures.
+    const getCallout = opts.getCallout || null, setCallout = opts.setCallout || null;
+    const isCallout = () => !!(getCallout && setCallout && dim.getAttribute('data-callout'));
     if (getLiftSide) { const ps = getLiftSide(); if (ps === 1 || ps === -1 || ps === 2 || ps === -2) dim.setAttribute('data-lift-pin', String(ps)); }
     const sel = isSelected();
     if (sel && onDelete) _selDimDelete = { id: id, fn: onDelete };
@@ -63683,8 +63874,8 @@ function buildDimControls(opts) {
         dim.style.outlineOffset = '2px';
         lblEl.style.boxShadow = '0 0 0 2px var(--selected)';
     }
-    lblEl.title = 'Tap to select this dimension, then Delete (or the x at the end of the line)'
-        + (opts.tapHint ? '. ' + opts.tapHint : '');
+    // 20.90: short, so it does not cover the numbers beside it.
+    lblEl.title = 'Click to select' + (opts.tapHint ? '. ' + opts.tapHint : '');
 
     // Click number to select. A second press on the same number within
     // DIM_DOUBLE_TAP_MS is a double-click: counted here by hand because the first
@@ -63738,6 +63929,7 @@ function buildDimControls(opts) {
             const startX = e.clientX, startY = e.clientY;
             const startLabel = getLabelOff();
             const startLine = getLineOff();
+            const startCall = isCallout() ? getCallout() : null;
             // Moving the LINE of a lifted number: keep the number on the side it is on
             // now, for this drag and after it, so it never jumps across onto a frame.
             if (!isNumberAxis && setLiftSide) {
@@ -63750,7 +63942,10 @@ function buildDimControls(opts) {
             const onMove = (mv) => {
                 const dxIn = (mv.clientX - startX) / elevScale;
                 const dyIn = (mv.clientY - startY) / elevScale;
-                if (isNumberAxis) {
+                if (startCall) {
+                    const horiz = (dir === 'left' || dir === 'right');
+                    setCallout({ x: startCall.x + (horiz ? dxIn : 0), y: startCall.y - (horiz ? 0 : dyIn) });
+                } else if (isNumberAxis) {
                     // move the number along the line
                     let v;
                     if (type === 'h') v = startLabel + dxIn;       // L/R
@@ -63817,6 +64012,14 @@ function buildDimControls(opts) {
     // goes from one side to the other. Stored as +-2 (see setDimLiftSide). F does the same.
     if (sel && setLiftSide) {
         const flip = () => {
+            // A number on a leader mirrors across its line (20.90).
+            if (isCallout()) {
+                const c = getCallout();
+                if (c) setCallout(type === 'h' ? { x: c.x, y: -c.y } : { x: -c.x, y: c.y });
+                if (typeof pushHistory === 'function') pushHistory();
+                drawElevAll();
+                return;
+            }
             const sd = lblEl.getAttribute('data-lift-side');
             const cur = sd ? ((sd === 'above' || sd === 'right') ? 1 : -1) : 0;
             const was = getLiftSide ? (getLiftSide() || 0) : 0;
@@ -64576,12 +64779,14 @@ function _elevPenWeight(el) {
     try {
         const pen = el.getAttribute && el.getAttribute('data-svg-pen');
         if (pen === 'tick') return _dimTickWeight();
-        if (pen === 'line') return _dimLineWeight();
         const cl = el.classList;
+        // A leader is drawn at half the dimension pen (20.90), as the screen draws it.
+        if (cl && cl.contains('dim-callout')) return _dimLineWeight() * 0.5;
+        if (pen === 'line') return _dimLineWeight();
         if (!cl) return 0;
         if (cl.contains('dim-tick')) return _dimTickWeight();
         if (cl.contains('dim-line-segment') || cl.contains('dim-line-segment-v') ||
-            cl.contains('dim-leader') || cl.contains('hang-guide') || cl.contains('center-guide')) return _dimLineWeight();
+            cl.contains('dim-leader') || cl.contains('dim-callout') || cl.contains('hang-guide') || cl.contains('center-guide')) return _dimLineWeight();
     } catch (e) {}
     return 0;
 }

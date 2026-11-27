@@ -81,10 +81,13 @@ const path = require('path');
     });
 
     // ── Auto space ───────────────────────────────────────────────────────
-    __check('EXACT ASK: Auto space is a labelled action, not one of the show/hide tiles', () => {
+    // 20.88: back in the grid at tile size (the full-width bar looked out of place), but still not a toggle.
+    __check('EXACT ASK: Auto space is a tile-sized action, not a show/hide toggle', () => {
       const b = $('autoSpacingToggle');
       if (!b) throw new Error('missing');
-      if (b.closest('.layout-guides-grid')) throw new Error('still inside the tile grid');
+      if (!b.closest('.layout-guides-grid')) throw new Error('not in the Dimensions tile grid');
+      if (b.classList.contains('toggle-status')) throw new Error('styled as a show/hide toggle');
+      if (!b.classList.contains('layout-guide-btn') || !b.querySelector('.lg-cap')) throw new Error('not a captioned tile');
       if (!$('autoSpacingLbl') || !$('autoSpacingLbl').textContent.trim()) throw new Error('no label');
     });
     __check('Auto space says what the next click does', () => {

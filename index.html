@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=20.87">
+    <link rel="stylesheet" href="style.css?v=20.90">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -828,14 +828,19 @@
                 </div>
                 <div class="elev-tabpane" data-elevtabpane="guides" style="display:none;">
                     <div id="elev-sec-layout" class="elev-guides-pane">
-                        <div class="section-title section-title-static">Layout Guides</div>
+                        <!-- SHOW GUIDES IS A SWITCH ON THE HEADER (20.89, _elevGuidesMasterSync). It was a bright full-width
+                             bar reading "My guides off" while lit, the loudest thing in the panel and ambiguous about
+                             whether guides were on. A switch shows the state; G flips it. Same toggleMyElevGuides. -->
+                        <div class="section-title section-title-static lg-head">Layout Guides
+                            <button type="button" class="lg-switch on" id="myGuidesToggle" role="switch" aria-checked="true" onclick="toggleMyElevGuides()" title="Show guides (G): off hides every guide, on brings back exactly the ones you had on (remembered in the project)"><span class="lg-switch-lbl" id="myGuidesLbl">Show</span><span class="lg-switch-track"><span class="lg-switch-knob"></span></span></button>
+                        </div>
                         <!-- LAYOUT GUIDES IN THREE FOLDABLE GROUPS, EACH ICON CAPTIONED. Sixteen bare icons in
                              three unlabelled rows meant hovering every one to find the right one, which
                              is the opposite of a tool a new designer can pick up. Grouped by what the
                              button DOES (measure / name / show), captioned so it reads without a hover;
                              the tooltip still carries the full sentence. Fold state is remembered per
                              machine (_elevGuideGroupsInit). -->
-                        <details class="lg-group" data-lg="dims" open><summary>Dimensions</summary>
+                        <details class="lg-group" data-lg="dims" open><summary>Dimensions<button type="button" class="lg-sum-btn" id="resetDimPosBtn" onclick="event.preventDefault(); event.stopPropagation(); resetDimOffsets(true)" title="Reset dimension positions: put any dimension you dragged or hid on this wall back where it started"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></summary>
                         <div class="layout-guides-grid lg-captioned">
                             <button class="layout-guide-btn toggle-status active" id="wallDimToggle" title="Wall Dimensions — show/hide overall wall width &amp; height dimensions" onclick="toggleWallDims(this)">
                                 <svg class="svg-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="11" fill="none"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
@@ -865,14 +870,15 @@
                                 <svg class="svg-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none"/><rect x="8" y="8" width="8" height="8" fill="none" stroke-width="1"/></svg>
                                 <span class="lg-cap">Outlines</span>
                             </button>
+                            <!-- AUTO SPACE IS AN ACTION, NOT A SHOW/HIDE (20.86, a tile since 20.88): it adds a spacing
+                                 dimension to every gap (asking which walls) or clears them. It sits in the grid at the
+                                 same size as the toggles but never lights up: a dashed edge marks it as a one-off action,
+                                 and the caption says what the next click does (_syncMagnetBtn). -->
+                            <button class="layout-guide-btn lg-action" id="autoSpacingToggle" onclick="toggleAllSpacing()" title="Auto space: add a spacing dimension to every gap between neighbouring frames (asks which walls), or clear them. You can still connect pairs by hand with the letter chips on the Art tab.">
+                                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 3 v7 a7 7 0 0 0 14 0 V3" fill="none"/><path d="M9 3 v7 a3 3 0 0 0 6 0 V3" fill="none"/><line x1="5" y1="6" x2="9" y2="6"/><line x1="15" y1="6" x2="19" y2="6"/></svg>
+                                <span class="lg-cap" id="autoSpacingLbl">Auto space</span>
+                            </button>
                         </div>
-                        <!-- AUTO SPACE IS AN ACTION, NOT A SHOW/HIDE (20.86): it adds a spacing dimension to every
-                             gap (asking which walls) or clears them. Among the toggles it read as one. The label
-                             says what the next click does (_syncMagnetBtn). -->
-                        <button class="action-btn btn-secondary lg-action" id="autoSpacingToggle" onclick="toggleAllSpacing()" title="Auto space: add a spacing dimension to every gap between neighbouring frames (asks which walls), or clear them. You can still connect pairs by hand with the letter chips on the Art tab.">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 3 v7 a7 7 0 0 0 14 0 V3" fill="none"/><path d="M9 3 v7 a3 3 0 0 0 6 0 V3" fill="none"/><line x1="5" y1="6" x2="9" y2="6"/><line x1="15" y1="6" x2="19" y2="6"/></svg>
-                            <span id="autoSpacingLbl">Auto space every gap</span>
-                        </button>
                         </details>
                         <details class="lg-group" data-lg="labels" open><summary>Labels</summary>
                         <div class="layout-guides-grid lg-captioned">
@@ -927,18 +933,6 @@
                              one wall, not the deck: hang height, wall centre line, and a centre line
                              through a context block for art centred on furniture. -->
                         <div id="elevWallGuides" class="elev-wall-guides"></div>
-                        <!-- ONE SWITCH (20.86): MY GUIDES hides every guide and puts back exactly what was on
-                             (saved in the project). All on / off went: it also lit grid, centres and outlines. -->
-                        <div class="elev-guides-master">
-                        <button class="action-btn btn-secondary" id="myGuidesToggle" onclick="toggleMyElevGuides()" title="My guides on / off: hides every guide, then brings back exactly the ones you had on (remembered in the project)">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                            <span id="myGuidesLbl">My guides off</span>
-                        </button>
-                        </div>
-                        <button class="action-btn btn-secondary" id="resetDimPosBtn" onclick="resetDimOffsets()" title="Reset any manually-dragged dimension lines back to their default positions" style="width:100%; height:26px; margin-top:6px; font-size:var(--fs-60); letter-spacing:0.3px; display:flex; align-items:center; justify-content:center; gap:6px;">
-                            <svg class="svg-icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                            RESET DIMENSION POSITIONS
-                        </button>
                     </div>
                 </div>
                 <div class="elev-tabpane" data-elevtabpane="context" style="display:none;">
@@ -2174,6 +2168,7 @@
             <div style="grid-column:1/-1; font-size:var(--fs-60); text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); font-weight:700; margin-top:8px;">Tools (the bar left of the wall)</div>
             <kbd class="kbd-key">V</kbd><span>Select: put the measure or context tool down</span>
             <kbd class="kbd-key">C</kbd><span>Draw a context block</span>
+            <kbd class="kbd-key">G</kbd><span>Show / hide layout guides</span>
 
             <div style="grid-column:1/-1; font-size:var(--fs-60); text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); font-weight:700; margin-top:8px;">Measure Line Tool</div>
             <kbd class="kbd-key">M</kbd><span>Toggle the measure-line tool on / off</span>
@@ -2346,9 +2341,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '20.87';</script>
-<script src="templates.js?v=20.87"></script>
-<script src="app.js?v=20.87"></script>
+<script>window.FRAME_HTML_VERSION = '20.90';</script>
+<script src="templates.js?v=20.90"></script>
+<script src="app.js?v=20.90"></script>
 
 </body>
 </html>

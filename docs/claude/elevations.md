@@ -395,11 +395,21 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   Pins: `elev.dimLiftSide[id]` (spacing dims; NOT in `dimOffsets`, which `snapDimOffset` aligns
   against) and `line.lblSide` (measure lines); `buildDimControls` writes `data-lift-pin`.
 - **AN UNTOUCHED SPACING DIM IS PLACED BY THE DRAWING (19.15, `_spacingAutoPlace`).** No stored
-  offset = auto: a number that doesn't fit its gap moves the line to the least-covering spot
-  (frames + numbers already placed are obstacles; the pair's own frames weigh 1, others 3; a
-  number hanging off its column while the line is in it pays for the overhang). Derived every
+  offset = auto. **20.90: the LINE NEVER MOVES; a number that doesn't fit goes out on a leader**
+  (AutoCAD/Revit). Candidates: lifted in place, straight out past the column, or bent once in
+  the gutter beside it to open space; least cover wins (every frame/number weighs 3, a leader
+  pays for what it crosses at hairline thickness), then shorter leader, straight before bent.
+  Returns `callout {x, y}` (number centre, world); `_dimAutoCallout` holds it relative to the
+  line midpoint (inches). A drag stores `elev.dimCallout[id]` (own map, like `dimLiftSide`, so
+  `snapDimOffset` never aligns against it); arrows move the NUMBER, F mirrors it, Reset clears
+  it. `_dimDrawCallout` draws the leader (`.dim-callout-h/-v`, solid, `data-svg-pen="line"`,
+  in `_elevPenWeight`); `_autoLiftDimLabel` skips a dim with `data-callout`. A line dragged
+  before 20.90 (stored `dimOffsets[id]`) keeps the old moved-line drawing. Derived every
   draw at the drawn scale, NEVER written to `dimOffsets`; `_dimAutoOff` (inches, current wall)
-  feeds `getDimOffset` so a drag starts from the drawn line. Number size via `_dimLabelPx`
+  feeds `getDimOffset` so a drag starts from the drawn line.
+- **NO DIMENSION LINE RUNS OVER A FRAME (20.90, `_dimClearRuns`).** Extension lines and leaders
+  are cut where they cross a frame (2px clearance); a frame the line only sits on the edge of
+  does not cut it, so a run still reaches its own frame. Number size via `_dimLabelPx`
   (0 in jsdom = nothing moves). Side order in `_autoLiftDimLabel`: `data-lift-force` (every
   leader runs one way: number goes the other) > pin > `data-lift-auto` > offset sign.
 - **ONE GROUP DIM PER SET OF FRAMES (19.15, `_groupDimKey` = sorted letters).** A repeat

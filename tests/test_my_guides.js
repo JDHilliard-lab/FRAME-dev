@@ -64,13 +64,15 @@ const path = require('path');
       const m = editorialContent.elevGuidesMine;
       if (!m || !m.layers || m.layers['guide-layer'] !== true || m.layers['grid-layer'] !== false) throw new Error(JSON.stringify(m));
     });
-    __check('20.86: one master switch, and it says what it will do next', () => {
+    __check('20.86: one master switch, and it shows whether guides are on', () => {
       if (document.getElementById('allGuidesToggle')) throw new Error('the All on / off button is back');
       if (typeof toggleAllElevGuides !== 'undefined') throw new Error('toggleAllElevGuides is back');
+      // 20.89: a header switch that shows the state, not a button naming the next click.
+      const sw = document.getElementById('myGuidesToggle');
       pick(); _elevGuidesMasterSync();
-      if (document.getElementById('myGuidesLbl').textContent !== 'My guides off') throw new Error('label while on');
+      if (sw.getAttribute('aria-checked') !== 'true' || !sw.classList.contains('on')) throw new Error('switch not on while guides show');
       toggleMyElevGuides();
-      if (document.getElementById('myGuidesLbl').textContent !== 'My guides on') throw new Error('label while off');
+      if (sw.getAttribute('aria-checked') !== 'false' || sw.classList.contains('on')) throw new Error('switch still on with guides hidden');
     });
     __check('arming the Lines tool shows free lines if they were hidden', () => {
       _elevGuidesAllSet(false);

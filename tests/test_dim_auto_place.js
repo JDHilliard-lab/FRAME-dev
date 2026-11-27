@@ -103,28 +103,32 @@ check('a line moved out of the group carries its side: above it the number goes 
   });
 });
 
-check('EXACT BUG: the tight stack keeps its numbers inside the column, over the 2" gaps', () => {
+// 20.90: CHANGED ON PURPOSE. 19.15 kept a tight stack's numbers inside the column, which put
+// them over the frames either side of a 2" gap (reported again with screenshots). The line
+// now stays in the gap and the number goes out on a leader, onto no frame at all.
+check('EXACT BUG (20.90): the tight stack\'s numbers cover no frame; they go out on a leader', () => {
   draw();
   const vs = placed.filter(p => p.o.type === 'v' && p.r);
   if (vs.length < 2) throw new Error('expected the two stack gaps, got ' + vs.length);
   vs.forEach(p => {
-    if (p.r.rect.x0 < 78 - 1e-6 || p.r.rect.x1 > 96 + 1e-6) throw new Error('number left the column: ' + p.r.rect.x0.toFixed(2) + '..' + p.r.rect.x1.toFixed(2));
-    // It is taller than the gap, so it covers a sliver of frame; never the blue or the tall one.
-    const h = hit(p.r.rect, group()).map(f => f.letter).filter(l => l !== 'C' && l !== 'D' && l !== 'E');
-    if (h.length) throw new Error('stack number on ' + h.join(','));
+    if (!p.r.callout) throw new Error('no leader for a number taller than its gap');
+    const h = hit(p.r.rect, group());
+    if (h.length) throw new Error('stack number on ' + h.map(f => f.letter).join(','));
   });
 });
 
-check('the drawn line uses the placement, getDimOffset reports it, and nothing is stored', () => {
+// 20.90: CHANGED ON PURPOSE. The line used to move; now it stays and the number moves.
+check('the line stays in its gap, the number\'s place is the drawing\'s, and nothing is stored', () => {
   draw();
   const id = 'spacing-h-A-B';
-  const a = fx.auto.m[id];
-  if (typeof a !== 'number' || Math.abs(a) < 1) throw new Error('A-B not moved: ' + a);
-  if (Math.abs(window.getDimOffset(id) - a) > 1e-9) throw new Error('getDimOffset does not see the auto line');
+  if (fx.auto.m[id] !== 0) throw new Error('A-B line moved: ' + fx.auto.m[id]);
+  const c = window.getDimCallout(id);
+  if (!c || c.stored) throw new Error('no automatic leader position: ' + JSON.stringify(c));
   if (Object.keys(fx.elev.dimOffsets).length) throw new Error('auto placement wrote into dimOffsets: ' + JSON.stringify(fx.elev.dimOffsets));
-  const dim = Array.prototype.find.call(doc.querySelectorAll('#dim-layer .arch-dim'), d => Math.abs(parseFloat(d.getAttribute('data-line-off')) - a) < 1e-9);
-  if (!dim) throw new Error('no dim drawn at the auto offset');
-  if (dim.getAttribute('data-lift-auto') !== (a > 0 ? '1' : '-1')) throw new Error('side not handed to the lift: ' + dim.getAttribute('data-lift-auto'));
+  if (fx.elev.dimCallout) throw new Error('auto placement stored a leader: ' + JSON.stringify(fx.elev.dimCallout));
+  const dim = Array.prototype.find.call(doc.querySelectorAll('#dim-layer .arch-dim'), d => d.getAttribute('data-callout') === 'auto');
+  if (!dim) throw new Error('no dim drawn on a leader');
+  if (parseFloat(dim.getAttribute('data-line-off')) !== 0) throw new Error('drawn line is off its gap');
 });
 
 check('a dim the designer dragged is left exactly where they put it', () => {
