@@ -2427,9 +2427,11 @@ input[type=range]:focus-visible::-moz-range-thumb {
  * and field stayed in the OS face while the text around it changed. */
 button, input, select, textarea { font-family: inherit; }
 .nav-tab {
-    font-family: var(--ui-display); font-weight: 700; font-size: var(--fs-95);
+    font-family: var(--ui-display); font-weight: 700; font-size: var(--fs-85);
     letter-spacing: 0.06em; text-transform: uppercase;
 }
+/* 20.95: a switcher, not three places: tighter, and no dividers between them. */
+.nav-tabs-fixed .nav-tab { padding: 0 12px; gap: 6px; }
 .section-title {
     font-family: var(--ui-display); font-weight: 700; font-size: var(--fs-85);
     letter-spacing: 0.07em;

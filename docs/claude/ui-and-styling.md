@@ -249,6 +249,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   inline `display` product logic writes. Default simple, per computer (`frameUiDetail`). Switches: the Frame
   Dashboard bar (`#dashDetailToggle`) and Settings > Display (`#uiDetailAll`). Tag a new production field rather
   than adding another fold.
+- **THE VIEW TABS ARE A SWITCHER (20.95, `NAV_VIEW_KEYS`).** No dividers; Alt+1/2/3 = Deck / Frame Dashboard /
+  Elevation by `e.code` (Option+digit types a character on a Mac; Cmd/Ctrl+digit is the browser's). Skipped while
+  typing, with a `.frame-modal` open, in `html.focus-edit` and on the phone. Names unchanged on purpose: the phone's
+  Deck / Items / Walls is a vocabulary decision for the team, not a styling one.
 - **ONE SETTINGS GEAR (18.47): `#appSettingsBtn` -> `openAppSettings(tab)`**, in every
   view (no `data-views`). Tabs `APP_SETTINGS_TABS`: `units` (`_unitControlsInto`), `fx`
   (`_frameFxInto`), `elev` (hands off to `openPrecisionModal`, closing Settings first).
