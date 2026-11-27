@@ -3936,3 +3936,9 @@ html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
 .piece-insp-btn { width: auto !important; height: 28px; padding: 0 10px; font-size: var(--fs-65); flex: 0 0 auto; }
 .piece-insp-more { background: none; border: 0; padding: 2px 0; color: var(--accent); font-size: var(--fs-65); font-weight: 600; cursor: pointer; text-align: left; }
 .piece-insp-more:hover { text-decoration: underline; }
+
+/* EVERYDAY FIELDS FIRST (20.94, _uiDetailApply): data-detail="more" waits behind one switch. */
+html.ui-simple [data-detail="more"] { display: none !important; }
+.dash-detail-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 6px; font-size: var(--fs-65); color: var(--text-muted); }
+.dash-detail-bar button { background: none; border: 0; padding: 2px 0; color: var(--accent); font-size: var(--fs-65); font-weight: 600; cursor: pointer; }
+.dash-detail-bar button:hover { text-decoration: underline; }

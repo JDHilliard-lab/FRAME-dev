@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=20.93">
+    <link rel="stylesheet" href="style.css?v=20.94">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -231,13 +231,15 @@
                         <button class="action-btn" style="width: auto; padding: 4px 8px; font-size: var(--fs-60); background: #ffc107; color: #000; border:none;" onclick="detachDashRow()">Detach to New Spec</button>
                     </div>
 
+                    <!-- EVERYDAY FIELDS FIRST (20.94, _uiDetailApply): production fields wait behind one switch. -->
+                    <div class="dash-detail-bar" id="dashDetailBar"><span id="dashDetailLbl">Everyday fields</span><button type="button" id="dashDetailToggle" onclick="toggleUiDetail()" title="Show every field: quantity, sector, frame depth, rabbet, opening, bleed, print file, hardware and notes. Remembered on this computer.">Show all fields</button></div>
                     <div class="section-title" onclick="toggleDashSection('sec-meta', this)">Item Metadata <span><svg class="svg-icon" style="width:10px; height:10px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
                     <div id="sec-meta" class="collapsible-section open">
                         <div class="grid-custom-meta">
                             <div><label>Item Code</label><input type="text" id="m_itemCode" onchange="_codesCommitFormId(this)" onkeydown="if(event.key==='Enter')this.blur()" title="The number sets the order everywhere. Type a number to move it there."></div>
                             <div><label>Image Code</label><input type="text" id="m_imageCode" oninput="syncDashAndCalculate()"></div>
                             <div><label>Level</label><select id="m_level" onchange="_codesLevelEdited()" title="Which floor plan this piece is listed under in the deck"></select></div>
-                            <div><label>Qty</label><input type="number" id="m_qty" oninput="syncDashAndCalculate()" disabled title="Auto-Calculated by Elevations"></div>
+                            <div data-detail="more"><label>Qty</label><input type="number" id="m_qty" oninput="syncDashAndCalculate()" disabled title="Auto-Calculated by Elevations"></div>
                         </div>
                         
                         <div class="grid-row-2">
@@ -256,7 +258,7 @@
                                 </select>
                             </div>
                             <div><label>Location</label><input type="text" id="m_location" oninput="syncDashAndCalculate()"></div>
-                            <div><label>Sector</label><input type="text" id="m_zone" oninput="syncDashAndCalculate()" onchange="_codesZoneEdited()" placeholder="e.g. 16" title="The code pattern's {zone}: the client's sector, zone or area"></div>
+                            <div data-detail="more"><label>Sector</label><input type="text" id="m_zone" oninput="syncDashAndCalculate()" onchange="_codesZoneEdited()" placeholder="e.g. 16" title="The code pattern's {zone}: the client's sector, zone or area"></div>
                         </div>
 
                         <!-- ARTWORK (19.10). Added from the PREVIEW: its empty opening is a button
@@ -298,8 +300,8 @@
                                 </div>
                             </div>
                             <div class="frame-dim-cell"><label title="Visible frame face width">Fr. W</label><input type="number" step="0.125" id="fW" oninput="syncDashAndCalculate()"></div>
-                            <div class="frame-dim-cell"><label title="Total profile depth front-to-back">Fr. H</label><input type="number" step="0.0625" id="fHeight" oninput="syncDashAndCalculate()" placeholder="depth"></div>
-                            <div class="frame-dim-cell"><label title="Depth of L-pocket where art sits">Rabbet</label><input type="number" step="0.0625" id="rabbetDepth" oninput="handleRabbetChange()" placeholder="depth"></div>
+                            <div class="frame-dim-cell" data-detail="more"><label title="Total profile depth front-to-back">Fr. H</label><input type="number" step="0.0625" id="fHeight" oninput="syncDashAndCalculate()" placeholder="depth"></div>
+                            <div class="frame-dim-cell" data-detail="more"><label title="Depth of L-pocket where art sits">Rabbet</label><input type="number" step="0.0625" id="rabbetDepth" oninput="handleRabbetChange()" placeholder="depth"></div>
                             <!-- 20.85: a Sourced Object's depth, front to back. Shown in place of the
                                  three frame boxes, which an object does not have. -->
                             <div class="obj-dim-cell" style="display:none;"><label title="How far the object stands out from the wall, front to back">Depth</label><input type="number" step="0.125" id="m_objDepth" oninput="syncDashAndCalculate()" placeholder="D"></div>
@@ -309,7 +311,7 @@
                              Frame Style section so all dimensions stack together at the top.
                              The IDs (disp_openW, disp_openH, m_bleed, printFileDisplay) are
                              unchanged so existing JS lookups by ID keep working. -->
-                        <div class="grid-custom-bleed" id="bleedSettings" style="margin-top: 4px;">
+                        <div class="grid-custom-bleed" id="bleedSettings" data-detail="more" style="margin-top: 4px;">
                             <div><label>Open W</label><div class="calc-box calc-box-blue" id="disp_openW">0</div></div>
                             <div><label>Open H</label><div class="calc-box calc-box-blue" id="disp_openH">0</div></div>
                             <div><label>Bleed</label><input type="number" step="0.125" id="m_bleed" value="0.25" oninput="syncDashAndCalculate()"></div>
@@ -569,8 +571,8 @@
                         </div>
                     </div>
 
-                    <div class="section-title" onclick="toggleDashSection('sec-notes', this)">Hardware & Notes <span><svg class="svg-icon" style="width:10px; height:10px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
-                    <div id="sec-notes" class="collapsible-section open">
+                    <div class="section-title" data-detail="more" onclick="toggleDashSection('sec-notes', this)">Hardware & Notes <span><svg class="svg-icon" style="width:10px; height:10px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
+                    <div id="sec-notes" class="collapsible-section open" data-detail="more">
                         <!-- Row 1: Glass / Mount / Hardware. After Frame Code + Frame Color
                              moved up to the Frame Style section, this row consolidates the
                              three print/install descriptors that were previously split
@@ -2343,9 +2345,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '20.93';</script>
-<script src="templates.js?v=20.93"></script>
-<script src="app.js?v=20.93"></script>
+<script>window.FRAME_HTML_VERSION = '20.94';</script>
+<script src="templates.js?v=20.94"></script>
+<script src="app.js?v=20.94"></script>
 
 </body>
 </html>

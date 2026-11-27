@@ -244,6 +244,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_dsQueuePreview`. Not rebuilt while focus is inside it. Change frame = `selectDashRow` + `openFrameBrowser`
   (`_fbPick` writes the dashboard's selected row, then `_pieceRefreshAll`). A new everyday field goes in the
   builder, not a second panel.
+- **EVERYDAY FIELDS FIRST (20.94, `data-detail="more"`, `html.ui-simple`, `_uiDetailApply`, `toggleUiDetail`).**
+  A rarely-touched field is TAGGED, never removed (every reader still finds the input); `!important` beats the
+  inline `display` product logic writes. Default simple, per computer (`frameUiDetail`). Switches: the Frame
+  Dashboard bar (`#dashDetailToggle`) and Settings > Display (`#uiDetailAll`). Tag a new production field rather
+  than adding another fold.
 - **ONE SETTINGS GEAR (18.47): `#appSettingsBtn` -> `openAppSettings(tab)`**, in every
   view (no `data-views`). Tabs `APP_SETTINGS_TABS`: `units` (`_unitControlsInto`), `fx`
   (`_frameFxInto`), `elev` (hands off to `openPrecisionModal`, closing Settings first).
