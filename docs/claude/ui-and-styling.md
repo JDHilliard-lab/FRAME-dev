@@ -229,6 +229,13 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   + Add Item (primary), Duplicate, Delete, then Edit / Import / Export menus on the shared
   `_frameMenu`. Menu labels keep the old button wording (Help names them). A new dashboard
   action goes in a menu, not a new button; `test_dash_toolbar_menus` pins six controls.
+- **UI SIZE ZOOMS THE CHROME, NEVER A DRAWING (20.91, `UI_SIZES`, `setUiSize`, `_uiSizeApply`,
+  `_uiSizeFitNav`).** Settings > Display, per computer (`frameUiSize`). `html[data-ui-size]`
+  plus `--ui-zoom` drive CSS `zoom` on the panels, rails, docks, deck bar and dialog cards (capped
+  to the window with `!important` max sizes). NEVER `#scrollArea`, `#wall` or `#dsCenter`: a
+  root font bump would also grow drawing numbers, which feed captures and exports. The header
+  gets `--ui-zoom-nav`, only as much as the window fits. Not on `.phone`. A new panel joins the
+  selector list in style.css; `test_ui_size` fails if a drawing surface lands inside one.
 - **ONE SETTINGS GEAR (18.47): `#appSettingsBtn` -> `openAppSettings(tab)`**, in every
   view (no `data-views`). Tabs `APP_SETTINGS_TABS`: `units` (`_unitControlsInto`), `fx`
   (`_frameFxInto`), `elev` (hands off to `openPrecisionModal`, closing Settings first).

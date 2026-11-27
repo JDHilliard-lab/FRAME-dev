@@ -3874,3 +3874,28 @@ input.dim-type-input[type="text"] { position: fixed; z-index: 9000; transform: t
 #tape-layer .tape-readout { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 12px var(--dim-font-family, inherit); color: #fff; background: var(--selected); padding: 3px 8px; border-radius: var(--r-4, 4px); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 #tape-layer .tape-readout.held { outline: 2px solid #fff; }
 #tape-layer .tape-hint { position: absolute; left: 8px; top: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: var(--r-4, 4px); white-space: nowrap; }
+
+/* UI SIZE (20.91, _uiSizeApply): the chrome is zoomed, never the wall, the deck page or the
+ * frame being drawn. Dialog cards are capped so a vw/vh-sized one still fits the window
+ * once zoomed (the cap beats their inline sizes). Not on the phone layout. */
+html[data-ui-size]:not(.phone) .dash-left-pane,
+html[data-ui-size]:not(.phone) .dash-right-pane,
+html[data-ui-size]:not(.phone) .elev-sidebar,
+html[data-ui-size]:not(.phone) #elevDockSlot,
+html[data-ui-size]:not(.phone) #elev-wall-rail,
+html[data-ui-size]:not(.phone) #view-deck > div:first-child,
+html[data-ui-size]:not(.phone) #dsTools,
+html[data-ui-size]:not(.phone) #dsRail,
+html[data-ui-size]:not(.phone) .ds-dock-slot,
+html[data-ui-size]:not(.phone) #dsTabProject,
+html[data-ui-size]:not(.phone) #dsTabTemplates,
+html[data-ui-size]:not(.phone) #dsTabStyles,
+html[data-ui-size]:not(.phone) #nextStep,
+html[data-ui-size]:not(.phone) .frame-toast-host,
+html[data-ui-size]:not(.phone) .frame-modal:not(.fm-over) > * { zoom: var(--ui-zoom, 1); }
+/* The header takes only the zoom the window has room for (_uiSizeFitNav). */
+html[data-ui-size]:not(.phone) .app-top-nav { zoom: var(--ui-zoom-nav, var(--ui-zoom, 1)); }
+html[data-ui-size]:not(.phone) .frame-modal:not(.fm-over) > * {
+    max-width: calc(96vw / var(--ui-zoom, 1)) !important;
+    max-height: calc(92vh / var(--ui-zoom, 1)) !important;
+}

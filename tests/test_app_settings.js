@@ -30,10 +30,10 @@ const path = require('path');
         if (modal()) throw new Error('Done did not close it');
       });
     });
-    __check('Settings has Units, Frame effects and Elevations, one tab lit', () => {
+    __check('Settings has Units, Frame effects, Elevations and Display (20.91), one tab lit', () => {
       openAppSettings('units');
       const keys = Array.from(modal().querySelectorAll('[data-settings-tab]')).map(b => b.getAttribute('data-settings-tab'));
-      if (keys.join() !== 'units,fx,elev') throw new Error(keys.join());
+      if (keys.join() !== 'units,fx,elev,display') throw new Error(keys.join());
       if (!tabIs('units')) throw new Error('units not lit');
       modal().querySelector('[data-settings-tab="fx"]').onclick();
       if (!tabIs('fx') || !modal().querySelector('input[data-fx="outer"]')) throw new Error('Frame effects tab has no sliders');
