@@ -3899,3 +3899,17 @@ html[data-ui-size]:not(.phone) .frame-modal:not(.fm-over) > * {
     max-width: calc(96vw / var(--ui-zoom, 1)) !important;
     max-height: calc(92vh / var(--ui-zoom, 1)) !important;
 }
+
+/* EDIT A WALL WHERE YOU SEE IT (20.92, _focusEditBegin). The wall is all there is: the view
+ * tabs and the wall list step back, the old Back bar gives way to the Done bar. */
+html.focus-edit .nav-tabs-fixed { opacity: 0.25; pointer-events: none; }
+html.focus-edit #elev-wall-rail, html.focus-edit #elevReturnBar, html.focus-edit #nextStep { display: none !important; }
+#view-elevation { position: relative; }
+#focusEditBar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 900; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; background: var(--bg-panel); border: 1px solid var(--accent); border-radius: var(--r-10); box-shadow: 0 8px 24px rgba(0,0,0,0.35); white-space: nowrap; }
+#focusEditBar .focus-edit-label { font-size: var(--fs-75); color: var(--text-main); }
+#focusEditBar .focus-edit-label b { color: var(--text-strong); }
+#focusEditBar .action-btn { width: auto; height: 32px; padding: 0 20px; font-size: var(--fs-75); }
+html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
+/* The big drawing on a breaker / install page: a quiet outline on hover, never in the way. */
+.ds-plan-backlink.ds-wall-edit { cursor: default; background: none !important; }
+.ds-plan-backlink.ds-wall-edit:hover { outline-color: rgba(33, 150, 243, 0.45); }

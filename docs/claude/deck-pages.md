@@ -491,6 +491,13 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **`silent` MUST REACH THE PRIME.** `_dsBuildPage(silent)` must pass it into
   `_elevPrimeCaptures`, or an automatic refresh pops the render modal whenever the cache
   was dropped.
+- **A WALL IS EDITED WHERE IT IS SHOWN (20.92, `_dsEditWallInPlace`, `_focusEditBegin` / `_focusEditEnd`,
+  `html.focus-edit`, `#focusEditBar`).** Same trip as `_dsJumpToWall` / `_dsJumpToElevation` plus focus mode: tabs
+  dimmed, rail / Back bar / next-step hidden, Done bar centred under the wall (`FOCUS_EDIT_BAR_ROOM` comes off
+  the fit height, screen only, never in an export). `switchView` to any other view and `_takeReturnTrip` both
+  end it silently. The big drawing on a breaker / install page is a rect with `big` + `noLink` (all three
+  drawing branches of `_drawInstallGuidePage`): DOUBLE-click only, mousedown passes through (drawing tools and
+  deselect), and `_linkSpecPlanRects` skips it so the PDF gains no link. Small thumbnails keep one click.
 - **THE JUMP BETWEEN A BREAKER PAGE AND ITS WALL REMEMBERS WHERE IT CAME FROM**
   (`_dsJumpToElevation` / `_takeReturnTrip`, `#elevReturnBar`). Return point is the page
   KEY, never `_dsIndex`. `_takeReturnTrip` calls `_dsRefresh()` BEFORE `_dsRestoreSel`.
