@@ -236,6 +236,14 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   root font bump would also grow drawing numbers, which feed captures and exports. The header
   gets `--ui-zoom-nav`, only as much as the window fits. Not on `.phone`. A new panel joins the
   selector list in style.css; `test_ui_size` fails if a drawing surface lands inside one.
+- **ONE PIECE PANEL FOR WHATEVER PIECE IS SELECTED (20.93, `_pieceInspectorInto(host, row, where)`,
+  `_pieceInspectorSyncElev`, `_pieceCommit`, `_pieceRefreshAll`, `_pieceOpenAll`).** Hosts: `#pieceInspectorElev`
+  (under the Elevation tab strip, synced at the top of `drawElevAll`; one selected frame only) and the top of
+  `_dsRenderTools` on a ONE-piece spec page (never a group page). Commits on change via the dashboard's own path
+  (`pushUpdatesToElevations`, `renderDashTable`, `_codesRefreshViews`, `pushHistory`); deck commits also
+  `_dsQueuePreview`. Not rebuilt while focus is inside it. Change frame = `selectDashRow` + `openFrameBrowser`
+  (`_fbPick` writes the dashboard's selected row, then `_pieceRefreshAll`). A new everyday field goes in the
+  builder, not a second panel.
 - **ONE SETTINGS GEAR (18.47): `#appSettingsBtn` -> `openAppSettings(tab)`**, in every
   view (no `data-views`). Tabs `APP_SETTINGS_TABS`: `units` (`_unitControlsInto`), `fx`
   (`_frameFxInto`), `elev` (hands off to `openPrecisionModal`, closing Settings first).
