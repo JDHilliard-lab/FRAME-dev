@@ -736,3 +736,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_tapeB` / `_tapeHover` is declared at the TOP of app.js (`_elevLoadWall` reads it far above the tool's code);
   `#tape-layer` is created in `#wall`, export-skipped, and stores nothing. It joins the one-wall-tool-at-a-time set:
   Measure, Lines, Context and Select all put it down, and it puts them down.
+- **LEADER OR DASHED, PER NUMBER AND PER WALL (20.99, `_dimModeOf`, `setDimMode`, `setDimModeAll`, `elev.dimMode`,
+  `elev.dimModeAll`).** A spacing number too big for its gap: 'leader' (20.90 callout, line stays) or 'dashed' (line
+  moved out via `_dimAutoOff`, dashed extension lines). Wall default `dimModeAll` (absent = leader); `dimMode[id]`
+  overrides; a stored `dimOffsets[id]` with no own mode reads as dashed. Switching clears the other style's data.
+  `drawElevTargetedSpacing` places DASHED jobs first (`deferLeader`), then leaders: a leader placed first took the
+  gutter a dashed line needed. A wall-dashed number whose best dashed spot crosses a frame (cost >= 2A) defers to a
+  leader; one set dashed on its own (`modeOwn`) goes dashed anyway. The selected number's `.dim-mode-pill` shows
+  only where the choice changes something, lit on what is DRAWN (`bandOpt.callout`), not the stored mode.

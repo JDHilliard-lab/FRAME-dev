@@ -3954,3 +3954,14 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .ig-layout svg { display: block; width: 100%; height: auto; aspect-ratio: 936 / 540; border-radius: var(--r-2); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
 .ig-layout:hover { border-color: var(--text-muted); color: var(--text-strong); }
 .ig-layout.active { border-color: var(--ui-active); box-shadow: 0 0 0 1px var(--ui-active); color: var(--text-strong); }
+/* 20.99: Leader / Dashed, for the wall (Guides > Dimensions) and for one selected number. */
+.lg-mode-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; flex-wrap: wrap; }
+.lg-mode-row .frame-tabs { flex: 1; min-width: 140px; }
+.lg-mode-row .frame-tab { height: 24px; font-size: var(--fs-60); }
+.lg-mode-lbl { font-size: var(--fs-65); color: var(--text-muted); }
+.lg-mode-mixed { flex-basis: 100%; font-size: var(--fs-55); color: var(--text-muted); }
+.lg-mode-mixed:empty { display: none; }
+.dim-mode-pill { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 20px; display: flex; gap: 2px; padding: 2px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--r-6); box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 60; pointer-events: auto; white-space: nowrap; line-height: 1; }
+.dim-mode-pill button { height: 22px; padding: 0 9px; border: none; border-radius: var(--r-4); background: transparent; color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
+.dim-mode-pill button:hover { background: var(--bg-input); }
+.dim-mode-pill button.active { background: var(--ui-active); color: #fff; }

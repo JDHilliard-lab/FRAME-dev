@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=20.98">
+    <link rel="stylesheet" href="style.css?v=20.99">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -882,6 +882,16 @@
                                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 3 v7 a7 7 0 0 0 14 0 V3" fill="none"/><path d="M9 3 v7 a3 3 0 0 0 6 0 V3" fill="none"/><line x1="5" y1="6" x2="9" y2="6"/><line x1="15" y1="6" x2="19" y2="6"/></svg>
                                 <span class="lg-cap" id="autoSpacingLbl">Auto space</span>
                             </button>
+                        </div>
+                        <!-- 20.99: how a number too big for its gap is drawn, for the whole wall. Select a
+                             number to set it on its own (the wall can mix them). -->
+                        <div class="lg-mode-row" id="dimModeRow" title="Tight gaps: when a number is too big for its gap. Leader keeps the line in the gap with the number on a thin leader; Dashed moves the line out past the pieces with dashed lines back. Picking one converts every number on this wall; select a number to change just that one.">
+                            <span class="lg-mode-lbl">Tight gaps</span>
+                            <div class="frame-tabs fit">
+                                <button type="button" class="frame-tab" data-dim-mode="leader" onclick="setDimModeAll('leader')">Leader</button>
+                                <button type="button" class="frame-tab" data-dim-mode="dashed" onclick="setDimModeAll('dashed')">Dashed</button>
+                            </div>
+                            <span class="lg-mode-mixed" id="dimModeMixed"></span>
                         </div>
                         </details>
                         <details class="lg-group" data-lg="labels" open><summary>Labels</summary>
@@ -2346,9 +2356,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '20.98';</script>
-<script src="templates.js?v=20.98"></script>
-<script src="app.js?v=20.98"></script>
+<script>window.FRAME_HTML_VERSION = '20.99';</script>
+<script src="templates.js?v=20.99"></script>
+<script src="app.js?v=20.99"></script>
 
 </body>
 </html>
