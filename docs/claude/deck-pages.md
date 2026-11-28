@@ -508,6 +508,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   end it silently. The big drawing on a breaker / install page is a rect with `big` + `noLink` (all three
   drawing branches of `_drawInstallGuidePage`): DOUBLE-click only, mousedown passes through (drawing tools and
   deselect), and `_linkSpecPlanRects` skips it so the PDF gains no link. Small thumbnails keep one click.
+- **THE CENTRE PAGE RE-FITS TO ITS SPACE, NOT ONLY THE WINDOW (20.98, `_dsCenterRefit`, `_dsCenterFitW`).**
+  `_dsRenderCenter` falls back to 760px when `#dsCenter` measures nothing, so a render while the deck is hidden
+  drew a small page that stayed (Done from focus mode). A ResizeObserver on `#dsCenter` and a check after
+  `_takeReturnTrip` redraw when the drawn width is not the fit; never while hidden or under a text cursor.
+  Keep `_dsCenterFitW` in step with the fit at the top of `_dsRenderCenter`.
 - **THE JUMP BETWEEN A BREAKER PAGE AND ITS WALL REMEMBERS WHERE IT CAME FROM**
   (`_dsJumpToElevation` / `_takeReturnTrip`, `#elevReturnBar`). Return point is the page
   KEY, never `_dsIndex`. `_takeReturnTrip` calls `_dsRefresh()` BEFORE `_dsRestoreSel`.
