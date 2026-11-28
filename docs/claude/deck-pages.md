@@ -147,6 +147,16 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_dsJumpToElevation` (records the return trip). Presentation layout sits above Page
   appearance: appearance is BUILT first (branches return early) and moved by
   `_dsMoveAppearanceAfter`, never rebuilt.
+- **A BREAKER'S LAYOUT IS A GALLERY (20.97, `IG_BREAKER_LAYOUTS`, `_igLayoutGalleryInto`, `_igLayoutSketch`).**
+  Breaker mode only; install pages keep `#igLayoutSel`. A card is a RECIPE over existing fields (variant, legend,
+  notes, noteSide), written through the panel's `commit`, so scope and per-page overrides work unchanged. The
+  sketch is drawn from the renderer's rules: change where the renderer puts something, change the sketch.
+  `notes` (breaker slot `breakerNotes`, default on) turns the note box off for a layout without touching the
+  deck's tick list; the drawer gates all three `_installNoteBoxH` calls on `_igNotesOn`. A notes layout on a
+  deck with nothing ticked ticks `aff` + `verify` and toasts.
+  **A PANEL CHANGE BUILDS THE PAGE (`_igPanelRedraw`), never `_dsPriorityRerender` beside `_dsRenderCenter`:**
+  the thumbnail job raises `_igNoCapture` for its whole run, so the centre's render lost its capture and sat
+  on "Updating this elevation drawing...".
 - **LETTER LEGEND.** Three ticks `legendDims` / `legendArt` / `legendCode` (art dims default
   OFF, others ON), sizes via `_rowOpeningAndPrint`; the letter rides whichever line comes
   first and sits in its own column (`IG_LEG_LETTER_W`). Numbers go through

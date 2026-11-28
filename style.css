@@ -3948,3 +3948,9 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 /* 20.96: Settings tabs are icons; the name is the tooltip and aria-label. */
 #appSettingsTabs .settings-ico-tab { width: 44px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 #appSettingsTabs .settings-ico-tab .svg-icon { width: 20px; height: 20px; stroke-width: 1.7; }
+/* 20.97: a breaker page's layouts as pictures. The sketch is paper (white in both themes). */
+.ig-layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 6px; }
+.ig-layout { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 4px 5px; border: 1px solid var(--border-color); border-radius: var(--r-6); background: var(--bg-input); color: var(--text-main); cursor: pointer; font-size: var(--fs-60); font-weight: 600; text-align: center; }
+.ig-layout svg { display: block; width: 100%; height: auto; aspect-ratio: 936 / 540; border-radius: var(--r-2); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
+.ig-layout:hover { border-color: var(--text-muted); color: var(--text-strong); }
+.ig-layout.active { border-color: var(--ui-active); box-shadow: 0 0 0 1px var(--ui-active); color: var(--text-strong); }
