@@ -161,6 +161,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   call them. A tag's number IS a `WB_SETTINGS` key; numbers 1 to 5 are badged on the left by `_wbNumberSettings`, re-run
   at the end of every left-column builder (`_dsRenderPresetBar`, `_dsTypeDefaultsInto`, `_dsDeckFooterInto`) or a redraw
   drops them. An unticked kind stays, dimmed (`excluded`); a kind the deck has none of is dimmed too (`_wbInDeck`).
+  **ONE SCREEN, NO SCROLLING (21.04, `_wbFit`).** The bench is sticky and `_wbFit` sets its height to the Project
+  tab's visible height, then sizes `#wbStage` to fit beside the list at 936:540 (the canvas is CSS-scaled, so a
+  resize never re-renders). The page and `#wbShapes` share `#wbBench`; Style and How it connects are VIEWS
+  (`_wbView`, `_wbSetView`), never sections stacked above the page. `_wbShowView(root)` takes the column while it
+  is being built (it is not in the page yet). Under 820px wide the list goes under the page (`.wb-narrow`).
   **EVERY TAB DRAWS THE SAMPLE PROJECT, NEVER THE DECK'S PAGE (21.03, `_wbRenderSample`).** One salon (ART.001 A-E,
   `SPEC_TPL_DEMO_SALON`) in real library mouldings (`WB_SAMPLE_FRAMES`, paths checked on disk by
   `test_workbench_sample`), painted art (`_wbArtUrl`), on a drawn plan (`_wbPlanCanvas`, pins `WB_SAMPLE_PINS`). It brings

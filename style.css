@@ -4024,8 +4024,21 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .frame-tab-named .ftab-cap { font-size: var(--fs-60); font-weight: 600; white-space: nowrap; }
 
 /* 21.02: the Project tab workbench (_wbBuildInto). Numbers tie a page's tags to its settings. */
+.wb-col { display: flex; flex-direction: column; }
+.wb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none; margin-bottom: 8px; }
+.wb-head-tx { min-width: 0; }
+.wb-views { display: flex; gap: 4px; flex: none; }
+.wb-views .frame-tab { white-space: nowrap; }
+.wb-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.wb-body > .wb-view { margin-bottom: 0; }
+.wb-body > .wb-view[hidden] { display: none; }
+.wb-body > #wbStyle, .wb-body > #wbFlow { overflow-y: auto; }
+.wb-pages { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.wb-bench { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; }
+.wb-stage-area { min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.wb-col.wb-narrow .wb-bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 38%); }
 .wb-head h3 { margin: 0 0 2px; font-size: var(--fs-95); font-weight: 700; color: var(--text-main); }
-.wb-head p { margin: 0 0 12px; font-size: var(--fs-65); color: var(--text-muted); line-height: 1.4; max-width: 640px; }
+.wb-head p { margin: 0; font-size: var(--fs-65); color: var(--text-muted); line-height: 1.4; max-width: 640px; }
 .wb-sec { padding: 12px; border: 1px solid var(--border-color); border-radius: var(--r-8); background: var(--bg-input); margin-bottom: 12px; }
 .wb-cap { font-size: var(--fs-60); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
 .wb-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ui-active); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; margin-right: 6px; vertical-align: middle; line-height: 1; }
@@ -4038,17 +4051,20 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .wb-what { font-size: var(--fs-65); color: var(--text-muted); line-height: 1.45; margin-bottom: 8px; }
 .wb-what b { color: var(--text-main); font-weight: 600; }
 .frame-tab.wb-off { opacity: 0.55; }
-.wb-stage { position: relative; }
+.wb-stage { position: relative; width: 100%; aspect-ratio: 936 / 540; flex: none; }
 .wb-tags { position: absolute; inset: 0; pointer-events: none; }
 .wb-tag { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ui-active); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; line-height: 1; transition: transform 0.12s; }
 .wb-tag:hover, .wb-tag.lit { transform: translate(-50%, -50%) scale(1.25); }
-.wb-shapes { margin-top: 12px; }
-.wb-shape { display: flex; align-items: flex-start; gap: 4px; padding: 6px 8px; border-radius: var(--r-6); font-size: var(--fs-65); line-height: 1.4; }
+.wb-shapes { min-height: 0; overflow-y: auto; padding-right: 2px; }
+.wb-shapes .wb-cap { position: sticky; top: 0; background: var(--bg-input); padding-bottom: 4px; margin-bottom: 4px; z-index: 1; }
+.wb-shape { display: flex; align-items: flex-start; gap: 4px; padding: 5px 6px; border-radius: var(--r-6); font-size: var(--fs-65); line-height: 1.4; }
 .wb-shape.lit { background: var(--bg-panel); outline: 1px solid var(--ui-active); }
 .wb-shape .wb-num { margin-top: 1px; }
 .wb-shape-tx { flex: 1 1 auto; min-width: 0; color: var(--text-muted); }
 .wb-shape-tx b { color: var(--text-main); font-weight: 600; margin-right: 6px; }
-.wb-go { width: auto; height: 22px; padding: 0 10px; font-size: var(--fs-60); flex: none; }
+.wb-go { width: auto; height: 20px; padding: 0 8px; font-size: var(--fs-60); flex: none; }
+.wb-shape-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 20px; }
+.wb-shape-hd b { margin-right: 0; }
 /* 21.03: How the pages connect - the three sources of a page's content, and what each feeds. */
 .wb-src { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4px; row-gap: 2px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--r-6); padding: 6px 8px; cursor: pointer; color: var(--text-muted); font-size: var(--fs-65); line-height: 1.4; }
 .wb-src:hover { background: var(--bg-panel); border-color: var(--ui-active); }
