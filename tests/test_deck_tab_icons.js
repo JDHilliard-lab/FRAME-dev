@@ -20,7 +20,10 @@ const btn = (id) => { const i = html.indexOf('id="' + id + '"'); if (i < 0) thro
     if (b.indexOf('aria-label="' + name + '"') < 0) throw new Error('no aria-label');
     if (b.indexOf('title="' + name + ':') < 0) throw new Error('no tooltip naming it');
     const text = b.replace(/<svg[\s\S]*?<\/svg>/, '').replace(/<[^>]+>/g, '').trim();
-    if (text) throw new Error('still carries the word: ' + text);
+    // 21.01: the right panel's three tabs carry their name beside the icon (asked: three
+    // unlabelled icons were a guess). The view's own Project / Pages / Templates stay icons.
+    if (id.indexOf('dsToolsBtn') === 0) { if (text !== name) throw new Error('the tab does not say ' + name + ': ' + text); }
+    else if (text) throw new Error('still carries the word: ' + text);
   });
 });
 check('the icon tabs are styled', () => {

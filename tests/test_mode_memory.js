@@ -41,8 +41,8 @@ const fs = require('fs');
     }
 
     const clickMode = (label) => {
-      _dsRenderTools();   // rebuild panel so the buttons reflect current state
-      const t = document.getElementById('dsTools');
+      _dsRenderTools(); (document.getElementById('dsPresetBar') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dsPresetBar' })), _dsRenderPresetBar());   // 21.01: the deck's spec layout is on the Project tab
+      const t = document.getElementById('dsPresetBar');
       const btn = Array.from(t.querySelectorAll('button')).find(b => b.textContent === label);
       if (!btn) throw new Error('mode button not found: ' + label);
       if (!btn.onclick) return;   // already-active mode buttons have no handler

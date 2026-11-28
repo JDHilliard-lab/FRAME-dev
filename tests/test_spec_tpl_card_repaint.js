@@ -62,7 +62,8 @@ const path = require('path');
     const __thumbs = () => Array.from(document.querySelectorAll('#dsToolsPageBody div'))
       .filter(d => /aspect-ratio/.test(d.getAttribute('style') || ''));
     const __painted = () => __thumbs().filter(t => t.querySelector('img')).length;
-    const __modeBtn = (label) => Array.from(document.querySelectorAll('#dsToolsPageBody button'))
+    // 21.01: the deck's spec layout moved from the page panel to the Project tab.
+    const __modeBtn = (label) => ((document.getElementById('dsPresetBar') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dsPresetBar' })), _dsRenderPresetBar()), Array.from(document.querySelectorAll('#dsPresetBar button')))
       .find(b => (b.textContent || '').trim() === label);
 
     __check('EXACT BUG: toggling Per piece <-> Group A/B/C leaves both panels usable', () => {

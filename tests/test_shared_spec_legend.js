@@ -272,7 +272,7 @@ const fs = require('fs');
       // The four group CARDS are gone - the SHOW ON PAGE ticks replaced them, the same
       // move the per-piece panel made - so being in the grid is no longer what makes
       // this layout reachable. Being the DEFAULT is.
-      if (s.indexOf("switchMode('setLegend')") < 0) throw new Error('Group A/B/C no longer opens on Shared specs');
+      if (s.indexOf("['group', 'Group A/B/C', 'setLegend']") < 0) throw new Error('Group A/B/C no longer opens on Shared specs');   // 21.01: DS_DECK_MODES
       // the per-piece grid must still exclude it
       const perPiece = Object.keys(SPEC_TEMPLATES).filter(k => !SPEC_TEMPLATES[k].group && k !== 'installGuide');
       if (perPiece.indexOf('setLegend') >= 0) throw new Error('leaked into the per-piece template list');

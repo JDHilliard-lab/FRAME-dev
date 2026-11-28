@@ -26,8 +26,9 @@ const path = require('path');
     const S = window.__src;
 
     __check('EXACT BUG: a layout switch no longer wipes the thumbnails or the frame mockups', () => {
-      const a = S.indexOf('const switchMode = (tpl) => {');
-      const body = S.slice(a, S.indexOf('const mkMode = ', a));
+      // 21.01: the switch is one top-level function, reached from the Project tab.
+      const a = S.indexOf('function _dsSwitchDeckMode(tpl) {');
+      const body = S.slice(a, S.indexOf('function _dsDeckModeNow', a));
       if (body.indexOf('_dsClearBuiltAll()') >= 0) throw new Error('switchMode still calls _dsClearBuiltAll (rebuilds the whole deck on every switch)');
       if (body.indexOf('_dsParkThumbs()') < 0 || body.indexOf('_dsUnparkThumbs()') < 0) throw new Error('the switch does not park and bring back previews');
       if (body.indexOf('_dsParkedGen = _dsEditGen') < 0) throw new Error('the parked previews are not tied to the edit count');

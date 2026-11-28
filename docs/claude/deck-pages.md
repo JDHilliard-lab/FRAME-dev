@@ -147,6 +147,13 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_dsJumpToElevation` (records the return trip). Presentation layout sits above Page
   appearance: appearance is BUILT first (branches return early) and moved by
   `_dsMoveAppearanceAfter`, never rebuilt.
+- **THE DECK'S SPEC LAYOUT IS ON THE PROJECT TAB (21.01, `_dsSwitchDeckMode`, `DS_DECK_MODES`, `_dsDeckModeInto`,
+  `_dsDeckModeLine`).** Per piece / Group A/B/C / Install guide sits under Presentation type (`_dsRenderPresetBar`);
+  a page's panel shows one line with Change (jumps to the Project tab). Never put the mode buttons back on the page
+  panel. ONE "Apply changes to" on install/breaker panels: `_dsNoteSizeSliders` reads `_igPanelScope` at commit
+  (`pageOnlyNow`), it has no row of its own. Installation notes are a `<details>` (`#igNotesFold`, `_igNotesOpen`).
+  Tick-box labels in `#dsTools` are sentence case via a scoped `label:has(> input)` rule: the global `label` rule is
+  for field captions.
 - **A BREAKER'S LAYOUTS ARE AN OVERVIEW, NOT BUTTONS (21.00, `IG_BREAKER_LAYOUTS`, `_igLayoutOverview`, `_igLayoutSketch`).**
   20.97 put eight picture buttons in the panel; Jordan: "an overview of what you could do, not actual buttons ...
   adds to the clutter". The panel keeps the Layout dropdown; `#igLayoutsLink` opens a read-only sheet (sketch, the

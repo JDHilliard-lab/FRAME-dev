@@ -6,7 +6,7 @@
 // Update APP_VERSION on each release. APP_BUILD is derived from the URL (see
 // below) — the version pill turns orange on the dev site to make it obvious at a
 // glance which build you are looking at.
-const APP_VERSION = '21.00';
+const APP_VERSION = '21.01';
 // Tape measure state (20.87). Up here because _elevLoadWall and the wall listeners, far above
 // the tool's own code, read it, and a let read before its declaration throws.
 let tapeToolActive = false;
@@ -161,8 +161,8 @@ function _navStepBadge(view, c) {
 }
 const NAV_STEP_TIPS = {
     deck: 'Step 1: list the item codes on the floorplan Items list. Come back at the end to pin the pieces, build the deck and generate the PDF. (Alt+1)',
-    dashboard: 'Step 2: spec the pieces: size, moulding, mats and artwork. (Alt+2)',
-    elevation: 'Step 3: place the pieces on walls. (Alt+3)',
+    dashboard: 'Items (the Frame Dashboard). Step 2: spec the pieces: size, moulding, mats and artwork. (Alt+2)',
+    elevation: 'Walls (the Elevation view). Step 3: place the pieces on walls. (Alt+3)',
 };
 // ── THE VIEW TABS ARE A SWITCHER (20.95) ────────────────────────────────────
 // With a wall editable from its deck page (20.92) and a piece from wherever it is selected
@@ -494,7 +494,9 @@ function _syncNextStep() {
     bar.querySelector('.ns-all').onclick = () => { try { openHelpModal(); renderHelpRefSection('getting-started'); } catch (e) {} };
     const nt = bar.querySelector('.ns-tour'); if (nt) nt.onclick = () => startTour();
     bar.querySelector('.ns-x').onclick = () => { _nextStepDismissed = true; bar.remove(); };
-    if (!old) document.body.appendChild(bar);
+    // 21.01: in the header (it covered the page's footer bottom-centre); the phone keeps its own spot.
+    const host = (!document.documentElement.classList.contains('phone') && document.getElementById('nextStepHost')) || document.body;
+    if (bar.parentNode !== host) host.appendChild(bar);
 }
 // Open Deck Studio on the first floorplan page with the Items tab up: where a project
 // starts. Falls back to the dashboard if the deck cannot open (a test harness).
@@ -3909,9 +3911,12 @@ function _elevCaptureSignature() {
         // the character. Artwork/swatch data URLs are replaced by their length —
         // they're megabytes of base64, and length is enough to spot a swap.
         // Per-wall notes (19.47) print beside the drawing, never in it: not a capture input.
-        parts.push(JSON.stringify(typeof elevations !== 'undefined' ? elevations : [], (k, v) =>
-            (k === 'wallNote' || k === 'notesOff' || k === 'installSeq' || k === 'typGapIn') ? undefined
-            : (typeof v === 'string' && v.length > 256) ? ('#' + v.length) : v));
+        // 21.01: typGapIn IS a drawing input while typGapHide leaves matching gaps unlabelled.
+        parts.push(JSON.stringify(typeof elevations !== 'undefined' ? elevations : [], function (k, v) {
+            if (k === 'wallNote' || k === 'notesOff' || k === 'installSeq') return undefined;
+            if (k === 'typGapIn' && !(this && this.typGapHide)) return undefined;
+            return (typeof v === 'string' && v.length > 256) ? ('#' + v.length) : v;
+        }));
         // Drawing inputs that live outside the elevations array. Hang height and
         // baseboard come from the stored INCHES, not their inputs: the input value
         // changes on a unit switch without the drawing changing shape, so hashing it
@@ -8036,8 +8041,10 @@ function renderNavTabs() {
         // Deck is also where it ends (pin, build, generate); its tooltip says both.
         fixed.innerHTML =
             tab('deck', 1, 'Deck', "switchView('deck')") +
-            tab('dashboard', 2, 'Frame Dashboard', "switchView('dashboard')") +
-            tab('elevation', 3, 'Elevation', "switchView('elevation', currentElevIndex)");   // 20.95: no dividers, a switcher
+            // 21.01: Items and Walls, the phone's names: say what is in the view, not the screen.
+            // The tips keep the old names, which Help and the team still use.
+            tab('dashboard', 2, 'Items', "switchView('dashboard')") +
+            tab('elevation', 3, 'Walls', "switchView('elevation', currentElevIndex)");   // 20.95: no dividers, a switcher
     }
     renderWallRail();
 }
@@ -25316,6 +25323,83 @@ function _dsApplyPresentationType(type) {
     _dsRenderPresetBar();
     _dsRefresh();
 }
+// ── THE WHOLE DECK'S SPEC LAYOUT LIVES ON THE PROJECT TAB (21.01) ───────────────
+// Per piece / Group A/B/C / Install guide changes every spec page, and it sat at the top of
+// EVERY page's panel, above the controls for that page. It is a deck setting, so it is
+// with Presentation type on the Project tab; a page's panel says which one in one line,
+// with a way there.
+const _tplModeOf = (k) => (k === 'installGuide') ? 'install' : ((SPEC_TEMPLATES[k] && SPEC_TEMPLATES[k].group) ? 'group' : 'perPiece');
+const _tplKnown = (k) => !!SPEC_TEMPLATES[k];
+function _dsSwitchDeckMode(tpl) {
+    // Install guide emits one page per WALL and NO per-piece spec pages at
+    // all. With nothing placed on a wall that means clicking it deletes
+    // every spec page in the deck: the rail shrinks, the index you were on
+    // now points at Good Art Good People, and no page is left that says
+    // why. Say so instead of switching.
+    if (_tplModeOf(tpl) === 'install' && !_elevHasPlacedFrames()) {
+        showInfoModal('No wall elevations yet',
+            'Install guide builds one page per wall elevation, so it needs artwork placed on a wall first: there is nothing for it to draw yet.\n\n'
+            + 'Open the Elevations tab, drop the pieces onto a wall, then come back and pick Install guide.\n\n'
+            + 'To put a full-page elevation in front of each group’s spec pages without switching modes, tick "Add elevation breaker page" instead.');
+        return;
+    }
+    // The page the user is LOOKING at, captured before the list changes.
+    const keep = _dsPages[_dsIndex];
+    const keepKey = keep ? _deckPageKey(keep) : null;
+    const keepKind = keep ? keep.kind : null;
+    const mem = editorialContent.specTplMemory = editorialContent.specTplMemory || {};
+    const curTpl = editorialContent.specTemplate || 'frameSpecDetail';
+    if (_tplKnown(curTpl)) mem[_tplModeOf(curTpl)] = curTpl;
+    const targetMode = _tplModeOf(tpl);
+    const restored = mem[targetMode];
+    // SWITCHING BACK IS INSTANT (19.56). This used to wipe every thumbnail AND the frame
+    // mockups (_dsClearBuiltAll), so returning to a layout seen a moment ago rebuilt
+    // the whole deck: 23 s for 52 per-piece pages, 16 s for the group pages, on the
+    // Ford deck. A layout changes no frame, and thumbnails are keyed by layout and
+    // ticks, so this layout's previews are PARKED and the target's brought back.
+    // Parked previews are kept only while nothing was edited between switches.
+    const _wasBuilt = !!(keep && keep.kind === 'spec' && keepKey && _dsBuilt[keepKey]);
+    _dsParkThumbs();
+    editorialContent.specTemplate = (restored && _tplKnown(restored) && _tplModeOf(restored) === targetMode) ? restored : tpl;
+    if (typeof pushHistory === 'function') pushHistory(); if (typeof scheduleAutosave === 'function') scheduleAutosave();
+    _dsBuilt = {};        // the centre's full renders are keyed by page, not layout
+    _dsUnparkThumbs();
+    _dsRefresh();
+    _dsRestoreSel(keepKey, keepKind);
+    _dsParkedGen = _dsEditGen;
+    if (_wasBuilt) { try { _dsQueuePreview(); } catch (e) {} }
+}
+function _dsDeckModeNow() {
+    const g = editorialContent.specTemplate || 'frameSpecDetail';
+    return (g === 'installGuide') ? 'install' : ((SPEC_TEMPLATES[g] && SPEC_TEMPLATES[g].group) ? 'group' : 'perPiece');
+}
+const DS_DECK_MODES = [['perPiece', 'Per piece', 'frameSpecDetail'], ['group', 'Group A/B/C', 'setLegend'], ['install', 'Install guide', 'installGuide']];
+function _dsDeckModeInto(host) {
+    if (!host) return;
+    const now = _dsDeckModeNow();
+    // Stacked, like Presentation type above it: three across cut Install guide short.
+    const row = document.createElement('div'); row.id = 'dsDeckModeRow'; row.style.cssText = 'display:flex; flex-direction:column; gap:6px;';
+    // frameSpecDetail, NOT 'classic' for Per piece; setLegend is the one group arrangement.
+    DS_DECK_MODES.forEach(([k, label, tpl]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.className = _tplTabClass(now === k); b.style.cssText = 'width:100%; text-align:left;';
+        if (now !== k) b.onclick = () => { _dsSwitchDeckMode(tpl); try { _dsRenderPresetBar(); } catch (e) {} };
+        row.appendChild(b);
+    });
+    host.appendChild(row);
+}
+// The page panel's one line: which layout the deck is in, and the way to change it.
+function _dsDeckModeLine(head) {
+    const line = document.createElement('div'); line.className = 'ds-deck-mode-line';
+    const lab = (DS_DECK_MODES.find(m => m[0] === _dsDeckModeNow()) || DS_DECK_MODES[0])[1];
+    line.appendChild(document.createTextNode('Whole deck: '));
+    const b = document.createElement('b'); b.textContent = lab; line.appendChild(b);
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'ig-ov-link'; go.id = 'dsDeckModeGo';
+    go.textContent = 'Change'; go.title = 'Per piece, Group A/B/C or Install guide is set for the whole deck on the Project tab';
+    go.onclick = () => { _dsTab('project'); setTimeout(() => { const r = document.getElementById('dsDeckModeRow'); if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('ds-flash'); setTimeout(() => r.classList.remove('ds-flash'), 1200); } }, 60); };
+    line.appendChild(go);
+    head.appendChild(line);
+}
 function _dsRenderPresetBar() {
     const bar = document.getElementById('dsPresetBar'); if (!bar) return;
     const cur = editorialContent.presentationType || '';
@@ -25337,6 +25421,14 @@ function _dsRenderPresetBar() {
     note.style.cssText = 'font-size:var(--fs-60); color:var(--text-muted); margin:6px 0 0; line-height:1.4;';
     note.textContent = cur && PRES_PRESETS[cur] ? PRES_PRESETS[cur].note : 'Pick a type to preset the sections & spec layout. You can still fine-tune everything below.';
     bar.appendChild(note);
+    // 21.01: the whole deck's spec layout, moved here from every page's panel.
+    const mWrap = document.createElement('div'); mWrap.style.cssText = 'margin-top:12px; padding-top:10px; border-top:1px solid var(--border-color);';
+    const mLbl = document.createElement('div'); mLbl.textContent = 'SPEC PAGES';
+    mLbl.title = 'How every spec page is laid out: one per piece, a set (A, B, C) per page, or one page per wall';
+    mLbl.style.cssText = 'font-size:var(--fs-60); font-weight:700; letter-spacing:0.4px; color:var(--text-muted); margin-bottom:6px;';
+    mWrap.appendChild(mLbl);
+    _dsDeckModeInto(mWrap);
+    bar.appendChild(mWrap);
 
     // Preview quality — controls how sharp the live center + rail previews are.
     const qWrap = document.createElement('div'); qWrap.style.cssText = 'margin-top:12px; padding-top:10px; border-top:1px solid var(--border-color);';
@@ -40923,79 +41015,8 @@ function _dsRenderTools() {
         head.className = 'ds-tools-sticky';
         head.style.cssText = 'position:sticky; top:0; z-index:3; background:' + ((_toolsBg && _toolsBg !== 'rgba(0, 0, 0, 0)') ? _toolsBg : 'var(--bg-panel,#1d1d20)') + '; padding-bottom:10px; margin-bottom:8px; border-bottom:1px solid var(--border-color);';
 
-        const lbl = document.createElement('div');
-        // "(whole deck)" (20.77): a set's own One page showed a Group A/B/C page while Per piece
-        // stayed lit here, which read as the wrong button being on.
-        lbl.textContent = 'Presentation layout (whole deck)'; lbl.style.cssText = 'font-size:var(--fs-70); font-weight:700; color:var(--text-main); margin-bottom:8px;';
-        head.appendChild(lbl);
-
-        // Deck mode: per piece, grouped sets (A/B/C), or install guide (per elevation).
         const isInstallGlobal = (globalTpl === 'installGuide');
-        const modeRow = document.createElement('div');
-        modeRow.style.cssText = 'display:flex; gap:6px; margin-bottom:10px;';
-        // Switching deck modes must never throw away template choices. Each
-        // mode button used to hardcode its default template ('classic' for
-        // Per piece, 'setRight' for Group A/B/C) — so hopping to Install
-        // guide and back stomped whatever deck-wide template was in use,
-        // visually "resetting" every page that didn't carry its own per-page
-        // override. Now the template in use is remembered per mode on the
-        // way out and restored on the way back in; the hardcoded key is only
-        // a first-time default. (Per-page overrides were never touched by
-        // mode switching and continue to survive as before.)
-        const _tplModeOf = (k) => (k === 'installGuide') ? 'install' : ((SPEC_TEMPLATES[k] && SPEC_TEMPLATES[k].group) ? 'group' : 'perPiece');
-        const _tplKnown = (k) => !!SPEC_TEMPLATES[k];
-        const switchMode = (tpl) => {
-            // Install guide emits one page per WALL and NO per-piece spec pages at
-            // all. With nothing placed on a wall that means clicking it deletes
-            // every spec page in the deck: the rail shrinks, the index you were on
-            // now points at Good Art Good People, and no page is left that says
-            // why. Say so instead of switching.
-            if (_tplModeOf(tpl) === 'install' && !_elevHasPlacedFrames()) {
-                showInfoModal('No wall elevations yet',
-                    'Install guide builds one page per wall elevation, so it needs artwork placed on a wall first: there is nothing for it to draw yet.\n\n'
-                    + 'Open the Elevations tab, drop the pieces onto a wall, then come back and pick Install guide.\n\n'
-                    + 'To put a full-page elevation in front of each group’s spec pages without switching modes, tick "Add elevation breaker page" instead.');
-                return;
-            }
-            // The page the user is LOOKING at, captured before the list changes.
-            const keep = _dsPages[_dsIndex];
-            const keepKey = keep ? _deckPageKey(keep) : null;
-            const keepKind = keep ? keep.kind : null;
-            const mem = editorialContent.specTplMemory = editorialContent.specTplMemory || {};
-            const curTpl = editorialContent.specTemplate || 'frameSpecDetail';
-            if (_tplKnown(curTpl)) mem[_tplModeOf(curTpl)] = curTpl;
-            const targetMode = _tplModeOf(tpl);
-            const restored = mem[targetMode];
-            // SWITCHING BACK IS INSTANT (19.56). This used to wipe every thumbnail AND the frame
-            // mockups (_dsClearBuiltAll), so returning to a layout seen a moment ago rebuilt
-            // the whole deck: 23 s for 52 per-piece pages, 16 s for the group pages, on the
-            // Ford deck. A layout changes no frame, and thumbnails are keyed by layout and
-            // ticks, so this layout's previews are PARKED and the target's brought back.
-            // Parked previews are kept only while nothing was edited between switches.
-            const _wasBuilt = !!(keep && keep.kind === 'spec' && keepKey && _dsBuilt[keepKey]);
-            _dsParkThumbs();
-            editorialContent.specTemplate = (restored && _tplKnown(restored) && _tplModeOf(restored) === targetMode) ? restored : tpl;
-            if (typeof pushHistory === 'function') pushHistory(); if (typeof scheduleAutosave === 'function') scheduleAutosave();
-            _dsBuilt = {};        // the centre's full renders are keyed by page, not layout
-            _dsUnparkThumbs();
-            _dsRefresh();
-            _dsRestoreSel(keepKey, keepKind);
-            _dsParkedGen = _dsEditGen;
-            if (_wasBuilt) { try { _dsQueuePreview(); } catch (e) {} }
-        };
-        const mkMode = (label, active, on) => { const b = document.createElement('button'); b.textContent = label; b.style.cssText = 'flex:1; font-size:var(--fs-60); padding:6px 3px; border-radius:var(--r-4); cursor:pointer; border:1px solid ' + (active ? 'var(--ui-active)' : 'var(--border-color)') + '; background:' + (active ? 'var(--ui-active)' : 'transparent') + '; color:' + (active ? '#fff' : 'var(--text-main)') + ';'; if (!active) b.onclick = on; return b; };
-        // frameSpecDetail, NOT 'classic'. There is one per-piece layout and this is it;
-        // 'classic' is the legacy one that predates the four SHOW ON PAGE ticks, so
-        // clicking Per piece landed a designer on a page whose ticks mostly did nothing
-        // and whose title dropped the location. The default and the unreadable-value
-        // fallback both moved to frameSpecDetail when the layout buttons were removed;
-        // this button was the one caller still holding the old literal.
-        modeRow.appendChild(mkMode('Per piece', !isGroupGlobal && !isInstallGlobal, () => switchMode('frameSpecDetail')));
-        // Shared specs is the group default: the consolidated left column is what a
-        // salon hang wants, and it is the only group arrangement still offered.
-        modeRow.appendChild(mkMode('Group A/B/C', isGroupGlobal, () => switchMode('setLegend')));
-        modeRow.appendChild(mkMode('Install guide', isInstallGlobal, () => switchMode('installGuide')));
-        head.appendChild(modeRow);
+        _dsDeckModeLine(head);
         if (!isInstallGlobal) _dsUnitPagesInto(head, desc);   // this set's own pages and breaker (19.62)
 
         if (isInstallGlobal) {
@@ -45282,19 +45303,10 @@ function _dsNoteSizeSliders(body, desc) {
         _dsClearBuiltAll();
         _igPanelRedraw(desc);
     };
-    // Same remembered scope as the panel above it (19.72).
-    let pageOnly = (_igPanelScope[ovKey] || (((editorialContent.installGuide || {}).perPage || {})[ovKey] ? 'page' : 'all')) === 'page';
-    const scopeRow = document.createElement('div');
-    scopeRow.style.cssText = 'display:flex; gap:5px; margin:8px 0 2px;';
-    [['All pages', false], ['This page only', true]].forEach(([lbl, v]) => {
-        const b = document.createElement('button'); b.textContent = lbl;
-        const paint = () => { const on = pageOnly === v; b.style.cssText = 'flex:1; height:20px; font-size:var(--fs-55); border-radius:var(--r-4); cursor:pointer; border:1px solid ' + (on ? 'var(--ui-active)' : 'var(--border-color)') + '; background:' + (on ? 'var(--ui-active)' : 'var(--bg-input)') + '; color:' + (on ? '#fff' : 'var(--text-main)') + ';'; };
-        paint();
-        b.onclick = () => { pageOnly = v; _igPanelScope[ovKey] = v ? 'page' : 'all'; Array.from(scopeRow.children).forEach(c => c._paint && c._paint()); };
-        b._paint = paint;
-        scopeRow.appendChild(b);
-    });
-    body.appendChild(scopeRow);
+    // THE PANEL'S OWN "Apply changes to" (21.01). This section had a second All pages /
+    // This page only row of its own, a few lines under the first and sharing its memory:
+    // two controls for one choice. It reads the panel's choice now, when a change is made.
+    const pageOnlyNow = () => (_igPanelScope[ovKey] || (((editorialContent.installGuide || {}).perPage || {})[ovKey] ? 'page' : 'all')) === 'page';
     const slider = (label, field, fmt) => {
         const wrap = document.createElement('div');
         wrap.style.cssText = 'display:flex; align-items:center; gap:7px; margin-top:3px;';
@@ -45309,7 +45321,7 @@ function _dsNoteSizeSliders(body, desc) {
         // Live text while dragging, commit on release — every commit re-renders the
         // page, which is far too heavy to do per pixel of slider travel.
         s.oninput = () => { val.textContent = fmt(parseFloat(s.value)); };
-        s.onchange = () => { const p = {}; p[field] = parseFloat(s.value); set(p, pageOnly); };
+        s.onchange = () => { const p = {}; p[field] = parseFloat(s.value); set(p, pageOnlyNow()); };
         wrap.appendChild(nm); wrap.appendChild(s); wrap.appendChild(val);
         body.appendChild(wrap);
     };
@@ -45325,7 +45337,7 @@ function _dsNoteSizeSliders(body, desc) {
         [['left', 'Left'], ['right', 'Right']].forEach(function (p) {
             const b = document.createElement('button'); b.textContent = p[1];
             b.className = _tplTabClass(cfg().noteSide === p[0]);
-            b.onclick = () => set({ noteSide: p[0] }, pageOnly);
+            b.onclick = () => set({ noteSide: p[0] }, pageOnlyNow());
             seg.appendChild(b);
         });
         sideWrap.appendChild(sideNm); sideWrap.appendChild(seg);
@@ -45347,7 +45359,7 @@ function _dsNoteSizeSliders(body, desc) {
         const inkNm = document.createElement('span'); inkNm.textContent = 'Colour';
         inkNm.style.cssText = 'font-size:var(--fs-55); color:var(--text-muted); width:62px; flex:0 0 auto; padding-top:2px;';
         const strip = document.createElement('div'); strip.style.cssText = 'flex:1; min-width:0;';
-        _frameSwatchesInto(strip, _installNoteInk(cfg().noteInk), (hex) => set({ noteInk: hex }, pageOnly),
+        _frameSwatchesInto(strip, _installNoteInk(cfg().noteInk), (hex) => set({ noteInk: hex }, pageOnlyNow()),
             { families: FRAME_NOTE_INKS, size: 14, nearest: true });
         inkWrap.appendChild(inkNm); inkWrap.appendChild(strip);
         body.appendChild(inkWrap);
@@ -46109,11 +46121,12 @@ function _igPageHideInto(body, desc, ovKey, secLbl) {
     secLbl('Show on this page', 'Untick to leave something off this page only. The list is what the Elevations tab shows; turn a guide on there to offer it here. The scale figure, hidden, also lets the wall draw bigger.');
     const grid = document.createElement('div');
     grid.className = 'ig-page-hide';
-    grid.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; font-size:var(--fs-60);';
+    // ONE COLUMN (21.01): two columns of 110px cut "Floor / ceiling" and "Group dimensions" short.
+    grid.style.cssText = 'display:grid; grid-template-columns:1fr; gap:3px; font-size:var(--fs-65);';
     items.forEach(h => {
         const lab = document.createElement('label');
         lab.title = h[2];
-        lab.style.cssText = 'display:flex; align-items:center; gap:5px; cursor:pointer; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
+        lab.style.cssText = 'display:flex; align-items:center; gap:6px; cursor:pointer; min-width:0;';
         const cb = document.createElement('input'); cb.type = 'checkbox';
         cb.setAttribute('data-ig-hide', h[0]);
         cb.checked = hidden.indexOf(h[0]) < 0;
@@ -46148,6 +46161,7 @@ function _igPanelRedraw(desc) {
 // renderer's rules (title top-left; one left column reading legend, notes, plan; the drawing
 // bottom-right; notes on the right take width off the drawing; full width puts the notes
 // beside the title): change where the renderer puts something, change the sketch.
+let _igNotesOpen = false;   // the Installation notes fold, open or shut, for the session (21.01)
 const IG_BREAKER_LAYOUTS = [
     { key: 'elev', name: 'The drawing alone', how: 'Layout: Elev only. Nothing ticked under Legend or Installation notes.', set: { variant: 'elevOnly', legend: false, notes: false } },
     { key: 'legend', name: 'With a legend', how: 'Tick Letter legend. Sizes and image codes go down the left, off the drawing.', set: { variant: 'elevOnly', legend: true, notes: false } },
@@ -46296,7 +46310,8 @@ function _dsInstallGuideControls(body, desc, opts) {
     // beside the label, which costs 14px and is read when it is wanted.
     const secLbl = (txt, help) => {
         const d = document.createElement('div');
-        d.style.cssText = 'display:flex; align-items:center; font-size:var(--fs-60); text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin:8px 0 4px;';
+        // Sentence case (21.01): small capitals at this size were the hardest text on the panel to read.
+        d.style.cssText = 'display:flex; align-items:center; font-size:var(--fs-65); font-weight:600; color:var(--text-muted); margin:10px 0 4px;';
         d.appendChild(document.createTextNode(txt));
         if (help) d.appendChild(_dsHelpDot(help));
         body.appendChild(d);
@@ -46328,7 +46343,7 @@ function _dsInstallGuideControls(body, desc, opts) {
     // Apply-to scope.
     secLbl('Apply changes to');
     const scRow = document.createElement('div'); scRow.style.cssText = 'display:flex; gap:5px; margin-bottom:4px;';
-    [['all', 'All install pages'], ['page', 'This page only']].forEach(([v, l]) => {
+    [['all', _igIsBreaker ? 'All breaker pages' : 'All install pages'], ['page', 'This page only']].forEach(([v, l]) => {
         const b = document.createElement('button'); b.textContent = l;
         const on = scope === v;
         b.style.cssText = 'flex:1; height:22px; font-size:var(--fs-60); border-radius:var(--r-4); cursor:pointer; border:1px solid ' + (on ? 'var(--ui-active)' : 'var(--border-color)') + '; background:' + (on ? 'var(--ui-active)' : 'var(--bg-input)') + '; color:' + (on ? '#fff' : 'var(--text-main)') + ';';
@@ -46514,9 +46529,29 @@ function _dsInstallGuideControls(body, desc, opts) {
     // Installation notes. Deck-wide on purpose, and deliberately NOT part of
     // _igCfg: that forces a fixed base for breaker pages so Install-guide globals
     // can't bleed onto them, and notes are the one thing that SHOULD reach both.
-    secLbl('Installation notes', 'Ticked notes print in a column beside the elevation on every install-guide and breaker page. '
-        + 'Click a note to read or edit its wording; + adds one of your own. Untick everything for no notes at all.');
-    _dsInstallNotesInto(body, desc);
+    // ONE LINE UNTIL OPENED (21.01). Seven tick boxes, Add note, a wording box, This page,
+    // Install sequence, Typical gap and the preview were the longest block on the page's
+    // panel, open on every page. Folded, the line says how many notes this page prints;
+    // open or shut is remembered for the session.
+    {
+        const _nw = (_dsPageElevIdx(desc) >= 0) ? elevations[_dsPageElevIdx(desc)] : null;
+        const _nOn = _installNoteLines(_nw).length;
+        const fold = document.createElement('details'); fold.className = 'ig-notes-fold'; fold.id = 'igNotesFold';
+        fold.open = !!_igNotesOpen;
+        fold.addEventListener('toggle', () => { _igNotesOpen = fold.open; });
+        const sum = document.createElement('summary');
+        sum.appendChild(document.createTextNode('Installation notes'));
+        const chip = document.createElement('span'); chip.className = 'ig-notes-n'; chip.id = 'igNotesCount';
+        chip.textContent = _nOn ? (_nOn + ' on') : 'none';
+        sum.appendChild(chip);
+        sum.appendChild(_dsHelpDot('Ticked notes print in a column beside the elevation on every install-guide and breaker page. '
+            + 'Click a note to read or edit its wording; + adds one of your own. Untick everything for no notes at all.'));
+        fold.appendChild(sum);
+        const inner = document.createElement('div'); inner.className = 'ig-notes-body';
+        fold.appendChild(inner);
+        body.appendChild(fold);
+        _dsInstallNotesInto(inner, desc);
+    }
     // THE SECOND JUMP BUTTON IS GONE. This panel offered two ways to the same wall:
     // "Edit <name> in Elevations" at the top, which records a return trip through
     // _dsJumpToElevation, and a plain "Go to elevations" here, which called switchView
@@ -52320,7 +52355,7 @@ function initElevControls() {
                                    title="Edit ITEM CODE: applies to all elevations using this frame">
                         </div>
                         <!-- WALL ALIGN: 2 sub-buttons inside this column. -->
-                        <div class="frame-col" style="gap:0; flex-direction:row;">
+                        <div class="frame-col frame-col-act" style="gap:0; flex-direction:row;">
                             <div style="width:26px; display:flex; justify-content:center;">
                                 <button class="icon-btn" title="Snap to Hang Height" onclick="snapFrameToHang(${idx}, event)">${svgSnapHang}</button>
                             </div>
@@ -52329,7 +52364,7 @@ function initElevControls() {
                             </div>
                         </div>
                         <!-- EDGE GAP collapsed: opens popover. -->
-                        <div class="frame-col">
+                        <div class="frame-col frame-col-act">
                             <button class="icon-btn edge-gap-trigger ${dtActiveCount>0?'has-active':''}" title="Edge Gap: distance to wall edges" onclick="openEdgeGapPopover(${idx}, this, event)">
                                 ${svgEdgeGap}
                                 ${dtActiveCount>0 ? `<span class="edge-gap-badge">${dtActiveCount}</span>` : ''}
@@ -52342,19 +52377,19 @@ function initElevControls() {
                             </button>
                         </div>
                         <!-- Move/Group. -->
-                        <div class="frame-col">
+                        <div class="frame-col frame-col-act">
                             <button class="icon-btn ${f.isGrouped ? 'grouped' : ''}" title="Move/Group" onclick="toggleElevGroup(${idx}, event)">${svgMove}</button>
                         </div>
                         <!-- Edit. -->
-                        <div class="frame-col">
+                        <div class="frame-col frame-col-act">
                             <button class="icon-btn" title="Edit Master" onclick="jumpToDashboard('${f.id}')">${svgEdit}</button>
                         </div>
                         <!-- Dupe. -->
-                        <div class="frame-col">
+                        <div class="frame-col frame-col-act">
                             <button class="icon-btn" title="Duplicate" onclick="duplicateElevFrame(${idx}, event)">${svgDup}</button>
                         </div>
                         <!-- Del. -->
-                        <div class="frame-col">
+                        <div class="frame-col frame-col-act">
                             <button class="icon-btn" title="Remove" onclick="removeElevFrame(${idx}, event)">${svgTrash}</button>
                         </div>
                     </div>
@@ -54671,7 +54706,7 @@ const HELP_REFERENCE_DATA = [
         title: 'Deck Studio',
         intro: `The Deck tab lays out the client presentation. Every page on screen is a picture of the printed page, so what you see is what the PDF prints.`,
         entries: [
-            { title: 'Presentation type', body: `On the <strong>Project</strong> tab, pick <strong>Concept</strong>, <strong>Wireframe</strong>, <strong>Art Development</strong>, <strong>Final Spec</strong>, <strong>Install Guide</strong> or <strong>Catalogue</strong>. Each one sets which pages appear. <strong>Include pages</strong> switches individual pages on and off.` },
+            { title: 'Presentation type', body: `On the <strong>Project</strong> tab, pick <strong>Concept</strong>, <strong>Wireframe</strong>, <strong>Art Development</strong>, <strong>Final Spec</strong>, <strong>Install Guide</strong> or <strong>Catalogue</strong>. Each one sets which pages appear. <strong>Spec pages</strong> under it sets how every spec page is laid out: <strong>Per piece</strong>, <strong>Group A/B/C</strong> or <strong>Install guide</strong> (a page's panel shows which, with <strong>Change</strong> to come here). <strong>Include pages</strong> switches individual pages on and off. The views along the top are <strong>Deck</strong>, <strong>Items</strong> (the Frame Dashboard) and <strong>Walls</strong> (the Elevation view).` },
             { title: 'Pages', body: `The <strong>Pages</strong> tab shows every page in order; click one to edit it. Pages you insert can be dragged anywhere, or placed with the gap between two pages. Spec, floorplan and breaker pages follow the project's own order, and a note on each says where that order is set.` },
             { title: 'Editing several pictures at once', body: `On a page, <span class="help-kbd">Shift+click</span> each picture (or drag a box around them), then open the settings. The popup says how many boxes are selected, and corners, caption on or off, caption source, alignment, font and <strong>Size</strong>, fit, shadow, fill and stroke changed there apply to all of them; each keeps its own picture and caption text. One Ctrl+Z undoes a change on all of them.` },
             { title: 'Spec pages', body: `Under <strong>SHOW ON PAGE</strong>, tick what the page carries: <strong>Frame corner</strong>, <strong>Moulding profile</strong>, <strong>Floorplan</strong> and <strong>Elevation</strong>. A ticked part you do not have yet keeps its space, so the page does not move while you fill it in. An unticked part is removed. It applies deck-wide by default, or to one page. Pieces print one per page, or grouped A/B/C with shared specs.` },
@@ -54913,7 +54948,7 @@ The <strong>image size with bleed</strong> is worked out at RFI and never shown 
             },
             {
                 title: `What's new`,
-                body: `<strong>21.00</strong> <b>Layouts as an overview, and no flash while a page updates.</b> The breaker page's Layout is a dropdown again; the eight picture buttons from 20.97 are now a read-only sheet behind <b>See all layouts</b> beside it: a sketch of every arrangement (the drawing alone, with a legend, with the plan, notes left or right, a full install sheet, full width), the controls that make each one, and the one this page uses marked. The layout setting that turned notes off is gone with the buttons (a page can still leave deck notes off under This page). A page that is redrawing after a change keeps showing its last picture until the new one is ready, instead of flashing the outline, a blurred thumbnail or Updating this elevation drawing.<br><br><strong>20.99</strong> <b>Leader or dashed, your pick.</b> A spacing number too big for its gap can go on a thin leader (the line stays in the gap) or <b>dashed</b> (the line moves out past the pieces, with dashed lines back to them). <b>Tight gaps: Leader | Dashed</b> in Layout Guides, Dimensions, converts every number on the wall. Select a number and a Leader | Dashed switch under it changes just that one, so a wall can mix them; the panel says how many are set by hand. Dashed lines are placed before any leader, so a leader no longer takes the space a dashed line needed, and a gap between two stacked pieces, with no clean dashed spot, keeps its leader unless you set it dashed yourself. Reset dimension positions clears the per-number choices.<br><br><strong>20.98</strong> <b>Done no longer leaves the page small.</b> Coming back from editing a wall could show the deck page at a small fixed size until you pressed the preview button: the page was sized while Deck Studio was still hidden. The page now re-fits whenever the space around it changes, not only when the window is resized.<br><br><strong>20.97</strong> <b>A breaker page shows what it can be.</b> The breaker page's Layout dropdown is now <b>Page layout</b>: a small picture of each arrangement, so you can see where things go before picking. The drawing alone, + Legend, + Plan, Legend + plan, Notes left, Notes right, Full sheet (legend, notes and plan) and Full width. Click one and the page takes it; the legend, plan and note controls below still fine-tune. A layout without notes leaves them off that page without unticking them; one with notes, on a deck with none ticked, adds the hang-height and verify-on-site notes. Also fixed: changing a setting on a breaker or install page could leave it reading Updating this elevation drawing until you clicked away; it now redraws in place.<br><br><strong>20.96</strong> <b>Settings tabs are icons.</b> Units, Frame effects, Elevations and Display in Settings are now a ruler, a shadowed frame, a wall and a screen. Hover one for its name.<br><br><strong>20.95</strong> <b>The view tabs are a switcher.</b> Now that a wall can be edited from its deck page and a piece from wherever it is selected, the tabs along the top are just which job you are on: slimmer, with no dividers, and a key away. <b>Alt+1</b> Deck, <b>Alt+2</b> Frame Dashboard, <b>Alt+3</b> Elevation (also in the keyboard shortcuts list).<br><br><strong>20.94</strong> <b>Everyday fields first.</b> The Frame Dashboard opens on the fields used every day: code, image code, level, product, location, size, frame width, frame and mats. Quantity, sector, frame depth, rabbet, opening, bleed, print file, hardware and notes are one click away under <b>Show all fields</b> (also in Settings, Display), remembered on this computer. Nothing is removed: the hidden fields still fill in and still print. The Guides tab's <b>Heights from</b> row waits behind the same switch.<br><br><strong>20.93</strong> <b>Edit a piece where you see it.</b> Select one frame on a wall and its piece shows at the top of the Elevation side panel: width, height, location, title, artist and frame. Type a size and the frame changes on the wall; <b>Change frame</b> opens the frame library for it without leaving the wall. On a one-piece spec page the same panel leads Deck Studio's Page tab, and the page redraws as you change it. <b>All details in the Frame Dashboard</b> opens the rest, with a button there to come straight back.<br><br><strong>20.92</strong> <b>Edit a wall from the deck page.</b> In Deck Studio, double-click an empty part of the drawing on a breaker or install page (or click the small elevation on a spec page) and the wall opens full size right there: the view tabs and wall list step aside, and a bar under the wall says which wall and which page you are editing. Move frames, dimensions, anything; <b>Done</b> brings you back to the same page, redrawn with the change. A single click on the drawing still selects and draws as before.<br><br><strong>20.91</strong> <b>Bigger buttons and text.</b> Settings (the gear in the header) has a <b>Display</b> tab: Normal, Large or Larger makes the panels, buttons, tabs, dialogs and text bigger on this computer. The walls, deck pages and PDFs are not touched, so a bigger screen never changes a drawing. The header shrinks back just enough to fit a narrow window.<br><br><strong>20.90</strong> <b>Dimension numbers stay off the art.</b> When a spacing number is too big for its gap (a 2" gap in a stack), the dimension line now stays in the gap and only the number moves, on a thin leader, the way AutoCAD and Revit do it. The leader runs out through the gap and, when frames sit close on both sides, turns once in the space between them to reach open wall. Drag the number with its arrows and the leader follows; F mirrors it to the other side. Extension lines and leaders are now broken where they cross a frame, so a dimension pulled past a piece no longer strikes through it. The number's hover tip is shorter, so it no longer covers the number beside it. Reset dimension positions puts numbers back where the drawing places them.<br><br><strong>20.89</strong> <b>Layout Guides, tidied.</b> Showing or hiding every guide is a <b>Show</b> switch on the Layout Guides header, and <b>G</b> flips it; it was a bright bar reading My guides off. <b>Reset dimension positions</b> is a small reset icon on the Dimensions row, and says so when it has run. The This wall tick boxes (Baseboard, Hang height, Wall centre line) are no longer in capitals. Nothing in a saved project changes.<br><br><strong>20.88</strong> <b>Auto space is a tile.</b> It sits with the other Dimensions buttons at the same size instead of a long bar across the panel. A dashed edge marks it as a one-off action rather than a show/hide, and its caption reads Clear spacing once a wall has spacing.<br><br><strong>20.87</strong> <b>Type a gap, and a tape measure.</b> Double-click a spacing or edge-gap number on the wall and type the size you want: the frame on the far side moves to make it so, the way SketchUp and Revit let you type a distance instead of dragging until the number reads right. Grouped or selected frames move together. Inches, feet and inches (1'6"), fractions (3 1/2) and a typed unit (10cm) all work. New <b>Tape</b> tool (<b>T</b>, in the tool bar under Measure): click two points to read the distance across, up or down, and direct, without drawing a line; it snaps like Measure and never prints.<br><br><strong>20.86</strong> <b>Layout Guides, trimmed.</b> Lines and Free lines are one <b>Lines</b> button that shows or hides every line you drew (measurement lines and free lines, CL and level lines). <b>Auto space</b> is a labelled button under the Dimensions tiles, since it adds or clears spacing rather than showing it, and it says which it will do. <b>EQ</b> on spacing moved to Elevation settings (the gear), as a tick box under Dimensions. Grid and Centers are in a <b>Drafting aids</b> group that starts folded. One <b>My guides</b> switch hides every guide and brings back exactly the ones you had on; All on / off is gone, since it also lit the grid, centres and outlines. Nothing in a saved project changes.<br><br><strong>20.85</strong> <b>Sourced Object is its own product.</b> It used to draw and spec as Framed Art. Now it has a width, a height and a <b>Depth</b>, <b>Hardware (custom)</b>, and no frame, mat, glass, mount, backing or bleed; its spec reads Application, Hardware and Overall Dimensions (W x H x D). On a wall, and in every export, it is a dashed outline until a photo of the object is dropped on it. A <b>Sourcing</b> panel follows the studio's FSO tracker: Source (approved shops suggested), Purchasing link with an Open button, Lead time, Cost each (the same quote Production prices with), In stock (under 10, or fewer than the walls need, is flagged) and Alternatives. Preflight lists an object with no link or no cost, and the Production pack's Purchases sheet now uses the tracker's columns with the design half filled in. Also: nine em dashes written as HTML entities are gone from option text and tooltips.<br><br><strong>20.84</strong> <b>Sixteenths stay sixteenths, and Continue keeps your units.</b> Sizes were rounded to three decimals as they were stored, so a 13/16" rabbet became 0.813 the moment a frame was picked, and a 24-1/16" piece became 24.063 the next time anything on it was edited. They are kept exactly now, and a project with values the old rounding changed is put back when it opens. <b>Continue</b>, a restored version and undo now bring back the units the numbers were in: a centimetre project used to come back reading its sizes as inches. The Project Code example no longer runs out of its box.<br><br><strong>20.83</strong> <b>Leftover code cleared out.</b> 82 functions nothing in the app could reach any more are gone (about 800 lines): the old + LAYOUT and + SET buttons' chooser (options are made in Deck Studio), the toolbar fit and align menus, the dimension drag handles from before the current ones, and thin wrappers left by earlier redesigns. Nothing you can click changes. A new check fails the build if a function is left with no caller.<br><br><strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
+                body: `<strong>21.01</strong> <b>A tidier screen.</b> <b>The views are Deck, Items and Walls</b> (Items is the Frame Dashboard, Walls the Elevation view; the tips say so). <b>Per piece, Group A/B/C and Install guide moved to the Project tab</b>, under Presentation type, as Spec pages; a page's panel says which in one line with <b>Change</b>. On breaker and install pages there is <b>one</b> Apply changes to (the notes had a second), reading All breaker pages on a breaker, and <b>Installation notes fold to one line</b> saying how many are on. Tick boxes in Deck Studio's panel read as normal sentences instead of clipped capitals, and Show on this page is one column. <b>A frame row on the Walls tab</b> shows its letter, code and switch; the six action icons come up when you point at the row or select the frame (always shown on a touch screen). <b>The next step sits in the header</b> instead of over the page. <b>Typical gap</b> in Layout Guides, Dimensions: set the gap most pieces share and tick <b>Leave matching gaps unlabelled</b>; those gaps lose their numbers, any other gap keeps its own, and the page prints Typical spacing between frames is 3 inches unless dimensioned otherwise. The right panel's tabs now say <b>Page</b>, <b>Templates</b> and <b>Layers</b>.<br><br><strong>21.00</strong> <b>Layouts as an overview, and no flash while a page updates.</b> The breaker page's Layout is a dropdown again; the eight picture buttons from 20.97 are now a read-only sheet behind <b>See all layouts</b> beside it: a sketch of every arrangement (the drawing alone, with a legend, with the plan, notes left or right, a full install sheet, full width), the controls that make each one, and the one this page uses marked. The layout setting that turned notes off is gone with the buttons (a page can still leave deck notes off under This page). A page that is redrawing after a change keeps showing its last picture until the new one is ready, instead of flashing the outline, a blurred thumbnail or Updating this elevation drawing.<br><br><strong>20.99</strong> <b>Leader or dashed, your pick.</b> A spacing number too big for its gap can go on a thin leader (the line stays in the gap) or <b>dashed</b> (the line moves out past the pieces, with dashed lines back to them). <b>Tight gaps: Leader | Dashed</b> in Layout Guides, Dimensions, converts every number on the wall. Select a number and a Leader | Dashed switch under it changes just that one, so a wall can mix them; the panel says how many are set by hand. Dashed lines are placed before any leader, so a leader no longer takes the space a dashed line needed, and a gap between two stacked pieces, with no clean dashed spot, keeps its leader unless you set it dashed yourself. Reset dimension positions clears the per-number choices.<br><br><strong>20.98</strong> <b>Done no longer leaves the page small.</b> Coming back from editing a wall could show the deck page at a small fixed size until you pressed the preview button: the page was sized while Deck Studio was still hidden. The page now re-fits whenever the space around it changes, not only when the window is resized.<br><br><strong>20.97</strong> <b>A breaker page shows what it can be.</b> The breaker page's Layout dropdown is now <b>Page layout</b>: a small picture of each arrangement, so you can see where things go before picking. The drawing alone, + Legend, + Plan, Legend + plan, Notes left, Notes right, Full sheet (legend, notes and plan) and Full width. Click one and the page takes it; the legend, plan and note controls below still fine-tune. A layout without notes leaves them off that page without unticking them; one with notes, on a deck with none ticked, adds the hang-height and verify-on-site notes. Also fixed: changing a setting on a breaker or install page could leave it reading Updating this elevation drawing until you clicked away; it now redraws in place.<br><br><strong>20.96</strong> <b>Settings tabs are icons.</b> Units, Frame effects, Elevations and Display in Settings are now a ruler, a shadowed frame, a wall and a screen. Hover one for its name.<br><br><strong>20.95</strong> <b>The view tabs are a switcher.</b> Now that a wall can be edited from its deck page and a piece from wherever it is selected, the tabs along the top are just which job you are on: slimmer, with no dividers, and a key away. <b>Alt+1</b> Deck, <b>Alt+2</b> Frame Dashboard, <b>Alt+3</b> Elevation (also in the keyboard shortcuts list).<br><br><strong>20.94</strong> <b>Everyday fields first.</b> The Frame Dashboard opens on the fields used every day: code, image code, level, product, location, size, frame width, frame and mats. Quantity, sector, frame depth, rabbet, opening, bleed, print file, hardware and notes are one click away under <b>Show all fields</b> (also in Settings, Display), remembered on this computer. Nothing is removed: the hidden fields still fill in and still print. The Guides tab's <b>Heights from</b> row waits behind the same switch.<br><br><strong>20.93</strong> <b>Edit a piece where you see it.</b> Select one frame on a wall and its piece shows at the top of the Elevation side panel: width, height, location, title, artist and frame. Type a size and the frame changes on the wall; <b>Change frame</b> opens the frame library for it without leaving the wall. On a one-piece spec page the same panel leads Deck Studio's Page tab, and the page redraws as you change it. <b>All details in the Frame Dashboard</b> opens the rest, with a button there to come straight back.<br><br><strong>20.92</strong> <b>Edit a wall from the deck page.</b> In Deck Studio, double-click an empty part of the drawing on a breaker or install page (or click the small elevation on a spec page) and the wall opens full size right there: the view tabs and wall list step aside, and a bar under the wall says which wall and which page you are editing. Move frames, dimensions, anything; <b>Done</b> brings you back to the same page, redrawn with the change. A single click on the drawing still selects and draws as before.<br><br><strong>20.91</strong> <b>Bigger buttons and text.</b> Settings (the gear in the header) has a <b>Display</b> tab: Normal, Large or Larger makes the panels, buttons, tabs, dialogs and text bigger on this computer. The walls, deck pages and PDFs are not touched, so a bigger screen never changes a drawing. The header shrinks back just enough to fit a narrow window.<br><br><strong>20.90</strong> <b>Dimension numbers stay off the art.</b> When a spacing number is too big for its gap (a 2" gap in a stack), the dimension line now stays in the gap and only the number moves, on a thin leader, the way AutoCAD and Revit do it. The leader runs out through the gap and, when frames sit close on both sides, turns once in the space between them to reach open wall. Drag the number with its arrows and the leader follows; F mirrors it to the other side. Extension lines and leaders are now broken where they cross a frame, so a dimension pulled past a piece no longer strikes through it. The number's hover tip is shorter, so it no longer covers the number beside it. Reset dimension positions puts numbers back where the drawing places them.<br><br><strong>20.89</strong> <b>Layout Guides, tidied.</b> Showing or hiding every guide is a <b>Show</b> switch on the Layout Guides header, and <b>G</b> flips it; it was a bright bar reading My guides off. <b>Reset dimension positions</b> is a small reset icon on the Dimensions row, and says so when it has run. The This wall tick boxes (Baseboard, Hang height, Wall centre line) are no longer in capitals. Nothing in a saved project changes.<br><br><strong>20.88</strong> <b>Auto space is a tile.</b> It sits with the other Dimensions buttons at the same size instead of a long bar across the panel. A dashed edge marks it as a one-off action rather than a show/hide, and its caption reads Clear spacing once a wall has spacing.<br><br><strong>20.87</strong> <b>Type a gap, and a tape measure.</b> Double-click a spacing or edge-gap number on the wall and type the size you want: the frame on the far side moves to make it so, the way SketchUp and Revit let you type a distance instead of dragging until the number reads right. Grouped or selected frames move together. Inches, feet and inches (1'6"), fractions (3 1/2) and a typed unit (10cm) all work. New <b>Tape</b> tool (<b>T</b>, in the tool bar under Measure): click two points to read the distance across, up or down, and direct, without drawing a line; it snaps like Measure and never prints.<br><br><strong>20.86</strong> <b>Layout Guides, trimmed.</b> Lines and Free lines are one <b>Lines</b> button that shows or hides every line you drew (measurement lines and free lines, CL and level lines). <b>Auto space</b> is a labelled button under the Dimensions tiles, since it adds or clears spacing rather than showing it, and it says which it will do. <b>EQ</b> on spacing moved to Elevation settings (the gear), as a tick box under Dimensions. Grid and Centers are in a <b>Drafting aids</b> group that starts folded. One <b>My guides</b> switch hides every guide and brings back exactly the ones you had on; All on / off is gone, since it also lit the grid, centres and outlines. Nothing in a saved project changes.<br><br><strong>20.85</strong> <b>Sourced Object is its own product.</b> It used to draw and spec as Framed Art. Now it has a width, a height and a <b>Depth</b>, <b>Hardware (custom)</b>, and no frame, mat, glass, mount, backing or bleed; its spec reads Application, Hardware and Overall Dimensions (W x H x D). On a wall, and in every export, it is a dashed outline until a photo of the object is dropped on it. A <b>Sourcing</b> panel follows the studio's FSO tracker: Source (approved shops suggested), Purchasing link with an Open button, Lead time, Cost each (the same quote Production prices with), In stock (under 10, or fewer than the walls need, is flagged) and Alternatives. Preflight lists an object with no link or no cost, and the Production pack's Purchases sheet now uses the tracker's columns with the design half filled in. Also: nine em dashes written as HTML entities are gone from option text and tooltips.<br><br><strong>20.84</strong> <b>Sixteenths stay sixteenths, and Continue keeps your units.</b> Sizes were rounded to three decimals as they were stored, so a 13/16" rabbet became 0.813 the moment a frame was picked, and a 24-1/16" piece became 24.063 the next time anything on it was edited. They are kept exactly now, and a project with values the old rounding changed is put back when it opens. <b>Continue</b>, a restored version and undo now bring back the units the numbers were in: a centimetre project used to come back reading its sizes as inches. The Project Code example no longer runs out of its box.<br><br><strong>20.83</strong> <b>Leftover code cleared out.</b> 82 functions nothing in the app could reach any more are gone (about 800 lines): the old + LAYOUT and + SET buttons' chooser (options are made in Deck Studio), the toolbar fit and align menus, the dimension drag handles from before the current ones, and thin wrappers left by earlier redesigns. Nothing you can click changes. A new check fails the build if a function is left with no caller.<br><br><strong>20.82</strong> <b>Works with no signal, everywhere.</b> Elevation PNG export, the Oswald display type and the scale figure no longer download from the internet: they ship with the app and are kept on the device, so PNG export works on a site with no signal the first time. Prompts, tooltips and Preflight messages lose their long dashes. Tidy-up: a duplicate JSZip copy is gone, npm test runs the suite, and the README says what the app is.<br><br><strong>20.81</strong> <b>Project folders on your computer, filed like Dropbox.</b> <b>Set up my work folder</b> (once) finds or makes 00 ACTIVE PROJECTS in Documents or wherever you pick. <b>New project folder</b> takes the client and project folder names from Dropbox and optional levels (01-04, with ARTWORK and EGD folders if you want them) and builds the studio template, showing every folder as new or already there before Create. Existing folders are reused, even with slightly different names, and nothing is replaced. Pick an existing client or project folder to start from there. Farmhand <b>never writes into Dropbox</b> and refuses a folder that looks like it. New project also asks for the <b>Job code</b> (like BEYE-HILT-WAIL-2024, filled into the Project code so PDF names come out right). Choose a level to save into and the project is saved in its 06. FARMHAND, and deck PDFs go to its 01. PDF. Chrome and Edge on Mac and Windows; Safari downloads the folders as a zip.<br><br>
 <strong>20.80</strong> <b>18 new moodboard templates.</b> Templates > Moodboard has the studio's real moodboard layouts, measured from 144 pages across 27 projects: Bleed Mosaic (with or without artist captions), Inset Mosaic, Framed Row 3-Up and 4-Up, Featured Artists 4-Up, Even Grid 2x3, Free Collage + Notes, Gallery Wall, Hero + Stack, Reference Inset + Feature Artworks, Narrative Split, Style Wall, Palette Strip + Interiors, Keyword Overlay, Object Curation, Concept Columns and Material Bands. Each one uses the house heading, keyword line and image area, so pages made from different templates line up. The disclaimer on the older moodboard templates now reads "reference only" (it said "refernence").
 <strong>20.79</strong> Help's Video guides has <b>7. Preflight and Generate PDF</b>. Fixed while filming it: Preflight's <b>Page</b> button opened Deck Studio on the Project tab instead of the page; it now opens that page on the Pages tab. Preflight's spelling check no longer lists the starter deck's own filler text (a new project showed dozens of "possible misspellings" nobody wrote); text you have edited is still checked. The PDF carries its file name as its title, so the preview, Acrobat and Preview show <b>261119.Project.V1</b> instead of a random id.<br><br><strong>20.78</strong> In Help's <b>6. Deck Studio pages</b> video, the split screen now shows the Project tab's Include pages on the left and the Pages rail on the right: untick a page and its thumbnail leaves the deck.<br><br><strong>20.77</strong> Help's <b>6. Deck Studio pages</b> video is rebuilt and longer (about 80 seconds): the four Deck Studio buttons, adding a page with <b>+</b> and turning it into Keywords, a dark page, Group A/B/C, an elevation breaker, making your own template category, and a split screen of Include pages beside the page preview. Fixed while filming it: a spec page could show an old render (a default black frame and no artwork) after a piece was changed outside the Frame Dashboard, and Frame Recommendations could show old frames, until something rebuilt every preview; previews are now keyed on the piece itself. A new elevation breaker could say <b>Elevation capture failed</b> while the wall was only busy being drawn for another page; it now waits its turn. A page added with <b>+</b> takes the name of the template you apply (Keywords instead of New Page). The spec page panel says <b>Presentation layout (whole deck)</b>, and when one set differs from the deck (its own <b>One page</b>) it says so under the set.<br><br><strong>20.76</strong> Help's Video guides has <b>6. Deck Studio pages</b>: edit text on a page, drag a page in the rail, put a set on one page, and choose the presentation type and the pages it includes, in 30 seconds. Fixed while filming it: a page edited on the Pages tab (a retyped cover heading) still showed its old words in the Project tab's page preview until <b>Refresh preview</b>; the preview now redraws when you open the tab.<br><br><strong>20.75</strong> Help's Video guides has <b>5. The Elevation, start to finish</b> (about 2 minutes, in chapters): adding frames to a blank wall, spacing tips, every guide on the Guides tab, dragging the figure and dimensions clear of the art, a 7-piece salon hang, the Wall, Context and Glass tabs, and Elevation settings. Video 4 was re-recorded with a corrected caption.<br><br><strong>20.74</strong> <b>Spacing shows the gaps when you switch it on.</b> On the Elevation tab, Guides, <b>Spacing</b> on a wall with no gaps picked now dimensions every gap between neighbouring frames (the same as <b>Auto space</b> for that wall). It used to show nothing until a gap was picked with the letter chips on the Art tab; the chips still add or remove single gaps.<br><br><strong>20.73</strong> Help's Video guides has <b>4. Lay out the wall</b>: even gaps, hang height, centring, and the dimensions the install page prints, in 30 seconds. A gap is dimensioned by picking the next frame's letter on the Art tab, with <b>Spacing</b> on in Guides.<br><br><strong>20.72</strong> Help's Video guides has <b>3. Spec a piece</b>: on the Frame Dashboard, the overall size, a moulding from the frame library, the mat and the artwork, in 30 seconds.<br><br><strong>20.71</strong> <b>The footer updates as you type it.</b> In Deck Studio's <b>Project</b> tab, the page preview now shows the footer change the moment you type the Project Name, Project Code, Location or Version (it used to wait for <b>Refresh preview</b>). The footer reads: page number, PROJECT NAME – LOCATION | CODE.VERSION. Help's Video guides has a new one: <b>0. Start a new project</b>.<br><br><strong>20.70</strong> <b>Video guides in Help.</b> Help has a new <b>Video guides</b> section with short screen recordings: <b>1. Build the floor plan</b> (upload the plan, pin a placement, draw its wall line, pick a triptych) and <b>2. Add the client elevation</b> (add the sheet, crop what prints, scale it off a printed dimension, fit the art wall, measure the art). The Floor plan guide's Start here tab opens with the first one. They are recorded by Farmhand itself on a made-up hotel, so they can be re-made whenever the screens change.<br><br><strong>20.69</strong> <b>Build your own code style.</b> Categories tab, Item codes, <b>Build your own code…</b> (or Custom in the menu) opens the <b>code builder</b>: put a client's code together from parts, Category, Level (L1, 1 or 01), Plan fields you name yourself (Sector, Zone, Building, Wing...; up to four, each with its own letters such as S or Z), Fixed text and the Number (1, 01 or 001), with the separator you want between each. Drag a part by its grip to move it. A live preview and a table of plans, one column per plan field, show the first code on every plan. <b>Start from</b> has House, Category + number, Level, Level + Sector, Level + Zone and Building + Level. To turn Sector S16 into Zone Z16, rename the part and change its letters. A plan named Level 02 | Building A fills Building A by itself, and + Add code on a plan with no value asks once and keeps it. Item codes shows a column for each new field. The Floor plan guide's Code styles tab explains it, with examples from other kinds of projects.<br><br><strong>20.68</strong> <b>The floor plan says what to do first, and how codes are made.</b> The Items tab on a floor plan page now opens with <b>Set up this floor plan</b>: three steps that tick themselves off. <b>Plans</b> (one plan page per level, or per sector; <b>Plans…</b> opens the markup tool), <b>Code style</b> (<b>Codes…</b> goes to Item codes) and <b>Add and pin</b> (how many on this plan still need a pin, and <b>Show them</b>). It folds to one line once all three are done. Its <b>Guide</b> button opens the <b>Floor plan guide</b>, a small window that stays beside your work: Start here, Plans and sectors, Code styles (which to use for which kind of deck) and the Ford Hub L01 deck as a worked example; it is in Help too. Item codes on the Categories tab says what it does, says when to use the style you picked, and has <b>Which style?</b>. A plan named <b>Level 01 | Sector 10</b> now takes sector 10 the moment you name it (it used to wait until the project was opened again). <b>Size</b>, <b>Sketch</b> and the rate card line are off the floor plan: they are a PM's budget tool, and now appear only after <b>Budget sketch on the floor plan</b> in Production, Pricing (<b>Done budgeting</b> puts them away). The Categories tab's Quick set buttons read <b>Product types</b> and <b>Tiers</b>, so they fit.<br><br><strong>20.67</strong> <b>Fit the crop and the art wall with handles, and a clearer Client elevation panel.</b> The client sheet window no longer asks for one-shot clicks. <b>Crop the elevation</b> opens with a red box: drag it onto the elevation, drag its handles to trim, or drag on the sheet for a new box. In <b>Scale</b>, drag either end of the measure to fine-tune it. <b>The art wall</b> is now a green box at the wall's current size: drag it onto the wall in the drawing and drag its handles so the bottom edge sits on the floor, or type the width and height. A magnifier follows the handle you drag, and the arrow keys nudge (Shift for ten). On the Elevation tab, Wall tab, the Client elevation panel shows <b>Calibrated</b> or <b>Not calibrated</b> at the top and has one button, <b>Edit crop, scale &amp; wall</b>, which reopens the window with everything where you left it (a picture added on its own opens the same way). Page settings are grouped under <b>On the page</b>; the numbers and Place by hand are under <b>Advanced</b>. The red handles round the print area on the wall are gone (crop in the window instead); the wall-size handles stay. <b>Add a cropped image instead</b> is now a readable button.<br><br><strong>20.66</strong> <b>Crop the client drawing on the wall, give it a grey border, and drop a sheet straight in.</b> On the Elevation tab, Wall tab, a drawing that prints whole has <b>Crop the print area</b>: the whole sheet appears faded on the wall with the print area as a red box; drag an edge or corner to trim it (a long elevation trimmed down prints bigger, so its dimensions read), drag inside to slide to another part, then <b>Done cropping</b>. It is cut again from the full sheet, and the scale never changes. Or skip the button: the dashed box on the wall has <b>handles</b>; grab one, drag, and let go. The wall has handles too, on its right edge, top edge and top-right corner: drag to size the wall (quarter inches; the left end and the floor stay put). <b>Grey border</b> puts a thin light grey line round the drawing on the page, like the plan border (on by default; untick per wall, or <b>All walls</b>). Drag a sheet image from Finder onto the Client elevation panel to add it.<br><br><strong>20.65</strong> <b>Add the client's full sheet, pick the elevation on it, and calibrate: always.</b> On the Elevation tab, Wall tab, <b>+ Add client sheet</b> takes the whole elevation sheet as it came (a PNG or JPG of the PDF page) and opens it full screen in three steps: <b>Pick the elevation</b> (drag a box round it; the box is exactly what prints on the page), <b>Scale</b> (click both ends of a dimension printed on the drawing and type it, 11'-0" or 132"), and <b>The art wall</b> (click the floor at the wall's left and right ends, then the ceiling). Finish puts the drawing on the wall to scale, its floor on the wall's floor, and can set the wall to the drawing's size. The sheet is kept whole in the project; <b>Re-crop or recalibrate</b> reopens it, and other walls can <b>Use a sheet in this project</b> without adding it again. On the Elevations tab a dashed red box shows what <b>prints on the page</b>. <b>Calibration is required:</b> a client elevation added any way is marked <b>Not calibrated</b> (a red banner on the wall, Preflight lists it) and cannot be shown in the deck until it is. <b>Calibrate</b> now says on the wall what to click, draws the line it measured, and stops after two clicks.<br><br><strong>20.64</strong> <b>Frames printed as outlines show what's inside them again.</b> On a wall set to <b>Frames as outlines</b>, the install page printed empty black boxes with the client drawing showing through, while the Elevations tab showed the grey blocks lettered A, B, C. Each outline now has a white inside with the grey block and its letter when Wireframe is on, or the artwork once it's placed, the same as the Elevations tab. The frame itself is still a plain black outline with no shadow.<br><br><strong>20.63</strong> <b>The client elevation is cropped to the wall in the editor too, and the caption is plain Elevation again.</b> On a wall whose client elevation prints cropped to the wall, the Elevations tab now crops it at the wall the same way, so the editor shows what the page prints (the whole image still shows while you Place or Calibrate it). The caption under the drawing reads just <b>Elevation</b>; the source sheet is only added when you type one on the Wall tab.<br><br><strong>20.62</strong> <b>A wall page can print the client's whole drawing, with the art as outlines.</b> On the Elevation tab, Wall tab, once a client elevation is <b>Shown in deck</b>: choose <b>Print the whole drawing</b> to print everything you placed (the doors, returns and cabinets either side of the art wall) instead of cutting it off at the wall, so the install team sees the wall in its room and a wrong elevation is easy to spot. Beside it, <b>Frames as outlines</b> prints each piece as a plain black outline so the drawing reads through. The caption under the drawing now names the source sheet (Elevation \u00b7 AI4101-02), read off the drawing's name; type your own, or clear it to print just Elevation. <b>All walls</b> sets the drawing and the frame style on every wall at once.<br><br><strong>20.61</strong> <b>A border on a picture box now prints in the PDF.</b> A stroke set on an image box (a plan, a site photo) showed in Deck Studio but was left out of the exported PDF; it now prints in the same colour and weight.<br><br><strong>20.60</strong> <b>A thin grey border round the plan on floorplan pages.</b> A plan cropped to a section used to end in lines running off into space; a light 0.5 pt grey line round it now shows the crop is on purpose. It is on by default. To turn it off, open a floorplan page in Deck Studio, Plan tab: untick <b>Border round the plan</b> for that page, or use <b>All plans</b> to switch it on or off on every floorplan page at once.<br><br><strong>20.59</strong> <b>The red ELEVATION REQUIRED stamp no longer runs into the plan, and you can click it.</b> On a wall page, a note under the stamp that wraps to two lines now lifts the stamp up instead of growing down into the floor plan thumbnail. In Deck Studio, click the stamp for three choices: <b>Edit the note on this wall</b> (opens the wall in Elevations with the note ready to type), <b>Remove Elevation required</b>, or <b>Make it a movable note on this page</b>, which turns this page's stamp into two ordinary notes you can drag, nudge and retype (the wall's own stamp steps aside on that page).<br><br><strong>20.58</strong> <b>A client or brand logo uploaded as an SVG prints sharp at any zoom.</b> If the logo is one colour, the footer draws it as shapes, the same way it draws the Farmboy logo: in its own colour on light pages, white on dark ones. Logos exported from Illustrator work, rounded corners, circles and transforms included. An SVG with more than one colour, outlines (strokes), gradients, clipping masks or embedded pictures prints as a picture, as before. PNG and JPG logos still print as pictures; for the sharpest footer, upload a one-colour SVG.<br><br><strong>20.57</strong> <b>The Farmboy logo in the PDF is now vector.</b> It used to go in as a picture, which some PDF viewers drew with jagged edges at normal zoom (zoomed in it looked fine). The footer and cover logo are now drawn as shapes, so they stay sharp at any zoom, in any viewer and in print. A client or brand logo you add to the footer is now smoothly scaled to print size when it's added, instead of going in at full upload size, and its white version on dark pages keeps soft edges instead of a stair-stepped outline.<br><br><strong>20.56</strong> <b>Order workbook: one Excel file a PM can start the purchase order from.</b> Frame Dashboard, Export menu, <b>Order workbook (Excel)</b> (also on Production, Pricing). The first tab is a Farmboy-branded order sheet: our logo, the project and client, yellow cells for the PM (Salesforce opportunity, PO, status, dates), then every piece with its picture, item and image code, title, location, sizes, frame, mat, glass, paper, vendor, quantity and prices, with totals that stay live in Excel (shipping, installation and tax are yellow for the PM). The second tab is the Salesforce SF Import Template, its 11 columns at the top and nothing else, so it can be imported as it stands or saved as a CSV; the third is the Vendor codes list. The Salesforce CSV button still works and matches the tab line for line.<br><br><strong>20.55</strong> <b>Clicking a pin on a floor plan highlights it instead of opening its spec page.</b> In Deck Studio, a click on a pin lights it up along with its line in the legend, so a small nudge while moving a pin no longer jumps you to the spec page. The highlighted legend line gets a diamond grip on the left (drag it up or down the list) and up and down arrows on the right (move it one place per click). The pin number and the legend update together and stay highlighted as the code changes. Click the legend line itself to open the spec page. Click the picked pin again, click empty plan, or press Esc to let it go. Hover a legend line to see its pin. Pins in the exported PDF still link to their spec pages.<br><br><strong>20.54</strong> <b>The Coding cheat sheet opens as a popup.</b> The <b>Coding cheat sheet</b> button at the top of Help (or <b>Open as a popup</b> in its Reference section) opens the sheet in a small window that floats over your work and stays open: drag it by its title bar, pick a part from its tabs (naming supporting files, art types, public domain sources and rules, remixing, new asset codes, spec page fields), close it with the x or Esc. Supporting file names now say why the date is the drawing set's: a client's updated set shows at a glance which plan or elevation is current.
 <strong>20.53</strong> <b>The studio's Coding cheat sheet is in Help.</b> Help > Reference has a <b>Coding cheat sheet</b> section: how to name supporting files (PLAN, ELEV, REND, MOCK, FINISH, FRAME and REF codes), the art types and their image codes with Medium or Application, the approved public domain sources, the public domain and Creative Commons rules, which assets can be remixed and under what code, how a new asset is coded, and what each spec page row holds.
@@ -61644,7 +61679,46 @@ function setDimModeAll(mode) {
     if (typeof pushHistory === 'function') pushHistory();
     drawElevAll();
 }
+// ── TYPICAL GAPS GO UNLABELLED (21.01) ─────────────────────────────────────
+// A salon hang with every gap 3" printed 3" on every gap. The wall's Typical gap (20.28,
+// `typGapIn`, inches) already prints "Typical spacing between frames is 3" unless dimensioned
+// otherwise" on its page; with `typGapHide` the gaps that match it are not dimensioned at all,
+// the way install drawings say it once. A gap that differs keeps its number.
+const TYP_GAP_TOL_IN = 1 / 32;
+function _typGapSkips(gapInUnit) {
+    const ce = elevations[currentElevIndex];
+    if (!ce || !ce.typGapHide) return false;
+    const t = parseFloat(ce.typGapIn);
+    if (!(isFinite(t) && t > 0)) return false;
+    return Math.abs(gapInUnit * unitFactor(elevUnit, 'in') - t) <= TYP_GAP_TOL_IN;
+}
+function setTypGap(valueInUnit) {
+    const ce = elevations[currentElevIndex]; if (!ce) return;
+    const n = parseFloat(valueInUnit);
+    if (isFinite(n) && n > 0) ce.typGapIn = n * unitFactor(elevUnit, 'in'); else { delete ce.typGapIn; delete ce.typGapHide; }
+    if (typeof pushHistory === 'function') pushHistory();
+    drawElevAll();
+}
+function setTypGapHide(on) {
+    const ce = elevations[currentElevIndex]; if (!ce) return;
+    if (on && parseFloat(ce.typGapIn) > 0) ce.typGapHide = true; else delete ce.typGapHide;
+    if (typeof pushHistory === 'function') pushHistory();
+    drawElevAll();
+}
+function _syncTypGapRow() {
+    const inp = document.getElementById('typGapInput'), cb = document.getElementById('typGapHide');
+    const ce = elevations[currentElevIndex];
+    if (!inp || !cb) return;
+    const t = ce ? parseFloat(ce.typGapIn) : NaN;
+    const has = isFinite(t) && t > 0;
+    if (document.activeElement !== inp) inp.value = has ? String(_elevHeightInUnit(t)) : '';
+    inp.placeholder = elevUnit === 'in' ? '3' : (elevUnit === 'cm' ? '7.5' : '75');
+    const u = document.getElementById('typGapUnit'); if (u) u.textContent = elevUnit;
+    cb.disabled = !has; cb.checked = !!(has && ce.typGapHide);
+    const lab = cb.closest('label'); if (lab) lab.classList.toggle('is-off', !has);
+}
 function _syncDimModeRow() {
+    try { _syncTypGapRow(); } catch (e) {}
     const row = document.getElementById('dimModeRow'); if (!row) return;
     const ce = elevations[currentElevIndex];
     const all = (ce && ce.dimModeAll === 'dashed') ? 'dashed' : 'leader';
@@ -63842,14 +63916,14 @@ function drawElevTargetedSpacing() {
             if (drawnPairs.has(pairId)) return;
             drawnPairs.add(pairId);
             const leftF = f1.x < f2.x ? f1 : f2, rightF = f1.x < f2.x ? f2 : f1;
-            if (rightF.x >= leftF.x + leftF.w) {
+            if (rightF.x >= leftF.x + leftF.w && !_typGapSkips(rightF.x - (leftF.x + leftF.w))) {
                 const oTop = Math.max(leftF.y, rightF.y), oBot = Math.min(leftF.y + leftF.h, rightF.y + rightF.h);
                 const anchorY = oBot > oTop ? oTop + (oBot - oTop)/2 : (leftF.y + leftF.h/2 + rightF.y + rightF.h/2)/2;
                 jobs.push({ id: 'spacing-h-' + pairId, own: [leftF, rightF], type: 'h', lo: leftF.x + leftF.w, hi: rightF.x, base: anchorY,
                     band1: { lo: leftF.y, hi: leftF.y + leftF.h }, band2: { lo: rightF.y, hi: rightF.y + rightF.h }, label: _spacingLabel(rightF.x - (leftF.x + leftF.w)) });
             }
             const botF = f1.y < f2.y ? f1 : f2, topF = f1.y < f2.y ? f2 : f1;
-            if (topF.y >= botF.y + botF.h) {
+            if (topF.y >= botF.y + botF.h && !_typGapSkips(topF.y - (botF.y + botF.h))) {
                 const oLeft = Math.max(botF.x, topF.x), oRight = Math.min(botF.x + botF.w, topF.x + topF.w);
                 const anchorX = oRight > oLeft ? oLeft + (oRight - oLeft)/2 : (botF.x + botF.w/2 + topF.x + topF.w/2)/2;
                 jobs.push({ id: 'spacing-v-' + pairId, own: [botF, topF], type: 'v', lo: botF.y + botF.h, hi: topF.y, base: anchorX,

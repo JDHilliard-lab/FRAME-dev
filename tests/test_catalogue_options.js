@@ -484,11 +484,12 @@ const path = require('path');
     __check('PER PIECE lands on the one per-piece layout, not the legacy one', () => {
       // 'classic' predates the four SHOW ON PAGE ticks, so it drew a page whose ticks
       // mostly did nothing and whose title dropped the location.
-      const src = S.indexOf("mkMode('Per piece'");
+      // 21.01: the button is built from DS_DECK_MODES on the Project tab.
+      const src = S.indexOf("const DS_DECK_MODES = [");
       if (src < 0) throw new Error('the Per piece button moved');
-      const line = S.slice(src, src + 200);
-      if (line.indexOf("switchMode('frameSpecDetail')") < 0) throw new Error('Per piece does not switch to frameSpecDetail');
-      if (line.indexOf("switchMode('classic')") >= 0) throw new Error('the legacy literal is back');
+      const line = S.slice(src, S.indexOf('\\n', src));
+      if (line.indexOf("['perPiece', 'Per piece', 'frameSpecDetail']") < 0) throw new Error('Per piece does not switch to frameSpecDetail');
+      if (line.indexOf("'classic'") >= 0) throw new Error('the legacy literal is back');
     });
 
     // ── ONE BREAKER PER PLACEMENT, THEN THE OPTION SETS ──────────────────

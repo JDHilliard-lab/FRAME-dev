@@ -744,3 +744,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   gutter a dashed line needed. A wall-dashed number whose best dashed spot crosses a frame (cost >= 2A) defers to a
   leader; one set dashed on its own (`modeOwn`) goes dashed anyway. The selected number's `.dim-mode-pill` shows
   only where the choice changes something, lit on what is DRAWN (`bandOpt.callout`), not the stored mode.
+- **TYPICAL GAPS GO UNLABELLED (21.01, `typGapIn`, `typGapHide`, `_typGapSkips`, `setTypGap`, `setTypGapHide`).**
+  With `typGapHide`, spacing jobs whose gap matches the typical gap (within `TYP_GAP_TOL_IN`) are not built; the
+  page note (20.28) says it once. `typGapIn` joins the capture signature only while `typGapHide` is on.
+- **FRAME ROW ACTIONS ON HOVER (21.01, `.frame-col-act`).** The six action columns (and their headers) fade in on
+  row hover, focus or `.selection-highlight`, inside `@media (hover: hover)`; they keep their space. The show
+  switch and code are never tagged.
+

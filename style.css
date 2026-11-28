@@ -3892,7 +3892,7 @@ html[data-ui-size]:not(.phone) .ds-dock-slot,
 html[data-ui-size]:not(.phone) #dsTabProject,
 html[data-ui-size]:not(.phone) #dsTabTemplates,
 html[data-ui-size]:not(.phone) #dsTabStyles,
-html[data-ui-size]:not(.phone) #nextStep,
+html[data-ui-size]:not(.phone) body > #nextStep,
 html[data-ui-size]:not(.phone) .frame-toast-host,
 html[data-ui-size]:not(.phone) .frame-modal:not(.fm-over) > * { zoom: var(--ui-zoom, 1); }
 /* The header takes only the zoom the window has room for (_uiSizeFitNav). */
@@ -3974,3 +3974,51 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .dim-mode-pill button { height: 22px; padding: 0 9px; border: none; border-radius: var(--r-4); background: transparent; color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
 .dim-mode-pill button:hover { background: var(--bg-input); }
 .dim-mode-pill button.active { background: var(--ui-active); color: #fff; }
+/* 21.01: the breaker/install panel's Installation notes fold to one line; the deck's spec layout is one line. */
+.ig-notes-fold { margin: 10px 0 2px; border-top: 1px solid var(--border-color); padding-top: 8px; }
+.ig-notes-fold > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: var(--fs-65); font-weight: 600; color: var(--text-main); }
+.ig-notes-fold > summary::-webkit-details-marker { display: none; }
+.ig-notes-fold > summary::before { content: ''; width: 0; height: 0; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform 0.12s; }
+.ig-notes-fold[open] > summary::before { transform: rotate(90deg); }
+.ig-notes-n { padding: 1px 6px; border-radius: var(--r-4); background: var(--bg-input); color: var(--text-muted); font-size: var(--fs-55); font-weight: 600; }
+.ig-notes-body { padding-top: 4px; }
+.ds-deck-mode-line { display: flex; align-items: center; gap: 5px; font-size: var(--fs-65); color: var(--text-muted); margin-bottom: 8px; }
+.ds-deck-mode-line b { color: var(--text-main); }
+.ds-deck-mode-line .ig-ov-link { margin-left: auto; }
+.ds-flash { animation: dsFlash 1.2s ease-out; }
+@keyframes dsFlash { 0%, 40% { box-shadow: 0 0 0 2px var(--ui-active); border-radius: var(--r-4); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* 21.01: TICK BOXES IN DECK STUDIO'S PANEL READ AS SENTENCES. The global label rule (bold, capitals,
+ * one line with an ellipsis) is for field captions; on a tick box it clipped "Floor / ceiling (" and
+ * "Group dimensio" and shouted every option. */
+#dsTools label:has(> input[type="checkbox"]), #dsTools label:has(> input[type="radio"]),
+#specIncList label:has(> input[type="checkbox"]) {
+    text-transform: none; font-weight: 500; font-size: var(--fs-65); color: var(--text-main);
+    white-space: normal; overflow: visible; text-overflow: clip; letter-spacing: 0; line-height: 1.3;
+}
+/* 21.01: A FRAME ROW SHOWS ITS LETTER, CODE AND SWITCH; THE ACTIONS COME UP ON HOVER. Eight tiny
+ * icons on every row was the densest strip in the app ("everything is small and dense", Sally). They
+ * keep their space (no jump), show on the row under the pointer, the row being typed in, and the
+ * selected frame's row; on a touch screen, with no hover, they always show. */
+@media (hover: hover) {
+    #frame-controls .frame-col-act, .elev-col-header .frame-col-act { opacity: 0; transition: opacity 0.12s; }
+    #frame-controls .compact-frame-item:hover .frame-col-act,
+    #frame-controls .compact-frame-item:focus-within .frame-col-act,
+    #frame-controls .compact-frame-item.selection-highlight .frame-col-act,
+    .elev-frame-list:hover .elev-col-header .frame-col-act { opacity: 1; }
+}
+/* 21.01: THE NEXT STEP SITS IN THE HEADER, NOT OVER THE PAGE. Bottom-centre it covered the deck page's
+ * footer and the drawing. In the header it takes only its own width (never stretches: _uiSizeFitNav adds
+ * up the header's children), and a narrow window drops the extra buttons first. The phone keeps its own. */
+.next-step-host { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; margin-left: 14px; }
+.next-step-host .next-step { position: static; transform: none; box-shadow: none; max-width: 440px; min-width: 0; padding: 3px 3px 3px 10px; background: var(--bg-input); }
+.next-step-host .next-step button { height: 22px; }
+@media (max-width: 1280px) { .next-step-host .ns-all, .next-step-host .ns-tour { display: none; } }
+@media (max-width: 1080px) { .next-step-host { display: none; } }
+#typGapRow .lg-typ-in { width: 56px; flex: none; height: 24px; padding: 0 6px; font-size: var(--fs-65); margin: 0; }
+.lg-typ-unit { font-size: var(--fs-60); color: var(--text-muted); }
+.lg-typ-row label.lg-typ-hide { display: flex; align-items: center; gap: 6px; flex-basis: 100%; margin: 0; text-transform: none; font-weight: 500; font-size: var(--fs-65); color: var(--text-main); white-space: normal; cursor: pointer; }
+.lg-typ-row label.lg-typ-hide.is-off { opacity: 0.5; cursor: default; }
+/* 21.01: the right panel's Page / Templates / Layers tabs say their names under nothing but an icon. */
+.frame-tab.frame-tab-named { gap: 5px; padding: 0 8px; }
+.frame-tab-named svg { width: 16px; height: 16px; flex: none; }
+.frame-tab-named .ftab-cap { font-size: var(--fs-60); font-weight: 600; white-space: nowrap; }

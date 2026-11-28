@@ -46,7 +46,7 @@ const path = require('path');
     });
     __check('the tabs say their key, and the shortcuts list has it', () => {
       Object.keys(NAV_STEP_TIPS).forEach((k, i) => { if (NAV_STEP_TIPS[k].indexOf('(Alt+' + (i + 1) + ')') < 0) throw new Error(k + ' tooltip: ' + NAV_STEP_TIPS[k]); });
-      if (document.getElementById('shortcutsModal').textContent.indexOf('Deck / Frame Dashboard / Elevation') < 0) throw new Error('not in the shortcuts list');
+      if (document.getElementById('shortcutsModal').textContent.indexOf('Deck / Items / Walls') < 0) throw new Error('not in the shortcuts list');
     });
     __check('no dividers between the tabs: one switcher', () => {
       renderNavTabs();

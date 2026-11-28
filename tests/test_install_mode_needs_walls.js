@@ -58,7 +58,8 @@ const path = require('path');
       _dsRenderTools();
     };
     const __specPages = () => _dsPages.filter(d => d && d.kind === 'spec').length;
-    const __installBtn = () => Array.from(document.querySelectorAll('#dsToolsPageBody button'))
+    // 21.01: the deck's spec layout moved from the page panel to the Project tab.
+    const __installBtn = () => ((document.getElementById('dsPresetBar') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dsPresetBar' })), _dsRenderPresetBar()), Array.from(document.querySelectorAll('#dsPresetBar button')))
       .find(b => (b.textContent || '').trim() === 'Install guide');
     const __modalShown = () => (document.getElementById('infoModal') || {}).style &&
       document.getElementById('infoModal').style.display === 'flex';
@@ -160,9 +161,10 @@ const path = require('path');
     });
 
     __check('the guard sits in switchMode, so every route into install mode passes it', () => {
-      const i = S.indexOf('const switchMode = (tpl) =>');
+      // 21.01: one top-level function, reached from the Project tab.
+      const i = S.indexOf('function _dsSwitchDeckMode(tpl) {');
       if (i < 0) throw new Error('switchMode is gone');
-      const body = S.slice(i, S.indexOf('const mkMode =', i));
+      const body = S.slice(i, S.indexOf('function _dsDeckModeNow', i));
       if (body.indexOf('_elevHasPlacedFrames()') < 0) throw new Error('switchMode does not check for a usable wall');
       if (body.indexOf('_dsRestoreSel') < 0) throw new Error('switchMode does not restore the selection');
       // The check must be keyed on the MODE, not on the literal 'installGuide'

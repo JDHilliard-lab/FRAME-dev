@@ -148,7 +148,7 @@ const fs = require('fs');
       // "2Elevation1". The names and their order are what this check is about.
       const labels = Array.prototype.map.call(tabs, t => (t.querySelector('.nav-label') || t).textContent.trim());
       // 18.57: Deck is step 1 (a project starts on the floorplan Items list).
-      if (labels.join('|') !== 'Deck|Frame Dashboard|Elevation') throw new Error('unexpected tabs: ' + labels.join('|'));
+      if (labels.join('|') !== 'Deck|Items|Walls') throw new Error('unexpected tabs: ' + labels.join('|'));
       // DOM-based, not a source-string search: comments explaining where the
       // button used to live are fine, a real control is not.
       const nav = document.querySelector('.app-top-nav');
@@ -163,8 +163,8 @@ const fs = require('fs');
         const a = document.querySelector('#nav-tabs-fixed .nav-tab.active');
         return a ? (a.querySelector('.nav-label') || a).textContent.trim() : null;
       };
-      switchView('dashboard'); if (activeLabel() !== 'Frame Dashboard') throw new Error('dashboard: ' + activeLabel());
-      switchView('elevation', 0); if (activeLabel() !== 'Elevation') throw new Error('elevation: ' + activeLabel());
+      switchView('dashboard'); if (activeLabel() !== 'Items') throw new Error('dashboard: ' + activeLabel());
+      switchView('elevation', 0); if (activeLabel() !== 'Walls') throw new Error('elevation: ' + activeLabel());
       switchView('deck'); if (activeLabel() !== 'Deck') throw new Error('deck: ' + activeLabel());
     });
 

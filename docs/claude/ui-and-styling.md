@@ -379,3 +379,8 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   .webm/.mp4 requests. These WebM files have no seek index, so don't grab frames by seeking (peek.js is flaky past the
   first seconds). Re-record when a clip's screens change; a missing control stops it with `not found:`. Test
   `tests/test_help_videos.js`.
+- **THE NEXT STEP IS IN THE HEADER (21.01, `#nextStepHost`).** `_syncNextStep` appends to it (body on the phone).
+  It never stretches (`_uiSizeFitNav` sums the header's children); narrow windows drop All steps / Tour, then it.
+  The UI-size zoom rule targets `body > #nextStep` only, or the header bar would be zoomed twice.
+- **VIEW TAB NAMES (21.01): Deck / Items / Walls.** Tooltips keep "the Frame Dashboard" / "the Elevation view".
+
