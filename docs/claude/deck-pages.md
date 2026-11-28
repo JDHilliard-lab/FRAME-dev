@@ -147,13 +147,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_dsJumpToElevation` (records the return trip). Presentation layout sits above Page
   appearance: appearance is BUILT first (branches return early) and moved by
   `_dsMoveAppearanceAfter`, never rebuilt.
-- **A BREAKER'S LAYOUT IS A GALLERY (20.97, `IG_BREAKER_LAYOUTS`, `_igLayoutGalleryInto`, `_igLayoutSketch`).**
-  Breaker mode only; install pages keep `#igLayoutSel`. A card is a RECIPE over existing fields (variant, legend,
-  notes, noteSide), written through the panel's `commit`, so scope and per-page overrides work unchanged. The
-  sketch is drawn from the renderer's rules: change where the renderer puts something, change the sketch.
-  `notes` (breaker slot `breakerNotes`, default on) turns the note box off for a layout without touching the
-  deck's tick list; the drawer gates all three `_installNoteBoxH` calls on `_igNotesOn`. A notes layout on a
-  deck with nothing ticked ticks `aff` + `verify` and toasts.
+- **A BREAKER'S LAYOUTS ARE AN OVERVIEW, NOT BUTTONS (21.00, `IG_BREAKER_LAYOUTS`, `_igLayoutOverview`, `_igLayoutSketch`).**
+  20.97 put eight picture buttons in the panel; Jordan: "an overview of what you could do, not actual buttons ...
+  adds to the clutter". The panel keeps the Layout dropdown; `#igLayoutsLink` opens a read-only sheet (sketch, the
+  controls that make it, the current one marked). Do not make the cards clickable or move them back into the panel.
+  The sketch follows the renderer's rules: change where the renderer puts something, change the sketch.
   **A PANEL CHANGE BUILDS THE PAGE (`_igPanelRedraw`), never `_dsPriorityRerender` beside `_dsRenderCenter`:**
   the thumbnail job raises `_igNoCapture` for its whole run, so the centre's render lost its capture and sat
   on "Updating this elevation drawing...".
@@ -508,6 +506,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   end it silently. The big drawing on a breaker / install page is a rect with `big` + `noLink` (all three
   drawing branches of `_drawInstallGuidePage`): DOUBLE-click only, mousedown passes through (drawing tools and
   deselect), and `_linkSpecPlanRects` skips it so the PDF gains no link. Small thumbnails keep one click.
+- **NO FLASH WHILE A PAGE UPDATES (21.00, `_dsCenterPrevPic`).** A redraw of the SAME page (`data-ds-key`) carries
+  its current picture over as the placeholder, and an incomplete render (capture pending) is not swapped in while a
+  page build is queued (`_dsPreviewQueued` / `_dsPreviewTimer` / `_elevPrimeActive`); the build swaps the real one in.
 - **THE CENTRE PAGE RE-FITS TO ITS SPACE, NOT ONLY THE WINDOW (20.98, `_dsCenterRefit`, `_dsCenterFitW`).**
   `_dsRenderCenter` falls back to 760px when `#dsCenter` measures nothing, so a render while the deck is hidden
   drew a small page that stayed (Done from focus mode). A ResizeObserver on `#dsCenter` and a check after

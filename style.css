@@ -3948,12 +3948,21 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 /* 20.96: Settings tabs are icons; the name is the tooltip and aria-label. */
 #appSettingsTabs .settings-ico-tab { width: 44px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 #appSettingsTabs .settings-ico-tab .svg-icon { width: 20px; height: 20px; stroke-width: 1.7; }
-/* 20.97: a breaker page's layouts as pictures. The sketch is paper (white in both themes). */
-.ig-layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 6px; }
-.ig-layout { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 4px 5px; border: 1px solid var(--border-color); border-radius: var(--r-6); background: var(--bg-input); color: var(--text-main); cursor: pointer; font-size: var(--fs-60); font-weight: 600; text-align: center; }
+/* 20.97 / 21.00: a breaker page's layouts, as a read-only overview sheet. Sketches are paper (white in both themes). */
+.ig-ov-link { margin-left: auto; padding: 0; border: none; background: none; color: var(--ui-active); font-size: var(--fs-60); font-weight: 600; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.ig-ov-link:hover { text-decoration: underline; }
+.ig-ov-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--r-8); box-shadow: 0 15px 35px rgba(0,0,0,0.4); width: 880px; max-width: 94vw; max-height: 90vh; overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.ig-ov-head h3 { margin: 0 0 4px; font-size: var(--fs-105); color: var(--text-strong); }
+.ig-ov-head p { margin: 0; font-size: var(--fs-70); color: var(--text-muted); }
+.ig-ov-foot { display: flex; justify-content: flex-end; }
+.ig-ov-foot .action-btn { width: auto; height: 32px; padding: 0 18px; }
+.ig-layouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.ig-layout { margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid var(--border-color); border-radius: var(--r-6); background: var(--bg-input); }
 .ig-layout svg { display: block; width: 100%; height: auto; aspect-ratio: 936 / 540; border-radius: var(--r-2); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
-.ig-layout:hover { border-color: var(--text-muted); color: var(--text-strong); }
-.ig-layout.active { border-color: var(--ui-active); box-shadow: 0 0 0 1px var(--ui-active); color: var(--text-strong); }
+.ig-layout figcaption { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-60); color: var(--text-muted); line-height: 1.35; }
+.ig-layout figcaption b { color: var(--text-strong); font-size: var(--fs-70); }
+.ig-layout.active { border-color: var(--ui-active); box-shadow: 0 0 0 1px var(--ui-active); }
+.ig-now { margin-left: 4px; padding: 1px 5px; border-radius: var(--r-4); background: var(--ui-active); color: #fff; font-size: var(--fs-55); font-weight: 600; }
 /* 20.99: Leader / Dashed, for the wall (Guides > Dimensions) and for one selected number. */
 .lg-mode-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; flex-wrap: wrap; }
 .lg-mode-row .frame-tabs { flex: 1; min-width: 140px; }

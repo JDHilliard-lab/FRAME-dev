@@ -51,6 +51,17 @@ const path = require('path');
       if (was && (_dsCenterRefit() || renders)) throw new Error('redrew while typing');
       ed.blur();
     });
+    __check('21.00 NO FLASH: a redraw of the same page holds its picture until the new render is ready', () => {
+      const S = window.__src;
+      const i = S.indexOf('function _dsRenderCenter() {');
+      const body = S.slice(i, S.indexOf('function _dsRenderCenterFloorplan', i));
+      const clear = body.indexOf("c.innerHTML = '';");
+      const grab = body.indexOf('_dsCenterPrevPic = ');
+      if (grab < 0 || grab > clear) throw new Error('the picture on screen is not kept before the centre is cleared');
+      if (body.indexOf("page.setAttribute('data-ds-key', _pk)") < 0) throw new Error('pages are not tagged with their key, so the same page cannot be recognised');
+      if (body.indexOf('_dsCenterPrevPic.key === _pk') < 0) throw new Error('the kept picture is not used as the placeholder');
+      if (body.indexOf('if (!_done && specBase.firstChild && (_dsPreviewQueued || _dsPreviewTimer || _elevPrimeActive))') < 0) throw new Error('an incomplete render can still replace the picture while a build is queued');
+    });
     __check('the centre is watched, and Done checks once the deck is back', () => {
       const S = window.__src;
       if (S.indexOf('new ResizeObserver(') < 0 || S.indexOf('_dsCenterRefit()') < 0) throw new Error('no watcher on the centre');
