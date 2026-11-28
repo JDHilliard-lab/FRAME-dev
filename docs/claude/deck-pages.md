@@ -154,6 +154,15 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (`pageOnlyNow`), it has no row of its own. Installation notes are a `<details>` (`#igNotesFold`, `_igNotesOpen`).
   Tick-box labels in `#dsTools` are sentence case via a scoped `label:has(> input)` rule: the global `label` rule is
   for field captions.
+- **THE PROJECT TAB'S RIGHT COLUMN IS A WORKBENCH, NOT A PAGE PREVIEW (21.02, `_wbBuildInto`, `WB_KINDS`, `WB_SETTINGS`,
+  `_wbStyleInto`, `_wbNumberSettings`, `_wbTagsInto`).** Style at a glance (type slots as they print) above one tab per
+  AUTOMATED page kind (spec, group, breaker, install, floorplan, frames); hand-made pages are not on it. Old names kept
+  (`_dsRenderCoverPreview`, `_dsPreviewSections`, `#dsProjCoverPrev`) because Type defaults, the footer and the font hook
+  call them. A tag's number IS a `WB_SETTINGS` key; numbers 1 to 5 are badged on the left by `_wbNumberSettings`, re-run
+  at the end of every left-column builder (`_dsRenderPresetBar`, `_dsTypeDefaultsInto`, `_dsDeckFooterInto`) or a redraw
+  drops them. Spec/group draw `_specTplDemoDesc(_wbTplFor(group))`; install/breaker never capture here (rail thumbnail,
+  else `_igLayoutSketch`). An unticked kind stays, dimmed (`excluded`). Tag positions are page fractions: move a tag when
+  the renderer moves what it points at.
 - **A BREAKER'S LAYOUTS ARE AN OVERVIEW, NOT BUTTONS (21.00, `IG_BREAKER_LAYOUTS`, `_igLayoutOverview`, `_igLayoutSketch`).**
   20.97 put eight picture buttons in the panel; Jordan: "an overview of what you could do, not actual buttons ...
   adds to the clutter". The panel keeps the Layout dropdown; `#igLayoutsLink` opens a read-only sheet (sketch, the

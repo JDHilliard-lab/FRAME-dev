@@ -111,17 +111,13 @@ const path = require('path');
     if (css.indexOf('.frame-tabs.fit') < 0) throw new Error('.frame-tabs.fit went missing');
   });
 
-  check('an ELEMENT page stops at the HTML mock and is never overwritten by the canvas', () => {
-    // The canvas shim lacks Druk's metrics and overlaps large display type, which
-    // is a known open item. The cover preview always avoided it for element pages;
-    // generalising to every section had to keep that, or Cover / Narrative /
-    // Strategy / Good Art all regress into the worse renderer.
+  // 21.02: the Project tab's preview became the workbench (automated pages only), so the
+  // element-page branch (cover, narrative ...) left it; those pages are shown on the Pages tab.
+  check('the workbench draws automated pages only, never a hand-made element page', () => {
     const body = bodyOf('async function _dsRenderCoverPreview()', 'function _dsOpenTemplateEditor');
-    const guard = body.indexOf('if (hasEls)');
-    const canvas = body.indexOf('renderDeckPageCanvas');
-    if (guard < 0) throw new Error('the element-page early return is gone');
-    if (canvas < 0) throw new Error('the canvas fallback is gone');
-    if (!(guard < canvas)) throw new Error('the early return no longer precedes the canvas render');
+    if (body.indexOf('renderDeckPageCanvas') < 0) throw new Error('the canvas render is gone');
+    const kinds = bodyOf('const WB_KINDS = [', 'function _dsPreviewSections');
+    ["key: 'cover'", "key: 'narrative'", "key: 'contacts'"].forEach(k => { if (kinds.indexOf(k) >= 0) throw new Error('a hand-made page is on the bench: ' + k); });
   });
 
   check('a tab clicked mid-render cannot be painted over by the previous one', () => {
@@ -137,15 +133,8 @@ const path = require('path');
     }
   });
 
-  check('element-page previews borrow _dsAddFooter rather than drawing their own', () => {
-    // The footer is part of the page. Canvas pages already carry it from
-    // _drawPdfFooter through the same doc the real PDF uses; the HTML mock has none,
-    // and a second footer builder here would be a third geometry to keep in step.
-    const body = bodyOf('async function _dsRenderCoverPreview()', 'function _dsOpenTemplateEditor');
-    // 19.06: through the rail's own builder, which borrows _dsAddFooter itself.
-    if (body.indexOf('_dsElementPageThumbHTML(') < 0) throw new Error('the element page is not drawn by the shared builder');
+  check('the rail element-page builder still borrows _dsAddFooter', () => {
     if (bodyOf('function _dsElementPageThumbHTML(', 'const _dsThumbLast').indexOf('_dsAddFooter(') < 0) throw new Error('no footer on the element-page branch');
-    if (src.indexOf('function _dsAddFooter') < 0) throw new Error('_dsAddFooter itself is gone');
   });
 
   check('type defaults moved to the Project tab and the Aa toolbar button is gone', () => {
@@ -419,66 +408,50 @@ const path = require('path');
       }
     });
 
-    __check('preview tabs are one per INCLUDED section, in deck order', () => {
+    __check('the workbench has one tab per AUTOMATED page kind, in a fixed order', () => {
       const bar = document.createElement('div'); bar.id = 'dsProjPrevTabs'; document.body.appendChild(bar);
       const holder = document.createElement('div'); holder.id = 'dsProjCoverPrev'; document.body.appendChild(holder);
       const capEl = document.createElement('div'); capEl.id = 'dsProjPrevCap'; document.body.appendChild(capEl);
       _dsRenderCoverPreview = () => {};   // the strip is what is under test, not the render
       DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
-      const secs = _dsPreviewSections();
-      const keys = secs.map(x => x.key);
-      if (keys.indexOf('cover') !== 0) throw new Error('cover is not the first tab, got ' + keys.join(','));
-      if (keys.indexOf('contacts') !== keys.length - 1) throw new Error('Thank You is not last, got ' + keys.join(','));
-      secs.forEach(x => { if (!x.desc) throw new Error(x.key + ' has a tab but no page behind it'); });
+      const keys = _dsPreviewSections().map(x => x.key).join();
+      if (keys !== 'spec,group,breaker,install,floorplanKey,frameRec') throw new Error('tabs: ' + keys);
     });
 
-    __check('a match-based tab follows the LIVE page list; a demo-based one does not', () => {
-      // With the Spec demo in place there is no ordinary setup left where an included
-      // section builds no page — every other section emits unconditionally — so the
-      // rule is pinned against the resolver itself. Both halves matter: a tab for a
-      // page the deck never built previews nothing, and a demo tab that vanished with
-      // an empty dashboard is the gap this whole change closed.
+    __check('a real-page tab follows the LIVE page list; a demo tab does not', () => {
       DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
       const real = _deckPageList;
       try {
-        const only = real().filter(d => d.kind === 'fixed' && d.fixed === 'cover');
-        _deckPageList = () => only;
-        const keys = _dsPreviewSections().map(x => x.key);
-        if (keys.indexOf('cover') < 0) throw new Error('the one page that IS in the list lost its tab');
-        if (keys.indexOf('narrative') >= 0) throw new Error('a tab appeared for a page the deck never built');
-        if (keys.indexOf('slogan') >= 0) throw new Error('a tab appeared for a page the deck never built');
-        if (keys.indexOf('spec') < 0) throw new Error('the demo tab followed the page list — it must not');
+        const fp = real().filter(d => d.kind === 'floorplan');
+        _deckPageList = () => fp;
+        const secs = _dsPreviewSections();
+        const by = k => secs.filter(x => x.key === k)[0];
+        if (fp.length && !by('floorplanKey').desc) throw new Error('the floorplan in the list has no page behind its tab');
+        if (by('frameRec').desc || by('frameRec').real.length) throw new Error('a page the deck never built is drawn');
+        if (!by('spec').desc || !by('spec').demo) throw new Error('the demo followed the page list; it must not');
       } finally { _deckPageList = real; }
     });
 
-    __check('unchecking a page removes its tab', () => {
+    __check('unticking a page dims its tab and says why, rather than hiding what it would be', () => {
       DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
-      if (_dsPreviewSections().map(x => x.key).indexOf('slogan') < 0) throw new Error('setup: no Good Art tab to remove');
-      __box('slogan').checked = false;
-      if (_dsPreviewSections().map(x => x.key).indexOf('slogan') >= 0) throw new Error('tab survived its page being excluded');
-    });
-
-    __check('switching off the ACTIVE tab moves the selection instead of stranding it', () => {
-      DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
-      _dsPreviewTab = 'narrative';
+      __box('spec').checked = false;
+      const sp = _dsPreviewSections().filter(x => x.key === 'spec')[0];
+      if (!sp.excluded || sp.real.length) throw new Error('Spec still counted as in the deck');
       _dsRenderPreviewTabs();
-      if (_dsPreviewTab !== 'narrative') throw new Error('setup: narrative tab not selectable');
-      __box('narrative').checked = false;
-      _dsRenderPreviewTabs();
-      if (_dsPreviewTab === 'narrative') throw new Error('still pointing at a page the deck no longer contains');
-      const keys = _dsPreviewSections().map(x => x.key);
-      if (keys.indexOf(_dsPreviewTab) < 0) throw new Error('selection landed on a section with no tab: ' + _dsPreviewTab);
+      const t = Array.prototype.find.call(document.querySelectorAll('#dsProjPrevTabs .frame-tab'), b => b.textContent === 'Spec page');
+      if (!t || !t.classList.contains('wb-off')) throw new Error('the Spec tab is not dimmed');
+      __box('spec').checked = true;
     });
 
     __check('the strip paints the active tab with .active and exactly one of them', () => {
       DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
-      _dsSelectPreviewTab('strategy');
+      _dsSelectPreviewTab('group');
       const bar = document.getElementById('dsProjPrevTabs');
       const all = Array.prototype.slice.call(bar.querySelectorAll('.frame-tab'));
       if (!all.length) throw new Error('no tabs rendered');
       const on = all.filter(b => b.classList.contains('active'));
       if (on.length !== 1) throw new Error(on.length + ' tabs marked active');
-      if (on[0].textContent !== 'Strategy') throw new Error('wrong tab lit: ' + on[0].textContent);
+      if (on[0].textContent !== 'Group A/B/C') throw new Error('wrong tab lit: ' + on[0].textContent);
     });
 
     __check('the Spec tab is there with NOTHING on the dashboard — which is when type gets set', () => {
@@ -500,21 +473,16 @@ const path = require('path');
       if (!d.title) throw new Error('no title, so the title font has nothing to show');
     });
 
-    __check('the demo follows the deck spec template, so the preview matches the chosen layout', () => {
+    __check('each sample follows the deck layout when the deck is on that kind', () => {
+      const tpl = (k) => _dsPreviewSections().filter(x => x.key === k)[0].desc._specTpl;
       editorialContent.specTemplate = 'setRow';
-      let d = _dsPreviewSections().filter(x => x.key === 'spec')[0].desc;
-      if (d._specTpl !== 'setRow') throw new Error('demo ignored the deck template, got ' + d._specTpl);
+      if (tpl('group') !== 'setRow') throw new Error('group sample ignored the deck template, got ' + tpl('group'));
+      if (SPEC_TEMPLATES[tpl('spec')].group) throw new Error('the per-piece sample drew a group layout');
       // artSpecDetail, not frameRight: since 18.34 frameRight is renamed on load.
       editorialContent.specTemplate = 'artSpecDetail';
-      d = _dsPreviewSections().filter(x => x.key === 'spec')[0].desc;
-      if (d._specTpl !== 'artSpecDetail') throw new Error('demo did not follow a template change');
+      if (tpl('spec') !== 'artSpecDetail') throw new Error('spec sample did not follow a template change');
     });
 
-    __check('unticking Spec Pages still removes the tab, demo or not', () => {
-      __box('spec').checked = false;
-      if (_dsPreviewSections().some(x => x.key === 'spec')) throw new Error('the demo tab ignored its own checkbox');
-      __box('spec').checked = true;
-    });
 
     __check('the docked style list still lists and applies every named style', () => {
       const wrap = _dsDockedStylesSection(3, '_dsTestDocked');

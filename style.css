@@ -4022,3 +4022,35 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .frame-tab.frame-tab-named { gap: 5px; padding: 0 8px; }
 .frame-tab-named svg { width: 16px; height: 16px; flex: none; }
 .frame-tab-named .ftab-cap { font-size: var(--fs-60); font-weight: 600; white-space: nowrap; }
+
+/* 21.02: the Project tab workbench (_wbBuildInto). Numbers tie a page's tags to its settings. */
+.wb-head h3 { margin: 0 0 2px; font-size: var(--fs-95); font-weight: 700; color: var(--text-main); }
+.wb-head p { margin: 0 0 12px; font-size: var(--fs-65); color: var(--text-muted); line-height: 1.4; max-width: 640px; }
+.wb-sec { padding: 12px; border: 1px solid var(--border-color); border-radius: var(--r-8); background: var(--bg-input); margin-bottom: 12px; }
+.wb-cap { font-size: var(--fs-60); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.wb-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ui-active); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; margin-right: 6px; vertical-align: middle; line-height: 1; }
+.wb-type { display: grid; grid-template-columns: 1fr; gap: 2px; background: #fff; border-radius: var(--r-6); padding: 6px 12px; }
+.wb-type-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 30px; border-bottom: 1px solid #eee; }
+.wb-type-row:last-child { border-bottom: none; }
+.wb-type-lbl { display: flex; align-items: center; font-size: var(--fs-60); font-weight: 600; color: #555; }
+.wb-type-smp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; padding: 3px 0; }
+.wb-type-meta { font-size: var(--fs-60); color: #888; white-space: nowrap; }
+.wb-what { font-size: var(--fs-65); color: var(--text-muted); line-height: 1.45; margin-bottom: 8px; }
+.wb-what b { color: var(--text-main); font-weight: 600; }
+.frame-tab.wb-off { opacity: 0.55; }
+.wb-stage { position: relative; }
+.wb-tags { position: absolute; inset: 0; pointer-events: none; }
+.wb-tag { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ui-active); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; line-height: 1; transition: transform 0.12s; }
+.wb-tag:hover, .wb-tag.lit { transform: translate(-50%, -50%) scale(1.25); }
+.wb-shapes { margin-top: 12px; }
+.wb-shape { display: flex; align-items: flex-start; gap: 4px; padding: 6px 8px; border-radius: var(--r-6); font-size: var(--fs-65); line-height: 1.4; }
+.wb-shape.lit { background: var(--bg-panel); outline: 1px solid var(--ui-active); }
+.wb-shape .wb-num { margin-top: 1px; }
+.wb-shape-tx { flex: 1 1 auto; min-width: 0; color: var(--text-muted); }
+.wb-shape-tx b { color: var(--text-main); font-weight: 600; margin-right: 6px; }
+.wb-go { width: auto; height: 22px; padding: 0 10px; font-size: var(--fs-60); flex: none; }
+.wb-sketch { position: absolute; inset: 0; }
+.wb-sketch svg { width: 100%; height: 100%; display: block; }
+.wb-sketch span { position: absolute; right: 10px; bottom: 8px; font-size: var(--fs-60); color: #888; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: var(--r-4); }
+/* 21.02: the 3 and 5 badges take room; the units summary gives it back (it ellipsizes) rather than wrapping Frame effects. */
+.proj-settings-row #projUnitsHost { flex-basis: 80px; }
