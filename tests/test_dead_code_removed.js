@@ -51,7 +51,8 @@ check('what the removed block was hosting is still here: the shared brand-font g
 
 check('the demo the Type defaults panel renders survives', () => {
   if (APP.indexOf('function _specTplDemoDesc(') < 0) throw new Error('_specTplDemoDesc is gone');
-  if (APP.indexOf("demo: () => _specTplDemoDesc(") < 0) throw new Error('the Type defaults Spec demo no longer uses it');
+  // 21.03: the workbench fills the card demo through _wbSampleDesc, which still builds on it.
+  if (APP.indexOf("demo: () => _wbSampleDesc(") < 0 || APP.indexOf("const d = _specTplDemoDesc(tplKey);") < 0) throw new Error('the Type defaults Spec demo no longer uses it');
 });
 
 check('the layout editor modal stays: it is not the fixed-page editor', () => {

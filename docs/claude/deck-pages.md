@@ -160,9 +160,19 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (`_dsRenderCoverPreview`, `_dsPreviewSections`, `#dsProjCoverPrev`) because Type defaults, the footer and the font hook
   call them. A tag's number IS a `WB_SETTINGS` key; numbers 1 to 5 are badged on the left by `_wbNumberSettings`, re-run
   at the end of every left-column builder (`_dsRenderPresetBar`, `_dsTypeDefaultsInto`, `_dsDeckFooterInto`) or a redraw
-  drops them. Spec/group draw `_specTplDemoDesc(_wbTplFor(group))`; install/breaker never capture here (rail thumbnail,
-  else `_igLayoutSketch`). An unticked kind stays, dimmed (`excluded`). Tag positions are page fractions: move a tag when
-  the renderer moves what it points at.
+  drops them. An unticked kind stays, dimmed (`excluded`); a kind the deck has none of is dimmed too (`_wbInDeck`).
+  **EVERY TAB DRAWS THE SAMPLE PROJECT, NEVER THE DECK'S PAGE (21.03, `_wbRenderSample`).** One salon (ART.001 A-E,
+  `SPEC_TPL_DEMO_SALON`) in real library mouldings (`WB_SAMPLE_FRAMES`, paths checked on disk by
+  `test_workbench_sample`), painted art (`_wbArtUrl`), on a drawn plan (`_wbPlanCanvas`, pins `WB_SAMPLE_PINS`). It brings
+  its own wall and plan and never reads or writes the project. Spec/group go through the REAL drawers with `ctx.sample`
+  (only a `_tplSwatch` descriptor can carry one): the real wall thumbnail, plan crop and moulding photos where a card
+  draws grey boxes. **Trap: `_manual` sends every page to the SET drawer**, so the per-piece sample pins its layout with
+  `_tplFixed` (`_wbSampleDesc`). Floorplan and frames hand sample data to their real drawers (`_drawFrameRecPage` takes
+  `pageArg.cfg`, which is how the frames tab steps 1 to 4 columns without writing the deck's). Breaker/install are
+  composed (`_wbDrawWallPage`) from the real title, footer, `renderElevationToCanvas` and `_drawPlanCropMarks`: change
+  what a real breaker prints, change the sample. Tags sit on what the drawing reported (`S.mark(name, x, y, w, h)`,
+  `at`/`fx`/`dx` on the tag); a tag whose part is not drawn is dropped with its line. 8 and 9 are content sources
+  (Floorplan pins, Items), listed with Walls (7) under How the pages connect (`WB_SOURCES`).
 - **A BREAKER'S LAYOUTS ARE AN OVERVIEW, NOT BUTTONS (21.00, `IG_BREAKER_LAYOUTS`, `_igLayoutOverview`, `_igLayoutSketch`).**
   20.97 put eight picture buttons in the panel; Jordan: "an overview of what you could do, not actual buttons ...
   adds to the clutter". The panel keeps the Layout dropdown; `#igLayoutsLink` opens a read-only sheet (sketch, the

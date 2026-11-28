@@ -114,8 +114,10 @@ const path = require('path');
   // 21.02: the Project tab's preview became the workbench (automated pages only), so the
   // element-page branch (cover, narrative ...) left it; those pages are shown on the Pages tab.
   check('the workbench draws automated pages only, never a hand-made element page', () => {
+    // 21.03: every tab draws the sample project, through _wbRenderSample.
     const body = bodyOf('async function _dsRenderCoverPreview()', 'function _dsOpenTemplateEditor');
-    if (body.indexOf('renderDeckPageCanvas') < 0) throw new Error('the canvas render is gone');
+    if (body.indexOf('_wbRenderSample(') < 0) throw new Error('the canvas render is gone');
+    if (bodyOf('async function _wbRenderSample(', 'const WB_SETTINGS').indexOf('renderSpecPageCanvas(') < 0) throw new Error('the spec sample does not go through the real spec renderer');
     const kinds = bodyOf('const WB_KINDS = [', 'function _dsPreviewSections');
     ["key: 'cover'", "key: 'narrative'", "key: 'contacts'"].forEach(k => { if (kinds.indexOf(k) >= 0) throw new Error('a hand-made page is on the bench: ' + k); });
   });
@@ -128,7 +130,8 @@ const path = require('path');
   });
 
   check('the Spec tab reuses the shared demo builder, not a hand-rolled fake page', () => {
-    if (src.indexOf('demo: () => _specTplDemoDesc(') < 0) {
+    // 21.03: the workbench sample FILLS the card's demo (_wbSampleDesc), it does not replace it.
+    if (src.indexOf('demo: () => _wbSampleDesc(') < 0 || bodyOf('function _wbSampleDesc(', '// ── Breaker and install guide').indexOf('_specTplDemoDesc(') < 0) {
       throw new Error('the spec preview does not go through _specTplDemoDesc — a second demo would drift from the template picker cards');
     }
   });
@@ -418,7 +421,7 @@ const path = require('path');
       if (keys !== 'spec,group,breaker,install,floorplanKey,frameRec') throw new Error('tabs: ' + keys);
     });
 
-    __check('a real-page tab follows the LIVE page list; a demo tab does not', () => {
+    __check('a tab counts the LIVE page list, and every tab draws the sample (21.03)', () => {
       DECK_INCLUDE_PAGES.forEach(p => { const e = __box(p.key); if (e) e.checked = true; });
       const real = _deckPageList;
       try {
@@ -426,9 +429,10 @@ const path = require('path');
         _deckPageList = () => fp;
         const secs = _dsPreviewSections();
         const by = k => secs.filter(x => x.key === k)[0];
-        if (fp.length && !by('floorplanKey').desc) throw new Error('the floorplan in the list has no page behind its tab');
-        if (by('frameRec').desc || by('frameRec').real.length) throw new Error('a page the deck never built is drawn');
-        if (!by('spec').desc || !by('spec').demo) throw new Error('the demo followed the page list; it must not');
+        if (by('floorplanKey').real.length !== fp.length) throw new Error('the floorplan tab miscounts the list');
+        if (by('frameRec').real.length) throw new Error('a page the deck never built is counted');
+        if (secs.some(x => !x.demo)) throw new Error('a tab shows the deck page instead of the sample');
+        if (!by('spec').desc) throw new Error('the spec sample has no descriptor');
       } finally { _deckPageList = real; }
     });
 

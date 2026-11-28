@@ -7,7 +7,9 @@
 //   - Automated pages: spec, group, breaker, install, floorplan, frames, each drawn large with
 //     numbered tags; a number is a setting, carried by that setting on the left too.
 //   - A tag goes to its setting; tag and its "What shapes this page" line light together.
-//   - An install / breaker page uses its drawn thumbnail, else a sketch of the layout.
+//   - 21.03: every tab draws the sample project (test_workbench_sample.js); the install /
+//     breaker thumbnail-or-sketch checks became "dimmed, says how to get one, Open page goes
+//     to the real one", because the bench no longer shows the deck's own page.
 const { JSDOM } = require('jsdom');
 const fs = require('fs');
 const path = require('path');
@@ -78,30 +80,40 @@ const path = require('path');
         tag.onclick();
         if (!$('dsDeckModeRow').parentNode.classList.contains('ds-flash')) throw new Error('Spec pages did not flash');
       });
+      let __drew = [];
+      _wbRenderSample = async (key) => { __drew.push(key); return { canvas: null, marks: {} }; };
       _dsSelectPreviewTab('install'); await _dsRenderCoverPreview();
-      __check('an install guide not in the deck is a sketch, and says how to get one', () => {
-        if (!$('dsProjCoverPrev').querySelector('.wb-sketch svg')) throw new Error('no sketch');
+      __check('an install guide not in the deck is dimmed, drawn on the sample, and says how to get one', () => {
+        if (__drew.indexOf('install') < 0) throw new Error('the install tab did not draw the sample: ' + __drew.join());
+        const t = Array.from($('dsProjPrevTabs').querySelectorAll('.frame-tab')).find(b => b.textContent === 'Install guide');
+        if (!t || !t.classList.contains('wb-off')) throw new Error('not dimmed');
         if ($('dsProjPrevCap').textContent.indexOf('Install guide under Spec pages') < 0) throw new Error('caption: ' + $('dsProjPrevCap').textContent);
+        if ($('dsProjCoverPrev').querySelector('.wb-sketch')) throw new Error('the blocky sketch is back');
       });
-      __check('a drawn breaker is shown from its rail picture', () => {
-        const real = _deckPageList;
-        const d = { kind: 'spec', type: 'install', _install: true, _groupKey: 'ART.2', _ovKey: 'elevgrp:ART.2', title: 'ART.2', elev: { frames: [] }, row: {} };
-        _deckPageList = () => [d];
-        const k0 = _dsThumbCacheKey; _dsThumbCacheKey = () => 'K';
-        _dsThumbCache.K = 'data:image/png;base64,QUJD';
-        _dsSelectPreviewTab('breaker');
-        return _dsRenderCoverPreview().then(() => {
-          _deckPageList = real; _dsThumbCacheKey = k0;
-          window.__brImg = $('dsProjCoverPrev').innerHTML;
-        });
+      const real = _deckPageList;
+      const d = { kind: 'spec', type: 'install', _install: true, _groupKey: 'ART.2', _ovKey: 'elevgrp:ART.2', title: 'ART.2', elev: { frames: [] }, row: {} };
+      _deckPageList = () => [d];
+      __drew = [];
+      _dsSelectPreviewTab('breaker'); await _dsRenderCoverPreview();
+      __check('a deck WITH a breaker still sees the sample, lit, and Open page goes to its own', () => {
+        if (__drew.indexOf('breaker') < 0) throw new Error('drew ' + __drew.join());
+        const t = Array.from($('dsProjPrevTabs').querySelectorAll('.frame-tab')).find(b => b.textContent === 'Elevation breaker');
+        if (!t || t.classList.contains('wb-off')) throw new Error('a breaker in the deck left its tab dimmed');
+        if ($('dsProjPrevCap').textContent.indexOf('Your deck has 1') < 0) throw new Error('caption: ' + $('dsProjPrevCap').textContent);
+        let went = null; const r0 = _dsRestoreSel, t0 = _dsTab;
+        _dsTab = () => {}; _dsRestoreSel = (k) => { went = k; };
+        const sec = _dsPreviewSections().find(s => s.key === 'breaker');
+        _wbOpenPage(sec);
+        _dsRestoreSel = r0; _dsTab = t0;
+        if (went !== _deckPageKey(d)) throw new Error('Open page went to ' + went);
       });
+      _deckPageList = real;
     })();
   `;
   const quiet = console.error; console.error = () => {};
   try { window.eval(src + '\n' + testBlock); await window.__run; await new Promise(r => setTimeout(r, 20)); } catch (e) { console.error = quiet; console.error('LOAD/RUN FAILED:', e.message); process.exit(1); }
   console.error = quiet;
   const all = window.__testResults || [];
-  all.push({ label: 'the breaker tab shows its drawn picture', ok: (window.__brImg || '').indexOf('QUJD') >= 0, err: 'got ' + (window.__brImg || '').slice(0, 80) });
   const bad = all.filter(r => !r.ok);
   all.forEach(r => console.log((r.ok ? 'OK:  ' : 'FAIL:') + ' ' + r.label + (r.ok ? '' : ' -> ' + r.err)));
   console.log('\n--- Summary ---');

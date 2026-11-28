@@ -4049,8 +4049,13 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .wb-shape-tx { flex: 1 1 auto; min-width: 0; color: var(--text-muted); }
 .wb-shape-tx b { color: var(--text-main); font-weight: 600; margin-right: 6px; }
 .wb-go { width: auto; height: 22px; padding: 0 10px; font-size: var(--fs-60); flex: none; }
-.wb-sketch { position: absolute; inset: 0; }
-.wb-sketch svg { width: 100%; height: 100%; display: block; }
-.wb-sketch span { position: absolute; right: 10px; bottom: 8px; font-size: var(--fs-60); color: #888; background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: var(--r-4); }
+/* 21.03: How the pages connect - the three sources of a page's content, and what each feeds. */
+.wb-src { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4px; row-gap: 2px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--r-6); padding: 6px 8px; cursor: pointer; color: var(--text-muted); font-size: var(--fs-65); line-height: 1.4; }
+.wb-src:hover { background: var(--bg-panel); border-color: var(--ui-active); }
+.wb-src .wb-num { margin-top: 1px; }
+.wb-src-tx b { color: var(--text-main); font-weight: 600; margin-right: 6px; }
+.wb-src-to { grid-column: 2; color: var(--text-main); font-weight: 600; font-size: var(--fs-60); }
+/* The frames tab says which column count it is showing while it steps through them. */
+.wb-chip { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: var(--r-4); background: rgba(20,20,20,0.78); color: #fff; font-size: var(--fs-60); font-weight: 600; pointer-events: none; }
 /* 21.02: the 3 and 5 badges take room; the units summary gives it back (it ellipsizes) rather than wrapping Frame effects. */
 .proj-settings-row #projUnitsHost { flex-basis: 80px; }
