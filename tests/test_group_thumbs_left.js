@@ -140,7 +140,7 @@ const body = [
   '    if (APP_SRC.indexOf("SPEC_SLOT_KEYS.concat(SPEC_GROUP_LAYOUT_KEYS).map") < 0) throw new Error("cache key ignores the layout switch");',
   '  });',
   '  await check("the renderer records where each piece landed, for the drop target", async function () {',
-  '    setup(false); _curPageKey = "spec:TEST"; _specArtRectsReset();',
+  '    setup(false); _curPageKey = "spec:TEST"; _specArtRects["spec:TEST"] = [];',
   '    const rec = new CanvasPdfRec(936, 540);',
   '    await _drawSpecSetPage(rec, {}, 1, {}, { rep: SET[0], members: SET, key: "ART-7.7" }, "setLegend", { PW: 936, PH: 540, M: 40 });',
   '    const r = _specArtRects["spec:TEST"] || [];',

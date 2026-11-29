@@ -86,7 +86,12 @@ check('a non-image file is ignored', () => {
 check('the drop goes through applyArtworkToRowIndex, the path with undo and the duplicate check', () => {
   const a = APP.indexOf('function _dsWireSpecArtDrop');
   const body = APP.slice(a, APP.indexOf(NL + '}', a));
-  if (body.indexOf('applyArtworkToRowIndex(idx') < 0) throw new Error('a private write path');
+  // UPDATED 21.05: the drop and the on-page Replace image button share _dsPlaceArtFile, so the
+  // claim is checked there: the drop hands over to it, and it writes through applyArtworkToRowIndex.
+  if (body.indexOf('_dsPlaceArtFile(desc, id, f)') < 0) throw new Error('the drop does not go through _dsPlaceArtFile');
+  const pa = APP.indexOf('function _dsPlaceArtFile');
+  const place = APP.slice(pa, APP.indexOf(NL + '}', pa));
+  if (place.indexOf('applyArtworkToRowIndex(idx') < 0) throw new Error('a private write path');
 });
 
 const failed = results.filter(r => !r.ok);

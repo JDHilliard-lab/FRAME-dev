@@ -161,6 +161,19 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   call them. A tag's number IS a `WB_SETTINGS` key; numbers 1 to 5 are badged on the left by `_wbNumberSettings`, re-run
   at the end of every left-column builder (`_dsRenderPresetBar`, `_dsTypeDefaultsInto`, `_dsDeckFooterInto`) or a redraw
   drops them. An unticked kind stays, dimmed (`excluded`); a kind the deck has none of is dimmed too (`_wbInDeck`).
+- **CHANGE IT ON THE PAGE (21.05, `_dsArtHotspots`).** Every piece in `_specArtRects` gets a hover layer on a
+  spec page: Change frame (`selectDashRow` + `openFrameBrowser`, not for flat graphics or sourced objects) and
+  Replace / Add image (`_dsPlaceArtFile`, the one image path the drop also uses). The layer is
+  `pointer-events:none` and lit by the PAGE's mousemove / dragover (`_dsArtHotLight`), so close-up drags and
+  annotation tools still reach the page; only the buttons take clicks. Laid by `_dsPlanBacklinks`, which runs on
+  every path (built image, fresh render, render landing). The deck piece panel drops size and the frame row.
+- **ART RECTS RIDE THE DOC, NEWEST RENDER WINS (21.05).** `_specArtRectAdd(id, x, y, w, h, doc)` pushes onto
+  `doc._artRects` (opened by `_specPlanRectsBegin`, committed with the plan rects). `_specPlanRectsCommit` refuses
+  a render that STARTED before the one already committed (`_rectSeq`): a thumbnail awaiting a wall capture
+  finished last and filed the pre-edit layout. Doc goes LAST in the signature because tests stub the first five.
+- **NO BLANK BEAT ON A REDRAW (21.05, `_dsBuiltPicInto`).** A new `<img>` paints nothing until decoded, and one
+  edit rebuilds the centre 2-3 times. Same src: move the element on screen. New src: old under new, old removed
+  on `decode()`. Headless Chrome decodes synchronously, so no screenshot shows the flash; test the element reuse.
   **ONE SCREEN, NO SCROLLING (21.04, `_wbFit`).** The bench is sticky and `_wbFit` sets its height to the Project
   tab's visible height, then sizes `#wbStage` to fit beside the list at 936:540 (the canvas is CSS-scaled, so a
   resize never re-renders). The page and `#wbShapes` share `#wbBench`; Style and How it connects are VIEWS

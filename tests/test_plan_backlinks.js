@@ -180,7 +180,10 @@ const docStub = (links) => new Proxy({ internal: { pageSize: { getWidth: () => 9
   await check('...wired on EVERY Deck Studio path: built image, fresh render, and plan detail pages', async () => {
     const bi = APP.indexOf("const _builtSrc = (desc.kind === 'spec')");
     const built = APP.slice(bi, APP.indexOf('return;', bi));
-    if (built.indexOf('_dsPlanBacklinks(page, desc)') < 0) throw new Error('a built page (most breakers) has a dead plan');
+    // UPDATED 21.05: the built page wires the art drop too, and _dsWireSpecArtDrop lays the backlinks first.
+    if (built.indexOf('_dsPlanBacklinks(page, desc)') < 0 && built.indexOf('_dsWireSpecArtDrop(page, desc)') < 0) throw new Error('a built page (most breakers) has a dead plan');
+    const wi = APP.indexOf('function _dsWireSpecArtDrop(');
+    if (APP.slice(wi, wi + 200).indexOf('_dsPlanBacklinks(page, desc)') < 0) throw new Error('the art drop wiring no longer lays the backlinks');
     const si = APP.indexOf("specBase.innerHTML = ''; specBase.appendChild(cv2);");
     if (APP.slice(si, si + 200).indexOf('_dsPlanBacklinks(page, desc)') < 0) throw new Error('not re-laid when the render lands');
     const pi = APP.indexOf("if (desc.kind === 'planDetail' && desc.pd) {", APP.indexOf('renderDeckPageCanvas(desc).then'));

@@ -3914,6 +3914,17 @@ html.focus-edit #elev-wall-rail, html.focus-edit #elevReturnBar, html.focus-edit
 html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
 /* The big drawing on a breaker / install page: a quiet outline on hover, never in the way. */
 .ds-plan-backlink.ds-wall-edit { cursor: default; background: none !important; }
+/* 21.05: change a piece's frame or image on the spec page itself (_dsArtHotspots). The layer lets
+   the pointer through; only its buttons take clicks, and only while the piece is lit. */
+.ds-art-hot { position: absolute; z-index: 3; pointer-events: none; border-radius: var(--r-2); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.12s, background-color 0.12s; }
+.ds-art-hot.hot { outline-color: var(--selected); background-color: rgba(33, 150, 243, 0.05); }
+.ds-art-hot-bar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.ds-art-hot.hot .ds-art-hot-bar { opacity: 1; pointer-events: auto; }
+.ds-art-hot-btn { height: 26px; padding: 0 10px; border: none; border-radius: var(--r-4); background: var(--selected); color: #fff; font-size: var(--fs-65); font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.ds-art-hot-btn:hover { filter: brightness(1.1); }
+.ds-art-hot-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--selected); font-size: var(--fs-70); font-weight: 600; opacity: 0; transition: opacity 0.12s; }
+.ds-art-hot.hot .ds-art-hot-hint { opacity: 1; }
+.piece-insp-tip { font-size: var(--fs-60); color: var(--text-muted); line-height: 1.4; margin: 6px 0 2px; }
 .ds-plan-backlink.ds-wall-edit:hover { outline-color: rgba(33, 150, 243, 0.45); }
 
 /* THE PIECE PANEL (20.93, _pieceInspectorInto): one piece's everyday fields where it was
