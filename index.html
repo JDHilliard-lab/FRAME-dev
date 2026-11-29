@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=21.07">
+    <link rel="stylesheet" href="style.css?v=21.08">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -895,14 +895,8 @@
                             </div>
                             <span class="lg-mode-mixed" id="dimModeMixed"></span>
                         </div>
-                        <!-- 21.01: the wall's typical gap (the same one its page notes print), and the
-                             choice to leave matching gaps unlabelled. -->
-                        <div class="lg-mode-row lg-typ-row" id="typGapRow" title="Typical gap: the spacing most gaps on this wall share. Its page prints &quot;Typical spacing between frames is ... unless dimensioned otherwise&quot;. Tick the box to leave the gaps that match it unlabelled; any other gap keeps its number.">
-                            <span class="lg-mode-lbl">Typical gap</span>
-                            <input type="text" id="typGapInput" class="lg-typ-in" inputmode="decimal" onchange="setTypGap(this.value)" aria-label="Typical gap">
-                            <span class="lg-typ-unit" id="typGapUnit">in</span>
-                            <label class="lg-typ-hide"><input type="checkbox" id="typGapHide" onchange="setTypGapHide(this.checked)"> Leave matching gaps unlabelled</label>
-                        </div>
+                        <!-- 21.08: Typical gap moved to THIS WALL (_elevWallGuidesSync): it is the wall's own
+                             setting, not a guide. -->
                         </details>
                         <details class="lg-group" data-lg="labels" open><summary>Labels</summary>
                         <div class="layout-guides-grid lg-captioned">
@@ -2366,9 +2360,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '21.07';</script>
-<script src="templates.js?v=21.07"></script>
-<script src="app.js?v=21.07"></script>
+<script>window.FRAME_HTML_VERSION = '21.08';</script>
+<script src="templates.js?v=21.08"></script>
+<script src="app.js?v=21.08"></script>
 
 </body>
 </html>

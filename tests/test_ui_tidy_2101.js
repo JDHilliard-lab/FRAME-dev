@@ -133,7 +133,7 @@ const path = require('path');
       if (ids() !== 2) throw new Error('unticked, the gap did not come back');
     });
     __check('the Guides row reads the wall: a typical gap enables the tick box', () => {
-      elevations[0].typGapIn = 3; delete elevations[0].typGapHide; _syncTypGapRow();
+      elevations[0].typGapIn = 3; delete elevations[0].typGapHide; _elevWallGuidesSync(); _syncTypGapRow();   // 21.08: the row lives in This wall
       if ($('typGapInput').value !== '3' || $('typGapHide').disabled) throw new Error('row: ' + $('typGapInput').value + ' disabled ' + $('typGapHide').disabled);
       delete elevations[0].typGapIn; _syncTypGapRow();
       if (!$('typGapHide').disabled) throw new Error('enabled with no typical gap');

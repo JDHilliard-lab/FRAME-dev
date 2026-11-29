@@ -747,6 +747,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **TYPICAL GAPS GO UNLABELLED (21.01, `typGapIn`, `typGapHide`, `_typGapSkips`, `setTypGap`, `setTypGapHide`).**
   With `typGapHide`, spacing jobs whose gap matches the typical gap (within `TYP_GAP_TOL_IN`) are not built; the
   page note (20.28) says it once. `typGapIn` joins the capture signature only while `typGapHide` is on.
+  **The row lives in THIS WALL (21.08), built by `_elevWallGuidesSync` at BOTH exits (the EGD early return too),**
+  not in index.html: it is the wall's setting, not a guide. Ids `typGapRow` / `typGapInput` / `typGapHide` /
+  `typGapNote` are unchanged; `_syncTypGapRow` fills them and writes the note. The empty box says `none`.
 - **FRAME ROW ACTIONS ON HOVER (21.01, `.frame-col-act`).** The six action columns (and their headers) fade in on
   row hover, focus or `.selection-highlight`, inside `@media (hover: hover)`; they keep their space. The show
   switch and code are never tagged.

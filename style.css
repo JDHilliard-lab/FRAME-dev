@@ -3685,7 +3685,7 @@ html.phone .frame-tour .tour-card { left: 8px !important; right: 8px !important;
 /* My guides / All (19.53): two half-width switches on one row. */
 /* SHOW GUIDES SWITCH on the Layout Guides header (20.89). */
 .lg-switch { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text-muted); font: inherit; }
-.lg-switch-lbl { font-family: inherit; font-size: var(--fs-55); font-weight: 600; letter-spacing: 0.3px; text-transform: none; }
+.lg-switch-lbl { font-family: var(--ui-font); font-size: var(--fs-70); font-weight: 600; letter-spacing: 0.2px; text-transform: none; color: var(--text-main); }   /* 21.08: the panel's own face, not the heading's condensed one it sat in */
 .lg-switch-track { position: relative; width: 26px; height: 14px; border-radius: var(--r-8); background: var(--border-color); transition: background 0.15s; }
 .lg-switch-knob { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-strong); transition: transform 0.15s; }
 .lg-switch.on .lg-switch-track { background: var(--accent); }
@@ -3991,8 +3991,8 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .ig-now { margin-left: 4px; padding: 1px 5px; border-radius: var(--r-4); background: var(--ui-active); color: #fff; font-size: var(--fs-55); font-weight: 600; }
 /* 20.99: Leader / Dashed, for the wall (Guides > Dimensions) and for one selected number. */
 .lg-mode-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; flex-wrap: wrap; }
-.lg-mode-row .frame-tabs { flex: 1; min-width: 140px; }
-.lg-mode-row .frame-tab { height: 24px; font-size: var(--fs-60); }
+.lg-mode-row .frame-tabs { flex: none; margin-left: auto; }   /* 21.08: sized to its words, not a bar across the panel */
+.lg-mode-row .frame-tab { height: 24px; font-size: var(--fs-60); padding: 0 12px; }
 .lg-mode-lbl { font-size: var(--fs-65); color: var(--text-muted); }
 .lg-mode-mixed { flex-basis: 100%; font-size: var(--fs-55); color: var(--text-muted); }
 .lg-mode-mixed:empty { display: none; }
@@ -4042,6 +4042,10 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 @media (max-width: 1080px) { .next-step-host { display: none; } }
 #typGapRow .lg-typ-in { width: 56px; flex: none; height: 24px; padding: 0 6px; font-size: var(--fs-65); margin: 0; }
 .lg-typ-unit { font-size: var(--fs-60); color: var(--text-muted); }
+/* 21.08: Typical gap sits in This wall. */
+.elev-wall-guides .ewg-typ { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); }
+.elev-wall-guides label.lg-typ-hide.is-off { opacity: 0.5; cursor: default; }
+.elev-wall-guides .ewg-typ .ewg-note { margin-top: 2px; }
 .lg-typ-row label.lg-typ-hide { display: flex; align-items: center; gap: 6px; flex-basis: 100%; margin: 0; text-transform: none; font-weight: 500; font-size: var(--fs-65); color: var(--text-main); white-space: normal; cursor: pointer; }
 .lg-typ-row label.lg-typ-hide.is-off { opacity: 0.5; cursor: default; }
 /* 21.01: the right panel's Page / Templates / Layers tabs say their names under nothing but an icon. */
