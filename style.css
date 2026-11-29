@@ -3939,31 +3939,10 @@ html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
 .ds-edit-items { display: block; margin: 1px 0 1px; padding: 0; }
 .ds-slot-hi { position: absolute; z-index: 4; pointer-events: none; outline: 2px solid var(--selected); outline-offset: 2px; background: rgba(33, 150, 243, 0.08); border-radius: var(--r-2); }
 .ds-slot-hi-tag { position: absolute; left: 0; top: -22px; padding: 2px 6px; border-radius: var(--r-4); background: var(--selected); color: #fff; font-size: var(--fs-60); font-weight: 600; white-space: nowrap; }
-.piece-insp-tip { font-size: var(--fs-60); color: var(--text-muted); line-height: 1.4; margin: 6px 0 2px; }
 .ds-plan-backlink.ds-wall-edit:hover { outline-color: rgba(33, 150, 243, 0.45); }
 
 /* THE PIECE PANEL (20.93, _pieceInspectorInto): one piece's everyday fields where it was
  * selected, the Elevation side panel or Deck Studio's Page tab. */
-.piece-insp-host { padding: 0 20px; }
-.piece-insp { border: 1px solid var(--border-color); border-radius: var(--r-8); background: var(--bg-input); padding: 10px; margin: 6px 0 10px; display: flex; flex-direction: column; gap: 8px; }
-.piece-insp-head { display: flex; align-items: center; gap: 10px; }
-.piece-insp-thumb { width: 40px; height: 40px; flex: 0 0 40px; border-radius: var(--r-4); background: var(--border-color) center / cover no-repeat; }
-.piece-insp-name { display: flex; flex-direction: column; min-width: 0; }
-.piece-insp-name b { font-size: var(--fs-85); color: var(--text-strong); }
-.piece-insp-name span { font-size: var(--fs-65); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.piece-insp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
-.piece-insp-f { display: flex; flex-direction: column; gap: 2px; margin: 0; text-transform: none; font-weight: 400; overflow: visible; }
-.piece-insp-f.wide { grid-column: 1 / -1; }
-.piece-insp-f span { font-size: var(--fs-60); color: var(--text-muted); font-weight: 600; letter-spacing: 0.02em; }
-.piece-insp-f input { height: 28px; font-size: var(--fs-75); padding: 0 8px; box-sizing: border-box; width: 100%; }
-.piece-insp-frame { display: flex; align-items: center; gap: 8px; }
-.piece-insp-swatch { width: 28px; height: 28px; flex: 0 0 28px; border-radius: var(--r-4); border: 1px solid var(--border-color); background-size: cover; background-position: center; }
-.piece-insp-ftext { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.piece-insp-ftext b { font-size: var(--fs-70); color: var(--text-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.piece-insp-ftext span { font-size: var(--fs-60); color: var(--text-muted); }
-.piece-insp-btn { width: auto !important; height: 28px; padding: 0 10px; font-size: var(--fs-65); flex: 0 0 auto; }
-.piece-insp-more { background: none; border: 0; padding: 2px 0; color: var(--accent); font-size: var(--fs-65); font-weight: 600; cursor: pointer; text-align: left; }
-.piece-insp-more:hover { text-decoration: underline; }
 
 /* EVERYDAY FIELDS FIRST (20.94, _uiDetailApply): data-detail="more" waits behind one switch. */
 html.ui-simple [data-detail="more"] { display: none !important; }
@@ -4042,6 +4021,14 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 @media (max-width: 1080px) { .next-step-host { display: none; } }
 #typGapRow .lg-typ-in { width: 56px; flex: none; height: 24px; padding: 0 6px; font-size: var(--fs-65); margin: 0; }
 .lg-typ-unit { font-size: var(--fs-60); color: var(--text-muted); }
+/* THE WALL READOUT (21.09, _elevReadoutSync): what is selected, in the drawing's corner, quiet
+ * like Blender's viewport statistics. Ink on the drawing board, no box; only its links take clicks. */
+.elev-readout { position: fixed; z-index: 30; pointer-events: none; font-family: var(--ui-font); font-size: 11px; line-height: 1.55; color: rgba(29, 27, 24, 0.62); letter-spacing: 0.01em; max-width: 520px; user-select: none; }
+.elev-readout b { color: rgba(29, 27, 24, 0.9); font-weight: 600; margin-right: 6px; }
+.elev-readout .er-dim { color: rgba(29, 27, 24, 0.45); }
+.elev-readout .er-acts { margin-top: 2px; }
+.elev-readout a { pointer-events: auto; cursor: pointer; color: rgba(29, 27, 24, 0.7); text-decoration: underline; text-decoration-color: rgba(29, 27, 24, 0.25); text-underline-offset: 2px; margin-right: 12px; }
+.elev-readout a:hover { color: rgba(29, 27, 24, 1); text-decoration-color: currentColor; }
 /* 21.08: Typical gap sits in This wall. */
 .elev-wall-guides .ewg-typ { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); }
 .elev-wall-guides label.lg-typ-hide.is-off { opacity: 0.5; cursor: default; }

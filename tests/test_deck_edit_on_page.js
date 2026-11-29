@@ -62,16 +62,8 @@ const path = require('path');
         const bi = S.indexOf("const _builtSrc = (desc.kind === 'spec')");
         if (S.slice(bi, S.indexOf('return;', bi)).indexOf('_dsBuiltPicInto(page, _builtSrc,') < 0) throw new Error('the built page still makes a fresh image every redraw');
       });
-      __check('EXACT ASK: the deck piece panel has no size and no frame row; the wall panel keeps both', () => {
-        const row = mkRow({ id: 'ART.1', extW: 24, extH: 30, location: 'LOBBY' });
-        dashProjectData = [row];
-        const d = document.createElement('div'); _pieceInspectorInto(d, row, 'deck');
-        if (d.querySelector('[data-piece-field="extW"]') || d.querySelector('[data-piece-field="extH"]')) throw new Error('size still in the deck panel');
-        if (d.querySelector('[data-piece-act="frame"]')) throw new Error('frame row still in the deck panel');
-        if (!d.querySelector('[data-piece-field="location"]') || !d.querySelector('.piece-insp-tip')) throw new Error('location or the on-page tip missing');
-        const e = document.createElement('div'); _pieceInspectorInto(e, row, 'elev');
-        if (!e.querySelector('[data-piece-field="extW"]') || !e.querySelector('[data-piece-act="frame"]')) throw new Error('the wall panel lost size or frame');
-      });
+      // REMOVED 21.09: the piece card (_pieceInspectorInto) is gone from both places; the wall shows a
+      // corner readout instead (test_piece_panel.js).
       const unitDesc = () => ({ kind: 'spec', type: 'perPiece', title: 'ART.1', row: dashProjectData[0], members: [dashProjectData[0]], _ovKey: 'ART.1', _unitKey: 'ART.1' });
       // UPDATED 21.06: the row is an on/off switch; This piece only / Every set and the two options
       // show only while it is on (test_panel_one_screen.js has the rest).

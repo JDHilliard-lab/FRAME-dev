@@ -236,14 +236,14 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   root font bump would also grow drawing numbers, which feed captures and exports. The header
   gets `--ui-zoom-nav`, only as much as the window fits. Not on `.phone`. A new panel joins the
   selector list in style.css; `test_ui_size` fails if a drawing surface lands inside one.
-- **ONE PIECE PANEL FOR WHATEVER PIECE IS SELECTED (20.93, `_pieceInspectorInto(host, row, where)`,
-  `_pieceInspectorSyncElev`, `_pieceCommit`, `_pieceRefreshAll`, `_pieceOpenAll`).** Hosts: `#pieceInspectorElev`
-  (under the Elevation tab strip, synced at the top of `drawElevAll`; one selected frame only) and the top of
-  `_dsRenderTools` on a ONE-piece spec page (never a group page). Commits on change via the dashboard's own path
-  (`pushUpdatesToElevations`, `renderDashTable`, `_codesRefreshViews`, `pushHistory`); deck commits also
-  `_dsQueuePreview`. Not rebuilt while focus is inside it. Change frame = `selectDashRow` + `openFrameBrowser`
-  (`_fbPick` writes the dashboard's selected row, then `_pieceRefreshAll`). A new everyday field goes in the
-  builder, not a second panel.
+- **NO PIECE CARD; THE WALL HAS A CORNER READOUT (21.09, `_elevReadoutSync`, `_elevReadoutHtml`, `_elevReadoutPlace`).**
+  The 20.93 card (`_pieceInspectorInto`, `#pieceInspectorElev`) is gone from both the Elevation side panel and
+  Deck Studio. What is selected reads as ink on the drawing board in `#scrollArea`'s bottom-left corner: one
+  frame (code, letter, size, centre AFF = `y + h/2` since frame y is from the floor, x from left, frame, mat,
+  location, title, artist, Change frame / Details), several (count, letters, overall span), none (the wall).
+  `#elevReadout` is `position:fixed` off `#scrollArea`'s rect (ResizeObserver), a child of `#view-elevation`
+  and OUTSIDE `#export-wrap`, so nothing exported carries it. `pointer-events:none` except its links. Synced at
+  the top of `drawElevAll` and by `_pieceRefreshAll` (after a frame pick). Sizes are edited in Items, not here.
 - **EVERYDAY FIELDS FIRST (20.94, `data-detail="more"`, `html.ui-simple`, `_uiDetailApply`, `toggleUiDetail`).**
   A rarely-touched field is TAGGED, never removed (every reader still finds the input); `!important` beats the
   inline `display` product logic writes. Default simple, per computer (`frameUiDetail`). Switches: the Frame
