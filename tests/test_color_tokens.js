@@ -30,7 +30,7 @@ const CSSD = stripComments(CSS);
 
 check('every new token is declared, and as a LITERAL', () => {
   const want = {
-    '--ui-active': '#6a6aff',
+    '--ui-active': '#f4f2ee',   // CHANGED 21.10: the gallery pass, one emphasis (paper on ink)
     '--selected': '#2196f3',
     '--warn': '#c98a2e',
   };

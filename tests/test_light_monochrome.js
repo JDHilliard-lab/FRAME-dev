@@ -73,7 +73,8 @@ check('the light surfaces are WARM, not blue-grey', () => {
 
 check('a lit segmented toggle inverts in light mode', () => {
   const b = ruleBody('.light-theme .unit-toggle button.active');
-  if (b.indexOf('var(--accent)') < 0 || b.indexOf('#fff') < 0) throw new Error('not inverted: ' + b.trim());
+  // CHANGED 21.10: text on an accent fill reads --on-accent (#fff on the light theme's ink).
+  if (b.indexOf('var(--accent)') < 0 || (b.indexOf('#fff') < 0 && b.indexOf('var(--on-accent)') < 0)) throw new Error('not inverted: ' + b.trim());
 });
 
 check('drop targets ON the drawing or page read --selected', () => {

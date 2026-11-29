@@ -130,11 +130,16 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (3) `#alignModal` is NOT a `.frame-modal` (no scrim, `pointer-events:none`; the shell
   would eat clicks on the wall). `test_modal_shell.js` is plain Node reading source; a
   `new RegExp('…\s…')` built from a string loses its backslash there. Use `indexOf`.
-- **THREE BLUE TOKENS.** `--accent` (#3a86ff) brand: nav tabs, primary buttons.
-  `--ui-active` (#6a6aff) "control is ON": tab pills, toggles, progress, drag handles.
-  `--selected` (#2196f3) "object on the drawing/page is selected" (frames, context blocks,
-  glazing all use it). `--warn` (#c98a2e) is amber. Never a raw fallback blue inside
-  `var(--accent, …)`.
+- **ONE EMPHASIS, INK AND PAPER (21.10, the gallery pass; aligned with the Farmboy site, the Ford catalogue,
+  the Artist portal).** `--accent` and `--ui-active` are ONE colour per theme: paper `#f4f2ee` on the dark theme,
+  ink `#1d1b18` on the light. Text and icons on an accent fill read **`--on-accent`** (`#141414` dark, `#fff`
+  light), NEVER `#fff`/`white`: white on paper is invisible. `test_gallery_pass_2110.js` scans every CSS rule
+  and every app.js line that sets an accent fill. `--selected` (#2196f3) stays blue: "object on the drawing is
+  selected" (frames, context blocks, glazing). `--warn` (#c98a2e) is amber. Corners 0 to 2px (`--r-*` rung
+  names kept, values flattened; `test_scale_ladders`). `--bg-input` / `--btn-secondary` equal the panel so
+  inputs and buttons read as hairline outlines yet stay opaque in popups. Section labels are small spaced caps
+  in `--ui-font` on a 1px rule; Druk only for view tabs and big names. Never a raw fallback inside
+  `var(--accent, …)` other than the accent itself.
   **Light theme chrome is monochrome**: `.light-theme` overrides `--accent`, `--ui-active`,
   `--btn-primary` to near-black; surfaces warm off-white, `--bg-input` pure white.
   `--selected` is NOT overridden: every on-canvas outline, handle, grip, marquee and

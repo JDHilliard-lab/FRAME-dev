@@ -50,7 +50,10 @@ check('the corner ladder is exactly the declared steps', () => {
     const at = CSSD.indexOf(key);
     if (at < 0) throw new Error('missing ' + key);
     const val = CSSD.slice(at + key.length, CSSD.indexOf(';', at)).trim();
-    if (val !== n + 'px') throw new Error(key + ' should be ' + n + 'px, found ' + val);
+    // CHANGED 21.10: the gallery pass flattens the corners (Ford, the Farmboy site): the rung names
+    // stay, their values are 0 to 2px. Still exactly one value per rung, set here.
+    const FLAT = { 2: '0px', 4: '1px', 6: '2px', 8: '2px', 10: '2px' };
+    if (val !== (FLAT[n] || n + 'px')) throw new Error(key + ' should be ' + (FLAT[n] || n + 'px') + ', found ' + val);
   });
   const all = (CSSD.match(/--r-[0-9]+:/g) || []).map(s => parseInt(s.slice(4), 10));
   const extra = all.filter(n => R_LADDER.indexOf(n) < 0);

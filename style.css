@@ -10,26 +10,27 @@
     --ui-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --ui-display: 'Druk', 'Oswald', 'Arial Narrow', Arial, sans-serif; 
     /* DARK THEME (DEFAULT) */
-    --accent: #3a86ff; 
-    --accent-hover: #2170ed;
-    --bg-main: #1e1e1e;
-    --bg-nav: #252526;
-    --bg-panel: #2d2d30;
-    --bg-subpanel: #333333;
-    --bg-input: #3e3e42;
-    --border-color: #444444;
-    --text-strong: #ffffff;
-    --text-main: #cccccc;
-    --text-muted: #888888;
+    --accent: #f4f2ee; 
+    --accent-hover: #ffffff;
+    --on-accent: #141414;   /* 21.10: text and icons on an accent fill (paper on ink, ink on paper) */
+    --bg-main: #141414;
+    --bg-nav: #0f0f0f;
+    --bg-panel: #1a1a1a;
+    --bg-subpanel: #1f1f1f;
+    --bg-input: #1a1a1a;
+    --border-color: #2f2f2f;
+    --text-strong: #f4f2ee;
+    --text-main: #c9c6c0;
+    --text-muted: #8a867f;
     
-    --btn-primary: #3a86ff;
-    --btn-secondary: #444444;
+    --btn-primary: #f4f2ee;
+    --btn-secondary: #1a1a1a;
     --btn-danger: #d32f2f;
-    --btn-hover: #555555;
+    --btn-hover: #262626;
     
-    --table-header: #252526;
-    --table-row-hover: #2a2d35;
-    --table-row-selected: #1e3a5f;
+    --table-header: #0f0f0f;
+    --table-row-hover: #1f1f1f;
+    --table-row-selected: #2e2d2a;
 
     --art-color: rgba(100, 100, 100, 0.4); 
     --guide-color: #555555; 
@@ -90,7 +91,7 @@
      * of itself resolves to nothing and takes the colour out of the UI with no
      * error anywhere - which is exactly what happened when a blanket replace of
      * the raw hex ran over the block that had just declared it. */
-    --ui-active: #6a6aff;
+    --ui-active: #f4f2ee;
     --selected: #2196f3;
     --selected-soft: rgba(33, 150, 243, 0.2);
     --selected-wash: rgba(33, 150, 243, 0.05);
@@ -149,11 +150,11 @@
      * 1px, and 4px now carries 224 of them.
      * border-radius:50% (circles) and the single 99px pill are untouched: those
      * are SHAPES, not sizes, and any ladder value would square their ends off. */
-    --r-2: 2px;
-    --r-4: 4px;
-    --r-6: 6px;
-    --r-8: 8px;
-    --r-10: 10px;
+    --r-2: 0px;
+    --r-4: 1px;
+    --r-6: 2px;
+    --r-8: 2px;
+    --r-10: 2px;
 
     /* ── Unified dimension & label style ──
      * Every dimension/label type (frame dims, wall/arch dims, OD tags,
@@ -221,6 +222,7 @@
      * DRAWING or the page, which is black linework, and a black outline there would
      * vanish into what it is outlining. Blue survives in light mode for that alone. */
     --accent: #1d1b18;
+    --on-accent: #ffffff;
     --accent-hover: #3b3833;
     --btn-primary: #1d1b18;
     --ui-active: #1d1b18;
@@ -378,7 +380,7 @@ input[type="text"], input[type="number"], input[type="date"], select { width: 10
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
 textarea { width: 100%; padding: 6px; border: 1px solid var(--border-color); border-radius: var(--r-4); box-sizing: border-box; font-size: var(--fs-75); resize: vertical; min-height: 28px; font-family: inherit; background: var(--bg-input); color: var(--text-strong);}
 
-.action-btn { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-4); font-size: var(--fs-70); font-weight: bold; color: white; cursor: pointer; transition: 0.2s; background: var(--accent); height: 26px; box-sizing: border-box;}
+.action-btn { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-4); font-size: var(--fs-70); font-weight: bold; color: var(--on-accent); cursor: pointer; transition: 0.2s; background: var(--accent); height: 26px; box-sizing: border-box;}
 .action-btn:hover { background: var(--accent-hover); }
 .action-btn:disabled, .action-btn[disabled] { 
     opacity: 0.4; 
@@ -408,9 +410,9 @@ textarea { width: 100%; padding: 6px; border: 1px solid var(--border-color); bor
  * "action-btn btn-secondary" would paint plain grey - which is exactly the
  * combination the wall-mode buttons use). Disabled is re-stated last because it
  * outranks being active: a control you cannot press must not look armed. */
-.action-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.action-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .action-btn.active:hover { background: var(--accent); filter: brightness(1.08); }
-.action-btn.active .svg-icon { stroke: #fff; }
+.action-btn.active .svg-icon { stroke: var(--on-accent); }
 .action-btn.active:disabled, .action-btn.active[disabled] {
     background: var(--border-color); color: var(--text-main); border-color: transparent;
 }
@@ -421,7 +423,7 @@ textarea { width: 100%; padding: 6px; border: 1px solid var(--border-color); bor
    outline. The outline makes the selected state unmistakable on glance — without
    it, the contrast against the toggle's own backplate was too subtle. */
 .unit-toggle button.active { background: var(--btn-secondary); color: var(--text-strong); box-shadow: 0 0 0 1px var(--accent) inset; }
-.light-theme .unit-toggle button.active { background: var(--accent); color: #fff; box-shadow: none; }
+.light-theme .unit-toggle button.active { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 /* Line-weight ladder — a .unit-toggle carrying SIX segments instead of two or
    three, so the labels have to give up their padding and bold to fit the same
    width. Tabular figures keep '.25' and '1' the same width, which is what stops
@@ -542,7 +544,7 @@ tr.multi-selected {
  * user can see at a glance which mode is active. */
 #dashViewToggle.active {
     background: var(--accent);
-    color: white;
+    color: var(--on-accent);
     border-color: var(--accent);
 }
 
@@ -550,7 +552,7 @@ tr.multi-selected {
  * the user can see at a glance that shadow suppression is on. */
 #outerShadowToggle.active {
     background: var(--accent);
-    color: white;
+    color: var(--on-accent);
     border-color: var(--accent);
 }
 /* When shadows are OFF (active state), dim the "shadow trail" rect in the
@@ -665,7 +667,7 @@ tr.multi-selected {
 
 .custom-dropdown-list { display: none; position: absolute; top: 100%; left: 0; width: 240px; background: var(--bg-panel); border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.3); max-height: 280px; overflow-y: auto; list-style: none; padding: 0; margin: 0; z-index: 1000; border-radius: var(--r-4);}
 .custom-dropdown-list li { padding: 5px 8px; font-size: var(--fs-70); cursor: pointer; border-bottom: 1px solid var(--border-color); color: var(--text-strong); background: var(--bg-panel); min-height: 32px; box-sizing: border-box; }
-.custom-dropdown-list li:hover { background: var(--accent); color: white; }
+.custom-dropdown-list li:hover { background: var(--accent); color: var(--on-accent); }
 select option { background: var(--bg-panel); color: var(--text-strong); }
 #bulkDropdownList { background: var(--bg-panel) !important; color: var(--text-strong); }
 #bulkDropdownList label { color: var(--text-strong) !important; }
@@ -789,7 +791,7 @@ select.no-arrow::-ms-expand { display: none; }
     opacity: 1;
     transform: scale(1.25);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     background: var(--accent);
 }
 .ds-insstrip > button:focus-visible { opacity: 1; transform: scale(1.25); outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -814,7 +816,7 @@ select.no-arrow::-ms-expand { display: none; }
 .ds-pagenum::-webkit-outer-spin-button,
 .ds-pagenum::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .ds-pagenum { -moz-appearance: textfield; appearance: textfield; }
-.ds-pagenum:hover, .ds-pagenum:focus { background: var(--accent); outline: none; }
+.ds-pagenum:hover, .ds-pagenum:focus { background: var(--accent); color: var(--on-accent); outline: none; }
 /* .nav-add-tab defaults to margin-left:10px for the old horizontal strip. */
 .elev-wall-rail .nav-add-tab { flex: 0 0 auto; margin: 8px; width: auto; }
 
@@ -945,7 +947,7 @@ select.no-arrow::-ms-expand { display: none; }
 }
 .layout-guide-btn.toggle-status.active {
     background: var(--accent);
-    color: white;
+    color: var(--on-accent);
     border-color: var(--accent);
 }
 
@@ -960,10 +962,10 @@ select.no-arrow::-ms-expand { display: none; }
  * designer reads "neither is on" and never learns the switch is there. */
 .wall-mode-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
 }
-.wall-mode-btn.active .svg-icon { stroke: #fff; }
+.wall-mode-btn.active .svg-icon { stroke: var(--on-accent); }
 .wall-mode-btn.active:hover { background: var(--accent); filter: brightness(1.08); }
 
 /* Emphasis container for Add & Arrange contents. Subtle background tint
@@ -1077,7 +1079,7 @@ select.no-arrow::-ms-expand { display: none; }
 .ul-meta { font-size: var(--fs-55); color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }
 #underlayControls .ul-primary, .ul-primary {
     display: block; width: 100%; padding: 5px 8px; font-size: var(--fs-60); font-weight: 700;
-    background: var(--accent, #3a86ff); border-color: var(--accent, #3a86ff); color: #fff;
+    background: var(--accent, #f4f2ee); border-color: var(--accent, #f4f2ee); color: var(--on-accent);
 }
 .ul-primary:hover { color: #fff; filter: brightness(1.12); }
 .ul-sec {
@@ -1091,7 +1093,7 @@ select.no-arrow::-ms-expand { display: none; }
 /* An ARMED mode reads as pressed. Place and Calibrate are modes that change what a
  * click on the wall does, so a button that looks identical on and off is how you end
  * up drawing a block when you meant to measure one. */
-.gz-btn-on { background: var(--accent, #3a86ff); border-color: var(--accent, #3a86ff); color: #fff; }
+.gz-btn-on { background: var(--accent, #f4f2ee); border-color: var(--accent, #f4f2ee); color: var(--on-accent); }
 .gz-btn-on:hover { color: #fff; }
 .gz-btn[disabled] { opacity: 0.4; cursor: default; }
 .gz-btn[disabled]:hover { color: var(--text-muted); border-color: var(--border-color); }
@@ -1106,7 +1108,7 @@ select.no-arrow::-ms-expand { display: none; }
     letter-spacing: 0.03em; text-transform: uppercase; line-height: 1;
 }
 .ctx-chip:hover { color: var(--text-strong); border-color: var(--text-muted); }
-.ctx-chip-on { border-color: var(--accent, #3a86ff); color: var(--accent, #3a86ff); }
+.ctx-chip-on { border-color: var(--accent, #f4f2ee); color: var(--accent, #f4f2ee); }
 /* The icon IS the shape, drawn the same way the block draws — a legend that can't
  * disagree with the thing it stands for. */
 .ctx-chip-ico { width: 18px; height: 13px; border: 1px solid currentColor; box-sizing: border-box; }
@@ -1132,7 +1134,7 @@ select.no-arrow::-ms-expand { display: none; }
     letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;
 }
 .ctx-cat:hover { color: var(--text-strong); }
-.ctx-cat-on { color: var(--accent, #3a86ff); border-color: var(--accent, #3a86ff); }
+.ctx-cat-on { color: var(--accent, #f4f2ee); border-color: var(--accent, #f4f2ee); }
 /* The palette scrolls too — Millwork and Furniture run to nine items each. Capped in
  * vh so a tall screen shows the whole group without one. */
 .ctx-palette { max-height: 26vh; overflow-y: auto; }
@@ -1233,7 +1235,7 @@ body:has(> #nextStep) .frame-toast-host { bottom: 64px; }
 .frame-toast-acts { display: flex; gap: 6px; margin-left: 4px; align-self: center; }
 .frame-toast-act { height: 22px; padding: 0 10px; font-size: var(--fs-60); font-weight: 700; border-radius: var(--r-4); cursor: pointer;
     border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); }
-.frame-toast-act:first-child { background: var(--btn-primary); border-color: transparent; color: #fff; }
+.frame-toast-act:first-child { background: var(--btn-primary); border-color: transparent; color: var(--on-accent); }
 @keyframes frame-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ========================================= */
@@ -1290,7 +1292,7 @@ input[type="color"]:hover { filter: brightness(1.12); }
     transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .frame-tab:hover { background: var(--btn-hover); color: var(--text-strong); }
-.frame-tab.active { background: var(--ui-active); color: #fff; border-color: var(--ui-active); }
+.frame-tab.active { background: var(--ui-active); color: var(--on-accent); border-color: var(--ui-active); }
 .frame-tab.active:hover { background: var(--ui-active); filter: brightness(1.08); }
 /* The elevation sidebar is 425px wide and holds three of these, so they lose the
  * side padding and share the width instead of overflowing it. */
@@ -1313,14 +1315,14 @@ input[type="color"]:hover { filter: brightness(1.12); }
 }
 .elev-cat-tabs > .frame-tab .svg-icon { width: 17px; height: 17px; }
 .elev-cat-tabs > .frame-tab:hover { background: var(--bg-input); color: var(--text-strong); }
-.elev-cat-tabs > .frame-tab.active, .elev-cat-tabs > .frame-tab.active:hover { background: var(--ui-active); color: #fff; }
+.elev-cat-tabs > .frame-tab.active, .elev-cat-tabs > .frame-tab.active:hover { background: var(--ui-active); color: var(--on-accent); }
 .elev-tab-n {
     position: absolute; top: 4px; right: 5px; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box;
     border-radius: var(--r-6); background: var(--bg-input); color: var(--text-main);
     font-size: var(--fs-55); font-weight: 700; line-height: 14px; letter-spacing: 0; text-align: center;
 }
 .elev-tab-n:empty { display: none; }
-.elev-cat-tabs > .frame-tab.active .elev-tab-n { background: rgba(255,255,255,0.22); color: #fff; }
+.elev-cat-tabs > .frame-tab.active .elev-tab-n { background: rgba(0,0,0,0.12); color: var(--on-accent); }
 /* The Art pane once held the Add & Arrange row; now a heading over the frame list with
  * the one action a new wall needs. */
 .elev-art-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 2px; }
@@ -1970,7 +1972,7 @@ input.frame-item-id-inline {
     top: -4px;
     right: -4px;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: var(--fs-55);
     font-weight: bold;
     line-height: 1;
@@ -2075,7 +2077,7 @@ input.frame-item-id-inline {
     transition: left 0.18s, transform 0.18s;
     box-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
-.pill-toggle.active .pill-toggle-knob { left: 16px; }
+.pill-toggle.active .pill-toggle-knob { left: 16px; background: var(--on-accent); }
 
 /* Selection highlight on the panel side — matches the frame outline color
  * (--selected blue). When a frame is hovered (or group-all is on), the matching
@@ -2092,7 +2094,7 @@ input.frame-item-id-inline {
 body.dragging-frame .compact-frame-item { transition: none; }
 .icon-btn { width: 26px; height: 26px; border-radius: var(--r-4); border: 1px solid transparent; cursor: pointer; color: var(--text-strong); display: flex; align-items: center; justify-content: center; background: transparent; transition: 0.2s; font-size: var(--fs-75); flex-shrink: 0; }
 .icon-btn:hover { background: var(--border-color); }
-.icon-btn.grouped { background: var(--accent) !important; color: white; }
+.icon-btn.grouped { background: var(--accent) !important; color: var(--on-accent); }
 /* Specific rules for the chain-link sync button on the dashboard mat row.
  * The generic .icon-btn.active fills the button blue with white icon —
  * but for the sync button, we only want the chain icon STROKE to be blue
@@ -2105,7 +2107,7 @@ button#matLinkBtn.active:hover { background: transparent !important; color: var(
 /* Generic "toggled-on" state for icon buttons. Uses the same accent treatment
  * as .grouped so any icon-style toggle button can use this class to show
  * active state. Used by the per-frame distance dim toggles (↑↓←→). */
-.icon-btn.active { background: var(--accent) !important; color: white; }
+.icon-btn.active { background: var(--accent) !important; color: var(--on-accent); }
 .dim-btn.active { background: var(--text-strong); color: var(--bg-main); border-color: var(--text-strong); }
 .frame-item-icons {
     /* Use CSS Grid with the same template as the header for guaranteed
@@ -2184,8 +2186,8 @@ button#matLinkBtn.active:hover { background: transparent !important; color: var(
 .arch-dim:hover .dim-drag-grip { opacity: 0.85; }
 
 /* Custom measured-line tool button active state */
-#lineToolBtn.active { background: var(--accent, #3a86ff); color: #fff; border-color: var(--accent, #3a86ff); }
-#lineToolBtn.active .svg-icon { stroke: #fff; }
+#lineToolBtn.active { background: var(--accent, #f4f2ee); color: var(--on-accent); border-color: var(--accent, #f4f2ee); }
+#lineToolBtn.active .svg-icon { stroke: var(--on-accent); }
 .custom-line { pointer-events: auto; cursor: move; }
 .custom-line .arch-label-new { pointer-events: auto; }
 
@@ -2499,7 +2501,7 @@ select.fp-cat-chip option { color: var(--text-strong); background: var(--bg-pane
 }
 button.cat-node { cursor: pointer; }
 button.cat-node:hover { border-color: var(--ui-active); }
-.cat-node-root { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cat-node-root { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .cat-node-root .cat-node-title, .cat-node-root .cat-node-sub { color: #fff; }
 .cat-node-set { border-left: 4px solid var(--warn); }
 .cat-node-layout { border-left: 4px solid color-mix(in srgb, var(--warn) 55%, transparent); }
@@ -2563,7 +2565,7 @@ button.cat-node:hover { border-color: var(--ui-active); }
 .jump-sub { font-size: var(--fs-60); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jump-chip { flex: 0 0 auto; height: 22px; padding: 0 8px; font-size: var(--fs-60); color: var(--text-main); background: transparent; border: 1px solid var(--border-color); border-radius: var(--r-4); cursor: pointer; }
 .jump-chip:hover { border-color: var(--ui-active); }
-.jump-row.active .jump-chip.default { background: var(--ui-active); border-color: var(--ui-active); color: #fff; }
+.jump-row.active .jump-chip.default { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); }
 .jump-none { padding: 18px 14px; font-size: var(--fs-70); color: var(--text-muted); }
 .jump-foot { padding: 7px 14px; font-size: var(--fs-55); color: var(--text-muted); border-top: 1px solid var(--border-color); }
 
@@ -2664,7 +2666,7 @@ button.cat-node:hover { border-color: var(--ui-active); }
 .next-step .ns-n { flex: none; font-size: var(--fs-55); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ui-active); font-weight: 700; }
 .next-step .ns-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .next-step button { flex: none; height: 24px; padding: 0 10px; font-size: var(--fs-65); cursor: pointer; border-radius: var(--r-4); border: 1px solid var(--border-color); background: transparent; color: var(--text-main); }
-.next-step .ns-go { background: var(--ui-active); border-color: var(--ui-active); color: #fff; }
+.next-step .ns-go { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); }
 .next-step .ns-x { padding: 0 7px; border: none; color: var(--text-muted); font-size: var(--fs-85); }
 
 /* ASKING FOR A NAME (18.11): the styled replacement for window.prompt(). */
@@ -2787,7 +2789,7 @@ button.cat-node:hover { border-color: var(--ui-active); }
 }
 .ds-dock.horiz .ds-dock-btn { width: 32px; height: 32px; }
 .ds-dock-btn:hover { background: var(--btn-hover); color: var(--text-strong); }
-.ds-dock-btn.active { background: var(--ui-active); color: #fff; }
+.ds-dock-btn.active { background: var(--ui-active); color: var(--on-accent); }
 .ds-dock-btn.active:hover { background: var(--ui-active); filter: brightness(1.08); }
 .ds-dock-btn.open { background: var(--btn-hover); }
 /* A tool with a flyout carries a small corner triangle, the way Miro and
@@ -2856,14 +2858,14 @@ button.cat-node:hover { border-color: var(--ui-active); }
     font-size: var(--fs-65); padding: 3px 6px; border-radius: var(--r-4); cursor: pointer; }
 .frame-tour .tour-list-step.seen { color: var(--text-muted); }
 .frame-tour .tour-list-step:hover { background: var(--bg-subpanel); }
-.frame-tour .tour-list-step.active { background: var(--ui-active); color: #fff; }
+.frame-tour .tour-list-step.active { background: var(--ui-active); color: var(--on-accent); }
 .frame-tour .tour-foot { display: flex; align-items: center; gap: 6px; }
 .frame-tour .tour-sp { flex: 1; }
 .frame-tour .tour-foot button { height: 28px; padding: 0 12px; font-size: var(--fs-70); border-radius: var(--r-4); cursor: pointer;
     border: 1px solid var(--border-color); background: transparent; color: var(--text-main); }
 .frame-tour .tour-foot button:disabled { opacity: 0.4; cursor: default; }
 .frame-tour .tour-foot .tour-steps-btn.active { border-color: var(--ui-active); color: var(--ui-active); }
-.frame-tour .tour-foot .tour-next { background: var(--ui-active); border-color: var(--ui-active); color: #fff; font-weight: 700; }
+.frame-tour .tour-foot .tour-next { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
     .frame-tour .tour-spot, .frame-tour .tour-card, .frame-tour .tour-fill { transition: none; }
     .frame-tour .tour-card.tour-nudge { animation: none; }
@@ -3006,7 +3008,7 @@ button.cat-node:hover { border-color: var(--ui-active); }
 .fb-pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .fb-code { margin-top: 5px; font-size: var(--fs-70); font-weight: 700; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fb-sub { font-size: var(--fs-60); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fb-used { position: absolute; left: 8px; top: 8px; padding: 1px 5px; font-size: var(--fs-55); font-weight: 700; color: #ffffff; background: var(--ui-active); border-radius: var(--r-4); }
+.fb-used { position: absolute; left: 8px; top: 8px; padding: 1px 5px; font-size: var(--fs-55); font-weight: 700; color: var(--on-accent); background: var(--ui-active); border-radius: var(--r-4); }
 .fb-star, .fb-more { position: absolute; right: 8px; width: 22px; height: 22px; padding: 0; font-size: var(--fs-85); line-height: 1; color: var(--text-muted); background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--r-4); cursor: pointer; }
 .fb-star { top: 8px; }
 .fb-more { top: 34px; opacity: 0; }
@@ -3116,7 +3118,7 @@ html.touch #nav-tabs-container, html.touch .draggable {
  * and turned for each side. */
 .touch-stick-arrow { position: absolute; width: 30px; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center;
     background: transparent; border: none; border-radius: 50%; color: var(--text-muted); cursor: pointer; z-index: 1; }
-.touch-stick-arrow.pressed, .touch-stick-arrow:active { background: var(--ui-active); color: #fff; }
+.touch-stick-arrow.pressed, .touch-stick-arrow:active { background: var(--ui-active); color: var(--on-accent); }
 .touch-stick-arrow-u { top: 1px; left: calc(50% - 15px); }
 .touch-stick-arrow-d { bottom: 1px; left: calc(50% - 15px); }
 .touch-stick-arrow-d svg { transform: rotate(180deg); }
@@ -3131,7 +3133,7 @@ html.touch #nav-tabs-container, html.touch .draggable {
 .touch-key { min-width: 58px; height: 40px; padding: 0 10px; font-size: var(--fs-70); font-weight: 700;
     color: var(--text-main); background: var(--bg-subpanel); border: 1px solid var(--border-color);
     border-radius: var(--r-6); cursor: pointer; -webkit-user-select: none; user-select: none; }
-.touch-key.active { background: var(--ui-active); border-color: var(--ui-active); color: #fff; }
+.touch-key.active { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); }
 .touch-key-del { color: var(--btn-danger); }
 
 /* PANELS FOLD AWAY (19.20): the dashboard item table (toggleDashTable) and the elevation
@@ -3273,7 +3275,7 @@ html.phone #dsRail { display: none; }
 html.phone #dsRail.phone-sheet { display: block; position: fixed; inset: 0 0 calc(var(--phone-tab-h) + var(--phone-safe-b)) 0;
     width: auto !important; z-index: 9050; padding: 56px 16px 16px !important; }
 html.phone.phone-sheet-open .phone-sheet-close { display: block; position: fixed; top: 10px; right: 12px; z-index: 9060;
-    height: 34px; padding: 0 16px; border-radius: var(--r-6); border: none; background: var(--accent); color: #fff; font-weight: 700; }
+    height: 34px; padding: 0 16px; border-radius: var(--r-6); border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 
 /* ── LANDSCAPE: look, don't edit. Walls and Deck fill the screen. ── */
 html.phone-land:not([data-phone-view="dashboard"]) #appShell { padding-bottom: 0; }
@@ -3359,7 +3361,7 @@ html.phone #frameBrowser .fb-card.side-open .fb-side { display: block; position:
 html.phone .fb-phone-btn { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; flex: none;
     background: var(--bg-subpanel); border: 1px solid var(--border-color); border-radius: var(--r-6); color: var(--text-main);
     font-size: var(--fs-70); font-weight: 700; cursor: pointer; }
-html.phone .fb-phone-btn.active { background: var(--ui-active); border-color: var(--ui-active); color: #fff; }
+html.phone .fb-phone-btn.active { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); }
 html.phone .fb-menu-btn { max-width: 46%; }
 html.phone .fb-menu-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.phone .fb-menu-btn .svg-icon { flex: none; width: 16px; height: 16px; }
@@ -3414,7 +3416,7 @@ html.phone .ds-tools-sticky { position: static !important; }
 html.phone[data-phone-view="dashboard"] .phone-snap { display: flex; position: fixed; z-index: 9050;
     right: 16px; bottom: calc(var(--phone-tab-h) + var(--phone-safe-b) + 16px);
     width: 56px; height: 56px; align-items: center; justify-content: center; padding: 0;
-    border-radius: 50%; border: none; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.35); cursor: pointer; }
+    border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px rgba(0,0,0,0.35); cursor: pointer; }
 html.phone[data-phone-view="dashboard"] .phone-snap .svg-icon { width: 26px; height: 26px; }
 html.phone[data-phone-view="dashboard"]:has(#view-dashboard.phone-detail) .phone-snap,
 html.phone.phone-sheet-open .phone-snap { display: none; }
@@ -3518,7 +3520,7 @@ html.phone.phone-sheet-open .phone-substrip { display: none !important; }
 .phone-decktab { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 6px; border: 1px solid var(--border-color); border-radius: var(--r-6);
     background: var(--bg-subpanel); color: var(--text-muted); font-size: var(--fs-75); font-weight: 600; cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.phone-decktab.active { background: var(--ui-active); border-color: var(--ui-active); color: #fff; }
+.phone-decktab.active { background: var(--ui-active); border-color: var(--ui-active); color: var(--on-accent); }
 .phone-decktab-menu { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 32px; padding: 0;
     border: 1px solid var(--border-color); border-radius: var(--r-6); background: var(--bg-subpanel); color: var(--text-strong); cursor: pointer; }
 .phone-decktab-menu .svg-icon { width: 18px; height: 18px; }
@@ -3689,7 +3691,7 @@ html.phone .frame-tour .tour-card { left: 8px !important; right: 8px !important;
 .lg-switch-track { position: relative; width: 26px; height: 14px; border-radius: var(--r-8); background: var(--border-color); transition: background 0.15s; }
 .lg-switch-knob { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-strong); transition: transform 0.15s; }
 .lg-switch.on .lg-switch-track { background: var(--accent); }
-.lg-switch.on .lg-switch-knob { transform: translateX(12px); background: #fff; }
+.lg-switch.on .lg-switch-knob { transform: translateX(12px); background: var(--on-accent); }
 .lg-switch:hover .lg-switch-lbl { color: var(--text-strong); }
 
 /* FLOOR PLAN LINE TOOL (19.55): the tip under the loupe, and a selected line's end handles. */
@@ -3814,7 +3816,7 @@ html.phone .frame-tour .tour-card { left: 8px !important; right: 8px !important;
 .fp-setup-toggle { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; color: var(--text-strong); font-size: var(--fs-65); font-weight: 700; cursor: pointer; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fp-setup-guide { flex: 0 0 auto; width: auto; height: 22px; padding: 0 9px; font-size: var(--fs-60); }
 .fp-setup-step { display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border-top: 1px solid var(--border-color); }
-.fp-setup-n { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-55); font-weight: 700; background: var(--ui-active); color: #fff; }
+.fp-setup-n { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-55); font-weight: 700; background: var(--ui-active); color: var(--on-accent); }
 .fp-setup-step.done .fp-setup-n { background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border-color); }
 .fp-setup-tx { flex: 1; min-width: 0; font-size: var(--fs-60); line-height: 1.4; color: var(--text-main); }
 .fp-setup-step.done .fp-setup-tx { color: var(--text-muted); }
@@ -3967,7 +3969,7 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .ig-layout figcaption { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-60); color: var(--text-muted); line-height: 1.35; }
 .ig-layout figcaption b { color: var(--text-strong); font-size: var(--fs-70); }
 .ig-layout.active { border-color: var(--ui-active); box-shadow: 0 0 0 1px var(--ui-active); }
-.ig-now { margin-left: 4px; padding: 1px 5px; border-radius: var(--r-4); background: var(--ui-active); color: #fff; font-size: var(--fs-55); font-weight: 600; }
+.ig-now { margin-left: 4px; padding: 1px 5px; border-radius: var(--r-4); background: var(--ui-active); color: var(--on-accent); font-size: var(--fs-55); font-weight: 600; }
 /* 20.99: Leader / Dashed, for the wall (Guides > Dimensions) and for one selected number. */
 .lg-mode-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; flex-wrap: wrap; }
 .lg-mode-row .frame-tabs { flex: none; margin-left: auto; }   /* 21.08: sized to its words, not a bar across the panel */
@@ -3978,7 +3980,7 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .dim-mode-pill { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 20px; display: flex; gap: 2px; padding: 2px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--r-6); box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 60; pointer-events: auto; white-space: nowrap; line-height: 1; }
 .dim-mode-pill button { height: 22px; padding: 0 9px; border: none; border-radius: var(--r-4); background: transparent; color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
 .dim-mode-pill button:hover { background: var(--bg-input); }
-.dim-mode-pill button.active { background: var(--ui-active); color: #fff; }
+.dim-mode-pill button.active { background: var(--ui-active); color: var(--on-accent); }
 /* 21.01: the breaker/install panel's Installation notes fold to one line; the deck's spec layout is one line. */
 .ig-notes-fold { margin: 10px 0 2px; border-top: 1px solid var(--border-color); padding-top: 8px; }
 .ig-notes-fold > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: var(--fs-65); font-weight: 600; color: var(--text-main); }
@@ -4058,7 +4060,7 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .wb-head p { margin: 0; font-size: var(--fs-65); color: var(--text-muted); line-height: 1.4; max-width: 640px; }
 .wb-sec { padding: 12px; border: 1px solid var(--border-color); border-radius: var(--r-8); background: var(--bg-input); margin-bottom: 12px; }
 .wb-cap { font-size: var(--fs-60); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-.wb-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ui-active); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; margin-right: 6px; vertical-align: middle; line-height: 1; }
+.wb-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ui-active); color: var(--on-accent); font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; margin-right: 6px; vertical-align: middle; line-height: 1; }
 .wb-type { display: grid; grid-template-columns: 1fr; gap: 2px; background: #fff; border-radius: var(--r-6); padding: 6px 12px; }
 .wb-type-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 30px; border-bottom: 1px solid #eee; }
 .wb-type-row:last-child { border-bottom: none; }
@@ -4070,7 +4072,7 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .frame-tab.wb-off { opacity: 0.55; }
 .wb-stage { position: relative; width: 100%; aspect-ratio: 936 / 540; flex: none; }
 .wb-tags { position: absolute; inset: 0; pointer-events: none; }
-.wb-tag { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ui-active); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; line-height: 1; transition: transform 0.12s; }
+.wb-tag { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ui-active); color: var(--on-accent); font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; line-height: 1; transition: transform 0.12s; }
 .wb-tag:hover, .wb-tag.lit { transform: translate(-50%, -50%) scale(1.25); }
 .wb-shapes { min-height: 0; overflow-y: auto; padding-right: 2px; }
 .wb-shapes .wb-cap { position: sticky; top: 0; background: var(--bg-input); padding-bottom: 4px; margin-bottom: 4px; z-index: 1; }
@@ -4092,3 +4094,24 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .wb-chip { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: var(--r-4); background: rgba(20,20,20,0.78); color: #fff; font-size: var(--fs-60); font-weight: 600; pointer-events: none; }
 /* 21.02: the 3 and 5 badges take room; the units summary gives it back (it ellipsizes) rather than wrapping Frame effects. */
 .proj-settings-row #projUnitsHost { flex-basis: 80px; }
+
+/* THE GALLERY PASS (21.10). "lets change it so its aligned with the other designs" (Jordan): the
+ * Farmboy site, the Ford catalogue and the Artist portal are ink and paper, square, hairline, with
+ * small spaced capitals for labels and Druk only for big names. The tokens above carry most of it
+ * (one emphasis: --accent is paper on the dark theme and ink on the light, text on it is
+ * --on-accent; corners 0 to 2px; inputs and buttons the panel's own colour so they read as
+ * outlines). These rules are the structure the tokens cannot say. */
+.section-title { font-family: var(--ui-font); font-weight: 600; font-size: 10px; letter-spacing: 0.16em; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+.section-title.section-title-static:hover { color: var(--text-muted); }
+details.lg-group > summary { letter-spacing: 0.14em; font-weight: 600; color: var(--text-muted); }
+.nav-tab { letter-spacing: 0.1em; }
+.nav-tab.active { background: transparent; color: var(--text-strong); border-bottom: 1px solid var(--text-strong); }
+.frame-tabs { gap: 0; }
+.frame-tabs > .frame-tab + .frame-tab { margin-left: -1px; }
+.frame-tab { background: transparent; font-weight: 500; letter-spacing: 0.02em; }
+.frame-tab.active { position: relative; z-index: 1; }
+.layout-guide-btn { background: transparent; }
+.layout-guide-btn:hover { background: transparent; border-color: var(--text-muted); }
+.lg-switch-track, .pill-toggle { border-radius: 999px; }
+input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus, textarea:focus { border-color: var(--text-strong); outline: none; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
