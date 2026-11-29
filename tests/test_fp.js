@@ -769,7 +769,8 @@ const fs = require('fs');
       if (body.indexOf("cb.type = 'checkbox'") < 0) throw new Error('it is not a checkbox, so it does not read like the settings around it');
       // ABOVE Dual units, and in BOTH spec modes: a flat graphic is split onto its own
       // egdDetail sheet whatever the mode, so the page exists in each of them.
-      const calls = (A.match(/_dsPrintOutputInto\\(head, desc\\)/g) || []).length;
+      // UPDATED 21.06: the per-piece panel draws it into its ON THIS PAGE group (gPage).
+      const calls = (A.match(/_dsPrintOutputInto\\((head|gPage), desc\\)/g) || []).length;
       if (calls < 2) throw new Error('the control is missing from one of the spec modes (' + calls + ' of 2)');
       A.split('_dsPrintOutputInto(head, desc)').slice(1).forEach((after, n) => {
         const d = after.indexOf('_dsDualUnitInto(head)');
@@ -830,7 +831,7 @@ const fs = require('fs');
       // And the hint names which graphic it is talking about when there is more than one.
       if (body.indexOf("(r.id || '')") < 0) throw new Error('the per-graphic hint does not say which graphic');
       // Both call sites hand over the descriptor.
-      if ((A.match(/_dsPrintOutputInto\\(head, desc\\)/g) || []).length < 2) throw new Error('a call site still passes a row');
+      if ((A.match(/_dsPrintOutputInto\\((head|gPage), desc\\)/g) || []).length < 2) throw new Error('a call site still passes a row');
     });
 
     // ── Wall mode indicator (16.90) ─────────────────────────────────────────

@@ -161,6 +161,19 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   call them. A tag's number IS a `WB_SETTINGS` key; numbers 1 to 5 are badged on the left by `_wbNumberSettings`, re-run
   at the end of every left-column builder (`_dsRenderPresetBar`, `_dsTypeDefaultsInto`, `_dsDeckFooterInto`) or a redraw
   drops them. An unticked kind stays, dimmed (`excluded`); a kind the deck has none of is dimmed too (`_wbInDeck`).
+- **THE PER-PIECE PANEL IS THREE GROUPS ON ONE SCREEN (21.06, `_dsPanelGroup`).** ON THIS PAGE (Show on page
+  ticks in two columns, Long wall drawing, Add text box), PAGES (breaker switch, Share a page with, catalogue
+  Options folded), WHOLE DECK (deck layout line, Units), Page appearance folded last. Not sticky. No piece card
+  (Edit in Items on the SPEC line). `_dsUnitPagesInto(host, desc, parts)` draws a subset for the groups; left
+  out, the group page panel still gets one block. The breaker is `_dsSwitch` (.lg-switch); scope and options
+  render only while on, and `_dsBreakerToggleInto` returns early when the row exists. Revert to live preview
+  is gone (the live render IS the built one).
+- **POINT AT A CONTROL, ITS PART IS OUTLINED (21.06, `_dsSlotHiSet`).** Controls carry `data-slot-hi` (frame,
+  plan, elev, spec); one document mouseover outlines matching rects. The drawers record parts with
+  `_specSlotMark(doc, ...)` beside every `SAMPLE.mark`, and `_specSwatchBox` records a reserved box.
+  **THE PICTURE CARRIES ITS RECTS:** `renderSpecPageCanvas` sets `cv._rects`; the centre page keeps them as
+  `page._rects` (`_dsBuiltRects` for a built picture), and `_dsPageRects` prefers them over the shared maps,
+  which a stray render of the same key could overwrite with another layout.
 - **CHANGE IT ON THE PAGE (21.05, `_dsArtHotspots`).** Every piece in `_specArtRects` gets a hover layer on a
   spec page: Change frame (`selectDashRow` + `openFrameBrowser`, not for flat graphics or sourced objects) and
   Replace / Add image (`_dsPlaceArtFile`, the one image path the drop also uses). The layer is

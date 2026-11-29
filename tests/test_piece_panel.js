@@ -95,12 +95,15 @@ const path = require('path');
       const p = S.indexOf('function _fbPick(rec) {');
       if (S.slice(p, S.indexOf('function loadDashCustomSwatch', p)).indexOf('_pieceRefreshAll()') < 0) throw new Error('a frame pick does not refresh the panel');
     });
-    __check('EXACT ASK: a one-piece spec page leads Deck Studio\\'s Page tab with that piece', () => {
+    // CHANGED 21.06: "I do not think we need the art spec in the right panel since it's labelled in
+    // the spec page" (Jordan). The deck card is gone; a one-piece spec page offers Edit in Items.
+    __check('a one-piece spec page offers Edit in Items, and no piece card, in Deck Studio\\'s Page tab', () => {
       setup();
       const S = window.__src;
       const i = S.indexOf('function _dsRenderTools() {');
       const body = S.slice(i, S.indexOf('// WHERE THIS PAGE SITS', i));
-      if (body.indexOf("_pieceInspectorInto(t, desc.row, 'deck')") < 0) throw new Error('not built in the Page tab');
+      if (body.indexOf("_pieceInspectorInto(t, desc.row, 'deck')") >= 0) throw new Error('the piece card is back in the Page tab');
+      if (body.indexOf("_pieceOpenAll(row0, 'deck')") < 0) throw new Error('no Edit in Items link');
       if (body.indexOf('desc.members.length > 1') < 0) throw new Error('a group page would show one of its pieces as if it were the page');
     });
     __check('All details from a deck page opens the dashboard on that row, with a way back to the page', () => {

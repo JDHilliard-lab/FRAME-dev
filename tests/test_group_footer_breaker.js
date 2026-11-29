@@ -234,7 +234,10 @@ const fs = require('fs');
       if (tips(grp).indexOf('A/B/C spec page') < 0) throw new Error('group wording missing from the help: ' + tips(grp));
       // and the group branch of the tools panel must actually call it
       if (!/_dsBreakerToggleInto\\(head, true\\)/.test(window.__appSrc)) throw new Error('the Group A/B/C tools branch never calls _dsBreakerToggleInto');
-      if (!/_dsBreakerToggleInto\\(head, false\\)/.test(window.__appSrc)) throw new Error('the Per-piece tools branch never calls _dsBreakerToggleInto');
+      // UPDATED 21.06: the per-piece panel's breaker is its own switch row (PAGES group), with the
+      // same Elevation only and skip-flat options under it while it is on.
+      if (window.__appSrc.indexOf("_dsUnitPagesInto(gPages, desc, { label: true, pages: true, breaker: true") < 0) throw new Error('the Per-piece tools branch has no breaker control');
+      if (window.__appSrc.indexOf('_dsBreakerSubOptsInto(row, true)') < 0) throw new Error('the breaker row lost its options');
     });
 
     __check('the checkbox writes elevBreakers / breakerNoPlan straight through', () => {

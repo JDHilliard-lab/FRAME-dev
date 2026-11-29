@@ -73,19 +73,28 @@ const path = require('path');
         if (!e.querySelector('[data-piece-field="extW"]') || !e.querySelector('[data-piece-act="frame"]')) throw new Error('the wall panel lost size or frame');
       });
       const unitDesc = () => ({ kind: 'spec', type: 'perPiece', title: 'ART.1', row: dashProjectData[0], members: [dashProjectData[0]], _ovKey: 'ART.1', _unitKey: 'ART.1' });
-      __check('EXACT ASK: ONE breaker control, Off / This piece / Every set, sub-options under it', () => {
+      // UPDATED 21.06: the row is an on/off switch; This piece only / Every set and the two options
+      // show only while it is on (test_panel_one_screen.js has the rest).
+      __check('EXACT ASK: ONE breaker control: a switch, and its options only while it is on', () => {
         dashProjectData = [mkRow({ id: 'ART.1', extW: 24, extH: 30 })];
         editorialContent.elevBreakers = false; delete editorialContent.unitBreakers;
         const head = document.createElement('div');
         _dsUnitPagesInto(head, unitDesc());
         _dsBreakerToggleInto(head, false);
         if (head.textContent.indexOf('Add elevation breaker page') >= 0) throw new Error('the deck-wide tick box is still drawn beside the row');
-        const segs = Array.from(head.querySelectorAll('#dsUnitBreaker button')).map(b => b.textContent).join('|');
-        if (segs !== 'Off|This piece|Every set') throw new Error('row: ' + segs);
-        const row = head.querySelector('#dsUnitBreakerRow');
+        const sw = head.querySelector('#dsUnitBreaker');
+        if (!sw || sw.getAttribute('role') !== 'switch' || sw.getAttribute('aria-checked') !== 'false') throw new Error('no off switch');
+        if (head.querySelector('#dsBreakerNoPlan') || head.querySelector('#dsUnitBreakerScope')) throw new Error('options shown while off');
+        editorialContent.unitBreakers = { 'spec:ART.1': true };
+        const on = document.createElement('div');
+        _dsUnitPagesInto(on, unitDesc());
+        _dsBreakerToggleInto(on, false);
+        const segs = Array.from(on.querySelectorAll('#dsUnitBreakerScope button')).map(b => b.textContent).join('|');
+        if (segs !== 'This piece only|Every set') throw new Error('scope: ' + segs);
+        const row = on.querySelector('#dsUnitBreakerRow');
         if (!row.querySelector('#dsBreakerNoPlan') || !row.querySelector('#dsBreakerSkipFlat')) throw new Error('sub-options not under the row');
-        if (head.querySelectorAll('input[type=checkbox]').length !== 2) throw new Error(head.querySelectorAll('input[type=checkbox]').length + ' tick boxes');
-        if (!head.querySelector('#dsBreakerNoPlan').disabled) throw new Error('sub-options live with no breaker on');
+        if (on.querySelectorAll('input[type=checkbox]').length !== 2) throw new Error(on.querySelectorAll('input[type=checkbox]').length + ' tick boxes');
+        delete editorialContent.unitBreakers;
       });
       __check('the row writes the right thing: Every set is the deck, This piece is only this one', () => {
         editorialContent.elevBreakers = false; delete editorialContent.unitBreakers;

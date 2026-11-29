@@ -116,7 +116,8 @@ const path = require('path');
 
     __check('the panel offers it in Per-piece AND Group A/B/C', () => {
       const S = window.__appSrc;
-      const n = S.split('_dsPieceTextInto(t, desc);').length - 1;
+      // UPDATED 21.06: the per-piece panel adds it as a compact row in its ON THIS PAGE group.
+      const n = S.split('_dsPieceTextInto(t, desc);').length - 1 + S.split('_dsPieceTextInto(gPage, desc, true);').length - 1;
       if (n !== 2) throw new Error('expected 2 call sites, found ' + n);
       const g = S.indexOf('THE GROUP CARDS ARE GONE'), p = S.indexOf('THE PICTURE CARDS ARE GONE FROM THE PER-PIECE PANEL');
       const before = (i) => S.lastIndexOf('_dsPieceTextInto(t, desc);', i) > S.lastIndexOf('t.appendChild(head);', i) - 200;

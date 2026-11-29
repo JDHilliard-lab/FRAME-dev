@@ -3924,6 +3924,21 @@ html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
 .ds-art-hot-btn:hover { filter: brightness(1.1); }
 .ds-art-hot-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--selected); font-size: var(--fs-70); font-weight: 600; opacity: 0; transition: opacity 0.12s; }
 .ds-art-hot.hot .ds-art-hot-hint { opacity: 1; }
+/* 21.06: the spec page panel in three captioned groups, on one screen (_dsPanelGroup). */
+.ds-pgroup { padding: 9px 0 8px; border-top: 1px solid var(--border-color); }
+.ds-pgroup-h { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-55); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.ds-pgroup-note { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 0.85; }
+.ds-slot-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+.ds-slot-grid label { min-width: 0; }
+#dsToolsPageBody [data-slot-hi] { border-radius: var(--r-4); }
+#dsToolsPageBody [data-slot-hi]:hover { background: var(--bg-input); }
+.ds-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-65); font-weight: 600; color: var(--text-main); min-height: 22px; }
+.ds-switch-row-tx { display: flex; align-items: center; }
+.ds-text-row { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.ds-text-row-l { display: flex; align-items: center; font-size: var(--fs-65); color: var(--text-main); }
+.ds-edit-items { display: block; margin: 1px 0 1px; padding: 0; }
+.ds-slot-hi { position: absolute; z-index: 4; pointer-events: none; outline: 2px solid var(--selected); outline-offset: 2px; background: rgba(33, 150, 243, 0.08); border-radius: var(--r-2); }
+.ds-slot-hi-tag { position: absolute; left: 0; top: -22px; padding: 2px 6px; border-radius: var(--r-4); background: var(--selected); color: #fff; font-size: var(--fs-60); font-weight: 600; white-space: nowrap; }
 .piece-insp-tip { font-size: var(--fs-60); color: var(--text-muted); line-height: 1.4; margin: 6px 0 2px; }
 .ds-plan-backlink.ds-wall-edit:hover { outline-color: rgba(33, 150, 243, 0.45); }
 
