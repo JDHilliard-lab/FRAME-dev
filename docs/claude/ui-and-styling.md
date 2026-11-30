@@ -398,3 +398,5 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   The UI-size zoom rule targets `body > #nextStep` only, or the header bar would be zoomed twice.
 - **VIEW TAB NAMES (21.01): Deck / Items / Walls.** Tooltips keep "the Frame Dashboard" / "the Elevation view".
 
+- **AN ICON TAB CAN CARRY ITS NAME UNDER IT (21.20, `.tab-captioned` + `.tab-cap`)**: Deck Studio's view tabs and the
+  Settings tabs. Keep `title` and `aria-label` too.

@@ -99,6 +99,21 @@ const path = require('path');
         if (host.querySelectorAll('input[type=color]').length !== 5) throw new Error('colour per stage');
         if (host.innerHTML.indexOf('Back to black') >= 0) throw new Error('per-stage reset is back (All black does it)');
       });
+      // 21.20: "keep the TBD but maybe have some instant fill text to choose from" (Jordan).
+      __check('EXACT ASK 21.20: What happens has quick choices, the stage approvals first', () => {
+        const c = _tlWhatChoices({ label: 'Concept', milestones: ['Concept Approval'] });
+        if (c[0] !== 'Concept Approval') throw new Error('first: ' + c[0]);
+        if (c.indexOf('Kick-off meeting') < 0 || c.indexOf('Installation') < 0) throw new Error(c.join(','));
+        if (c.length !== new Set(c).size) throw new Error('duplicates');
+        const host = document.createElement('div'); document.body.appendChild(host);
+        editorialContent.timelineDates = true; _tlPanelPillsInto(host, null);
+        const card = host.querySelectorAll('.tl-stage')[1];
+        const what = card.querySelector('input[placeholder^="What happens"]');
+        const dl = what && card.querySelector('datalist#' + what.getAttribute('list'));
+        if (!dl || dl.querySelectorAll('option').length < 10) throw new Error('no list on What happens');
+        if (dl.querySelector('option').value !== (_timelineStages()[1].milestones[0] || TL_WHAT_CHOICES[0])) throw new Error('not approvals first');
+        if (card.querySelector('input[list=tlDateChoices]').value !== 'Q1 2027' && !_tlNoteRows(1).length) throw new Error('date field');
+      });
     })();
   `;
   const quiet = console.error; console.error = () => {};

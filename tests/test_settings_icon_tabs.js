@@ -18,11 +18,14 @@ const path = require('path');
     _autosaveToldUser = true; scheduleAutosave = () => {}; pushHistory = () => {};
     openAppSettings('units');
     const tabs = Array.from(document.querySelectorAll('#appSettingsTabs [data-settings-tab]'));
-    __check('EXACT ASK: the four Settings tabs are icons, with no words on them', () => {
+    __check('EXACT ASK: the four Settings tabs are icons, with only their name under them (21.20)', () => {
       if (tabs.length !== 4) throw new Error(tabs.length + ' tabs');
       tabs.forEach(b => {
         if (!b.querySelector('svg.svg-icon')) throw new Error(b.getAttribute('data-settings-tab') + ' has no icon');
-        if (b.textContent.trim()) throw new Error(b.getAttribute('data-settings-tab') + ' still reads ' + b.textContent);
+        // 21.20: the name now sits UNDER the icon in a caption ("maybe we need text under the icons", Jordan);
+        // no other words on the tab.
+        const cap = b.querySelector('.tab-cap');
+        if (!cap || b.textContent.trim() !== cap.textContent.trim() || cap.textContent.trim() !== b.getAttribute('aria-label')) throw new Error(b.getAttribute('data-settings-tab') + ' reads ' + b.textContent);
       });
     });
     __check('each icon keeps its name as the accessible name and the tooltip', () => {

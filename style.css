@@ -4125,3 +4125,7 @@ details.lg-group > summary { letter-spacing: 0.14em; font-weight: 600; color: va
 .lg-switch-track, .pill-toggle { border-radius: 999px; }
 input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus, textarea:focus { border-color: var(--text-strong); outline: none; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+
+/* 21.20: an icon tab with its name under it (Deck Studio's view tabs, the Settings tabs). */
+.frame-tab.tab-captioned { flex-direction: column; gap: 2px; height: auto !important; min-height: 34px; padding: 4px 10px 3px !important; width: auto !important; min-width: 52px; }
+.frame-tab.tab-captioned .tab-cap { font-family: var(--ui-font); font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
