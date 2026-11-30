@@ -219,3 +219,4 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **A SET'S FRAME FACTS APPLY BEFORE ITS PICTURE (19.59).** `applySwatchToRow(..., null)` writes code, width,
   colour, product (floater), inset, depth, rabbet and leaves the swatch fields; `_salonFrameDress` calls it for every
   pending row, so a floater is a floater while its swatch loads, and if it never does.
+- **A FONT FILE IS LISTED ONLY IF IT SHIPS (21.13).** `PDF_FONT_FACES` and `_loadEditorBrandFontsInner` name files in `fonts/`; add the line and the file together (`test_font_files_exist.js`). Druk is licensed in Bold only; Messina Bold Italic exists only as a CFF `.otf`, which jsPDF cannot embed, so bold italic prints as Messina Bold.
