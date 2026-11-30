@@ -130,6 +130,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (3) `#alignModal` is NOT a `.frame-modal` (no scrim, `pointer-events:none`; the shell
   would eat clicks on the wall). `test_modal_shell.js` is plain Node reading source; a
   `new RegExp('…\s…')` built from a string loses its backslash there. Use `indexOf`.
+- **A WHITE PAGE PREVIEW TAKES `--sheet-edge` / `--sheet-shadow` (21.11)**, not `--border-color`: the light
+  theme's hairline is near-white, so a page on a white panel vanished. Dark keeps the plain border.
+  Used by the Workbench page, the template preview card and unselected rail thumbnails.
 - **ONE EMPHASIS, INK AND PAPER (21.10, the gallery pass; aligned with the Farmboy site, the Ford catalogue,
   the Artist portal).** `--accent` and `--ui-active` are ONE colour per theme: paper `#f4f2ee` on the dark theme,
   ink `#1d1b18` on the light. Text and icons on an accent fill read **`--on-accent`** (`#141414` dark, `#fff`

@@ -13,6 +13,8 @@
     --accent: #f4f2ee; 
     --accent-hover: #ffffff;
     --on-accent: #141414;   /* 21.10: text and icons on an accent fill (paper on ink, ink on paper) */
+    --sheet-edge: var(--border-color);   /* 21.11: the edge of a white page preview */
+    --sheet-shadow: none;
     --bg-main: #141414;
     --bg-nav: #0f0f0f;
     --bg-panel: #1a1a1a;
@@ -223,6 +225,9 @@
      * vanish into what it is outlining. Blue survives in light mode for that alone. */
     --accent: #1d1b18;
     --on-accent: #ffffff;
+    /* 21.11: a white page preview on white or paper needs a real edge, not the hairline */
+    --sheet-edge: #9a9285;
+    --sheet-shadow: 0 1px 4px rgba(29, 27, 24, 0.16);
     --accent-hover: #3b3833;
     --btn-primary: #1d1b18;
     --ui-active: #1d1b18;
