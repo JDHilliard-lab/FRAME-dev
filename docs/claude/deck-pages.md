@@ -848,3 +848,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   writes `_tlWriteNotes`. Unset means on iff any stage has a date (old projects). Turning on writes TBD into empty
   stages; `_timelinePreflight` warns while one reads TBD. The panel is `_tlPanelPillsInto`: Style and type folded,
   one card per stage, the stem select beside the approvals. 737 off / 776 on, against 777 of room at 1900x930 (21.20, after the captioned view tabs). What happens has a quick-pick menu (`_tlWhatChoices`: the stage approvals, then `TL_WHAT_CHOICES`). NEVER A NATIVE DATALIST (21.21): Chrome filters it by the typed value, so a TBD date offered only TBD; the date is a `.tl-date-btn` opening `_frameMenu`, and `.frame-menu` scrolls past the screen height.
+- **A PAGE PANEL FITS ON ONE SCREEN (21.22): measure, then fold, inline or move to a ?; never remove.** At 1900x930
+  the room is 777 (`#dsTools.clientHeight` vs `#dsToolsPageBody.scrollHeight`): install 738, catalogue breaker 756,
+  catalogue spec 776. Install/breaker sliders are one `.ig-slider-row` (84px `.ig-slider-lbl` so tracks align);
+  Detail and Close-up controls sit on their `secLbl` line; Show on this page is `#igShowFold` (closed, session
+  `_igShowOpen`, chip `#igShowCount`; a close-up page forces it open). A breaker page's head calls
+  `_dsUnitPagesInto` with `{label, breaker}` only: Long wall and Share a page change the SPEC page. Text boxes' placeholder
+  sentence and the breaker explanation are on their ?. Adding a row to one of these panels: remeasure.

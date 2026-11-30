@@ -3993,6 +3993,9 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 .ig-notes-fold > summary::before { content: ''; width: 0; height: 0; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform 0.12s; }
 .ig-notes-fold[open] > summary::before { transform: rotate(90deg); }
 .ig-notes-n { padding: 1px 6px; border-radius: var(--r-4); background: var(--bg-input); color: var(--text-muted); font-size: var(--fs-55); font-weight: 600; }
+/* 21.22: an install/breaker slider is one line: label, ?, track, value. Fixed label width so the tracks line up. */
+.ig-slider-row .ig-slider-lbl { flex: 0 0 84px; line-height: 1.15; }
+.ig-slider-row input[type="range"] { min-width: 50px; }
 .ig-notes-body { padding-top: 4px; }
 .ds-deck-mode-line { display: flex; align-items: center; gap: 5px; font-size: var(--fs-65); color: var(--text-muted); margin-bottom: 8px; }
 .ds-deck-mode-line b { color: var(--text-main); }
