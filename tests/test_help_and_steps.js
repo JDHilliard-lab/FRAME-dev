@@ -95,7 +95,8 @@ check('every control Help names by its label exists in the app', async () => {
     // the ones the new text names outright; each must appear in index.html or
     // app.js exactly as the button, tab or heading spells it.
     const ui = HTML + APP;
-    const named = ['Add &amp; Arrange', 'Push to Wall', 'Send', 'Open full markup tool', 'Upload floor plan', 'Change plan', '+ Level',
+    // 21.15: 'Push to Wall' and 'Send' left this list with the control (removed).
+    const named = ['Add &amp; Arrange', 'Open full markup tool', 'Upload floor plan', 'Change plan', '+ Level',
         '+ Add option', 'Options map', 'All-options page', 'ART WALL', 'EGD WALL', 'WF WALL', '+ Add Wall', 'Generate PDF',
         'Run Preflight', 'Bulk Edit', 'Apply to Selected', '+ Add client elevation', 'Calibrate', 'Un-stretch',
         'Fill wall', 'Floorplan order', 'Include pages', 'SHOW ON PAGE', 'Frame corner', 'Moulding profile',

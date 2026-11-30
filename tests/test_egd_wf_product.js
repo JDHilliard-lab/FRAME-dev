@@ -339,9 +339,10 @@ const path = require('path');
       const i = S.indexOf('function importSelectedFramesBulk');
       const b1 = S.slice(i, S.indexOf('\\nfunction ', i + 10));
       if (b1.indexOf('fitFlatGraphicToWall(') < 0) throw new Error('Add & Arrange does not auto-fit');
-      const j = S.indexOf('function pushFrameToElevation');
+      // 21.15: Push to Wall is gone; + Add Wall's flat-graphic wall is the second placement path.
+      const j = S.indexOf('function _flatGraphicWall');
       const b2 = S.slice(j, S.indexOf('\\nfunction ', j + 10));
-      if (b2.indexOf('fitFlatGraphicToWall(') < 0) throw new Error('Push to Wall does not auto-fit');
+      if (j < 0 || b2.indexOf('fitFlatGraphicToWall(') < 0) throw new Error('+ Add Wall does not auto-fit a wallcovering');
       // And there is a button to re-run it when the wall or baseboard changes.
       if (typeof fitFlatGraphicsToWallAction !== 'function') throw new Error('no Fit to wall action');
       const html = window.__indexHtml;

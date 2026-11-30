@@ -106,7 +106,7 @@ run but passes alone is usually load timing: rerun before chasing it.
   Traps: the `isFrameless` branch of `renderFrameToCanvas` **ignores `opts.artworkImg` and
   `opts.wireframe`** (punches a hole), so don't copy it; the flat branch must sit **before** it.
   **Placement does NOT auto-fill a flat graphic**: `_shouldAutoFitFlat` gates both paths
-  (Push to Wall and Add & Arrange) and fills only in **EGD wall mode** AND **Wallcovering**,
+  (+ Add Wall's `_flatGraphicWall` and Add & Arrange) and fills only in **EGD wall mode** AND **Wallcovering**,
   because `fitFlatGraphicToWall` rewrites `row.extW`/`row.extH` irrecoverably. Window film is
   sized to the glass, never auto-filled. The **Fit to wall button is deliberately ungated**.
   An unfilled flat graphic must advance `startX` in the bulk importer or they stack at x=0.

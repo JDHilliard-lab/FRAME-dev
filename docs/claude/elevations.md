@@ -305,7 +305,8 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `annotationStyle` (renderers hold a reference; a file missing a newer field would leave it
   undefined), then `_normalizeAnnotationStyle()` + `applyAnnotationStyleToCSSVars()` +
   `saveAnnotationStyle()`. Never trust `fontFamily` from the file; it's derived.
-- **"New elevation for this graphic"** is an option in the *Push to Wall* selector, NOT a
+- **A flat graphic's own wall is made by + Add Wall (21.15, `_placementHang` -> `_flatGraphicWall`)**;
+  Push to Wall and its "New elevation for this graphic" option were removed. Still NOT a
   side effect of the product dropdown: `loadDashDataIntoControls` calls
   `handleDashProductChange` on every row selection, so creating walls there spawns/orphans
   walls and drifts `qty` (`recalculateDashboardQuantities` counts frames). New wall is

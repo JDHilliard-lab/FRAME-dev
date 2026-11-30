@@ -352,7 +352,7 @@ check('a plan detail has ONE delete, not three that disagree', async () => {
 });
 
 check('alerts were sorted by the house rule: nudges on a toast, failures in a box', async () => {
-    const nudge = ['That is the last row', 'Nothing selected', 'Pushed to wall', 'No wall chosen'];
+    const nudge = ['That is the last row', 'Nothing selected'];   // 21.15: 'Pushed to wall' / 'No wall chosen' went with Push to Wall
     nudge.forEach((t) => { if (APP.indexOf("_toast('" + t + "'") < 0) throw new Error('"' + t + '" is not a toast'); });
     const box = ['Image export failed', 'Could not load that swatch', 'Not a preset file'];
     box.forEach((t) => { if (APP.indexOf("showInfoModal('" + t + "'") < 0) throw new Error('"' + t + '" is not a modal'); });

@@ -90,10 +90,11 @@ const path = require('path');
     __check('BOTH placement paths go through the gate, not just one', () => {
       // Push to Wall and Add & Arrange's bulk import each had their own copy of the
       // auto-fit, so fixing one would have left the other resetting sizes.
-      const push = S.indexOf('function pushFrameToElevation');
+      // 21.15: Push to Wall is gone; + Add Wall's flat-graphic wall (_flatGraphicWall) replaced it.
+      const push = S.indexOf('function _flatGraphicWall');
       const bulk = S.indexOf('function importSelectedFramesBulk');
       if (push < 0 || bulk < 0) throw new Error('could not find both placement paths');
-      if (S.slice(push, push + 6000).indexOf('_shouldAutoFitFlat(') < 0) throw new Error('Push to Wall still fills unconditionally');
+      if (S.slice(push, push + 6000).indexOf('_shouldAutoFitFlat(') < 0) throw new Error('+ Add Wall still fills unconditionally');
       if (S.slice(bulk, bulk + 6000).indexOf('_shouldAutoFitFlat(') < 0) throw new Error('bulk import still fills unconditionally');
       // The old unconditional test must be gone from both.
       if (S.indexOf('if (_isFlatGraphic(newFrame.product)) fitFlatGraphicToWall(') >= 0) throw new Error('the unconditional bulk-import fill is back');

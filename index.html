@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=21.14">
+    <link rel="stylesheet" href="style.css?v=21.15">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -181,20 +181,10 @@
                         <div id="dash-frame-visual" class="frame-vis frame-vis-image" style="position:relative;">
                             </div>
                     </div>
-                    <div class="dash-toolbar" style="width:100%; margin-bottom:0; flex-shrink: 0; display:flex; gap:5px; flex-wrap:nowrap; align-items:center;">
+                    <div class="dash-toolbar" style="width:100%; margin-bottom:0; flex-shrink: 0; display:flex; gap:5px; flex-wrap:nowrap; align-items:center; justify-content:flex-end;">
                         
-                        <div style="display: flex; gap: 4px; align-items: center; flex: 1.6 1 0; min-width:0;">
-                            <div style="position: relative; flex: 1; min-width:0;">
-                                <select id="dashPushSelector" class="action-btn btn-secondary" style="font-size: var(--fs-70); justify-content: space-between; padding: 0 8px; width: 100%; -webkit-appearance: none; appearance: none; cursor:pointer;">
-                                    <option value="">-- Push to Wall --</option>
-                                </select>
-                                <svg class="svg-icon" style="width:12px; height:12px; position:absolute; right:8px; top:7px; pointer-events:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                            </div>
-                            <button class="action-btn" style="width:auto; font-size: var(--fs-70); padding: 0 9px; flex-shrink:0;" onclick="pushFrameToElevation()">Send</button>
-                        </div>
-                        
-                        <div style="width: 1px; height: 20px; background: var(--border-color); margin: 0 1px; flex-shrink:0;"></div>
-
+<!-- 21.15: Push to Wall and Send removed. + Add Wall hangs a code on its own wall (a wallcovering
+                             gets an EGD wall sized to it), and Add frames on a wall adds pieces to it. -->
                         <button class="action-btn btn-secondary" style="flex: 0 0 26px; padding:0;" title="Download Frame PNG" onclick="exportDashNativePNG()">
                             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 15V3M7 10l5 5 5-5M3 19h18"/></svg>
                         </button>
@@ -2358,9 +2348,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '21.14';</script>
-<script src="templates.js?v=21.14"></script>
-<script src="app.js?v=21.14"></script>
+<script>window.FRAME_HTML_VERSION = '21.15';</script>
+<script src="templates.js?v=21.15"></script>
+<script src="app.js?v=21.15"></script>
 
 </body>
 </html>

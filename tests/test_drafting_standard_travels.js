@@ -169,18 +169,19 @@ const path = require('path');
     });
 
     // ── 3. New elevation for this graphic ───────────────────────────────────
-    __check('EXACT ASK: Push to Wall offers a new elevation, for flat graphics only', () => {
+    // 21.15: Push to Wall was removed; its "New elevation for this graphic" moved into
+    // + Add Wall (_placementHang -> _flatGraphicWall). Same promises, new door.
+    __check('EXACT ASK: + Add Wall gives a flat graphic its own EGD wall, and framed art a plain one', () => {
       dashUnit = 'in'; elevUnit = 'in';
       const mk = (over) => Object.assign(JSON.parse(JSON.stringify(dashDefaultData)), over);
-      const opts = () => Array.from(document.querySelectorAll('#dashPushSelector option')).map(o => o.value);
       elevations = [{ name: 'W1', wallW: 185, wallH: 108, frames: [], personPos: { x: -60 } }];
-      dashProjectData = [mk({ id: 'ART.001' })];
-      dashSelectedRowIndex = 0;
-      populateDashPushSelector();
-      if (opts().indexOf('__new__') >= 0) throw new Error('a framed piece was offered its own wall');
-      dashProjectData = [mk({ id: 'EGD-1', product: 'Wallcovering (EGD)', extW: 185, extH: 104 })];
-      populateDashPushSelector();
-      if (opts().indexOf('__new__') < 0) throw new Error('a wallcovering was NOT offered its own wall');
+      dashProjectData = [mk({ id: 'ART.1', extW: 24, extH: 30 })];
+      const wa = _placementHang(_placementList().find(g => g.rows[0].id === 'ART.1').key);
+      if (!wa || wa.egdWall) throw new Error('a framed piece got an EGD wall');
+      elevations = [{ name: 'W1', wallW: 185, wallH: 108, frames: [], personPos: { x: -60 } }];
+      dashProjectData = [mk({ id: 'EGD.1', product: 'Wallcovering (EGD)', extW: 185, extH: 104 })];
+      const we = _placementHang(_placementList().find(g => g.rows[0].id === dashProjectData[0].id).key);
+      if (!we || !we.egdWall) throw new Error('a wallcovering did NOT get its own EGD wall');
     });
 
     __check('creating it sizes the wall for the graphic AND allows for the baseboard', () => {
@@ -188,28 +189,36 @@ const path = require('path');
       const mk = (over) => Object.assign(JSON.parse(JSON.stringify(dashDefaultData)), over);
       elevations = [{ name: 'W1', wallW: 185, wallH: 108, frames: [], personPos: { x: -60 } }];
       currentElevIndex = 0;
-      dashProjectData = [mk({ id: 'EGD-1', location: 'CELEBRATION', product: 'Wallcovering (EGD)', extW: 192, extH: 120 })];
+      dashProjectData = [mk({ id: 'EGD.1', location: 'CELEBRATION', product: 'Wallcovering (EGD)', extW: 192, extH: 120 })];
       dashSelectedRowIndex = 0;
-      populateDashPushSelector();
-      const sel = document.getElementById('dashPushSelector');
-      sel.value = '__new__';
-      const origAlert = window.alert; window.alert = () => {};
-      try { pushFrameToElevation(); } finally { window.alert = origAlert; }
+      _placementHang(_placementList().find(g => g.rows[0].id === dashProjectData[0].id).key);
       if (elevations.length !== 2) throw new Error('no elevation was created (' + elevations.length + ')');
-      const e = elevations[1];
+      const e = elevations.find(w => w.egdWall);   // walls sort by code after a placement (_codesSortWalls)
+      if (!e) throw new Error('no EGD wall');
       if (e.name !== 'CELEBRATION') throw new Error('the wall is not named after the piece: ' + e.name);
       if (!e.egdWall) throw new Error('the new wall is not in EGD mode, so the graphic would not be pinned');
       if (e.wallW !== 192) throw new Error('wall width should match the graphic: ' + e.wallW);
       // The graphic sits ABOVE the baseboard, so a wall exactly its height leaves
-      // nowhere for it and fit-to-wall would then shrink the graphic to suit — the
-      // wall driving the piece instead of the other way round.
+      // nowhere for it and fit-to-wall would then shrink the graphic to suit.
       if (e.wallH !== 124) throw new Error('wall height should be graphic + baseboard = 124, got ' + e.wallH);
-      // And the graphic is on it, filling it.
       const fr = (e.frames || [])[0];
-      if (!fr) throw new Error('the graphic was not pushed onto the new wall');
+      if (!fr) throw new Error('the graphic was not put on the new wall');
       if (fr.w !== 192 || fr.h !== 120) throw new Error('the graphic does not fill the wall: ' + fr.w + 'x' + fr.h);
       if (fr.x !== 0 || fr.y !== 4) throw new Error('the graphic is not seated on the baseboard: ' + fr.x + ',' + fr.y);
-      if (!Array.isArray(fr.dimTo)) throw new Error('dimTo is missing — initElevControls dereferences it unguarded');
+      if (!Array.isArray(fr.dimTo)) throw new Error('dimTo is missing');
+    });
+
+    __check('window film gets its wall but is never filled (sized to the glass)', () => {
+      dashUnit = 'in'; elevUnit = 'in'; elevBaseboardIn = 4;
+      const mk = (over) => Object.assign(JSON.parse(JSON.stringify(dashDefaultData)), over);
+      elevations = [{ name: 'W1', wallW: 185, wallH: 108, frames: [], personPos: { x: -60 } }];
+      dashProjectData = [mk({ id: 'WF.1', product: 'Window Film (WF)', extW: 50, extH: 40 })];
+      if (!_isFlatGraphic(dashProjectData[0].product)) throw new Error('test product name is not a flat graphic');
+      const w = _placementHang(_placementList().find(g => g.rows[0].id === dashProjectData[0].id).key);
+      const fr = w && w.frames[0];
+      if (!fr) throw new Error('no film on the wall');
+      if (fr.w !== 50 || fr.h !== 40) throw new Error('window film was resized: ' + fr.w + 'x' + fr.h);
+      if (dashProjectData[0].extW != 50) throw new Error('the typed size was rewritten');
     });
 
     __check('EXACT RISK: it is NOT fired from the product dropdown', () => {
@@ -221,13 +230,7 @@ const path = require('path');
       const i = S.indexOf('function handleDashProductChange');
       const body = S.slice(i, S.indexOf('\\nfunction ', i + 10));
       if (/elevations\\.push\\(/.test(body)) throw new Error('THE RISK: the product dropdown creates elevations');
-      // It DOES refresh the selector, which is how the option appears on row selection —
-      // and it must sit above the early returns, since the canvas and flat branches
-      // both return before the end.
-      if (body.indexOf('populateDashPushSelector()') < 0) throw new Error('the option would never appear when you select a flat row');
-      const at = body.indexOf('populateDashPushSelector()');
-      const firstReturn = body.indexOf('return;');
-      if (firstReturn >= 0 && at > firstReturn) throw new Error('the refresh sits after an early return, so some products never get it');
+      // (21.15: the selector refresh this check also pinned went with Push to Wall.)
     });
   `;
 
