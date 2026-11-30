@@ -77,6 +77,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   headless test processes alive).
   **Declared near the TOP of app.js, right after `_checkBuildPairing`**, so nothing reads
   `NAV_STEP_TIPS` or `_navBadgeTimer` in the TDZ.
+- **EVERY BOLD NAME IN THE HELP REFERENCE IS A REAL CONTROL (21.18, `test_help_names_real_2118`)**: searched
+  in index.html and app.js OUTSIDE `HELP_REFERENCE_DATA` (Help matching itself hid renames). Prose goes on
+  that test's PROSE list on purpose; the version history is exempt.
 - **THE GUIDED TOUR IS READ-ONLY AND ITS STEPS ARE DATA (`FRAME_TOUR`, `startTour`,
   `endTour`, `_tourGo`, `_tourTarget`).** Step = `{ch, view, target, prep, title, body}`;
   `prep` may only NAVIGATE. A step may also SHOW a dialog (21.16: `prep` opens it with nothing to

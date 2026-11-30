@@ -158,3 +158,7 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (design half filled, Ordered / Tracking Link / Delivered left for procurement).
   The tracker's Preferred Vendors tab holds logins: only the shop NAMES are in the code
   (`OBJECT_VENDOR_SUGGEST`). Never copy credentials into this public repo.
+
+- **A FRAME_API CALL REFUSES A KEY IT DOES NOT TAKE (21.18, `_apiUnknownKeys`).** `addItem` and `setItem` list
+  their keys; anything else returns `{error}` naming them, so a typo never silently does the default.
+  `addItem` takes `product` when it names an `ART_CATEGORY_TYPES` product. Add a new key to the list.

@@ -35,6 +35,9 @@ node tools/frame-driver.js stop
 slogan, contacts})`, `addPage({template, after, title, texts, images})`,
 `fillPage(key, {texts, images})`, `removePage(key)`, `setContentsEntry(key, {hide, label})`,
 `listContacts()`, `setContacts([names])`, `addItem`, `setItem`, `setArtwork`, `hang`.
+`addItem({category: 'framed'|'canvas'|'egd'|'wf', set, hang, location, widthIn, heightIn})`
+(`product: 'Wallcovering (EGD)'` also works); an unknown key comes back as `{error}` naming the
+keys it takes, so check every result for `error`.
 The cover, understanding, narrative, strategy and slogan pages are filled with `fillPage` too
 (`fixed:cover` etc.); the contents page writes itself.
 `texts` / `images` are arrays in slot order (null skips) or `{slot: value}` maps. An image is

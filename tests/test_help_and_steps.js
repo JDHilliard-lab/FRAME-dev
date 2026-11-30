@@ -94,11 +94,14 @@ check('every control Help names by its label exists in the app', async () => {
     // Help drifted by describing controls in words the UI does not use. These are
     // the ones the new text names outright; each must appear in index.html or
     // app.js exactly as the button, tab or heading spells it.
-    const ui = HTML + APP;
+    // 21.18: searched OUTSIDE Help. app.js holds Help itself, so every name Help used was
+    // always "found" and a renamed control (+ Add client elevation) was never caught.
+    const _ha = APP.indexOf('const HELP_REFERENCE_DATA'), _he = APP.indexOf('\n];', _ha);
+    const ui = HTML + APP.slice(0, _ha) + APP.slice(_he);
     // 21.15: 'Push to Wall' and 'Send' left this list with the control (removed).
     const named = ['Add &amp; Arrange', 'Open full markup tool', 'Upload floor plan', 'Change plan', '+ Level',
         '+ Add option', 'Options map', 'All-options page', 'ART WALL', 'EGD WALL', 'WF WALL', '+ Add Wall', 'Generate PDF',
-        'Run Preflight', 'Bulk Edit', 'Apply to Selected', '+ Add client elevation', 'Calibrate', 'Un-stretch',
+        'Run Preflight', 'Bulk Edit', 'Apply to Selected', '+ Add client sheet', 'Calibrate', 'Un-stretch',
         'Fill wall', 'Floorplan order', 'Include pages', 'SHOW ON PAGE', 'Frame corner', 'Moulding profile',
         'Unplaced', 'InDesign Script', 'Final Spec', 'Art Development', 'Install Guide', 'Catalogue', 'Wireframe',
         'Concept', 'Draft', 'Standard', 'Print', 'Copy details', 'Versions', 'Bulk Images', 'Save Project', 'Open Project'];
