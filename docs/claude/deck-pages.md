@@ -847,4 +847,4 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   through `_timelineNotes(i)`, which is empty while the switch is off; the panel reads `_tlNoteRows(i)` (raw) and
   writes `_tlWriteNotes`. Unset means on iff any stage has a date (old projects). Turning on writes TBD into empty
   stages; `_timelinePreflight` warns while one reads TBD. The panel is `_tlPanelPillsInto`: Style and type folded,
-  one card per stage, the stem select beside the approvals. 737 off / 776 on, against 777 of room at 1900x930 (21.20, after the captioned view tabs). What happens has a per-stage datalist (`_tlWhatChoices`: the stage approvals, then `TL_WHAT_CHOICES`).
+  one card per stage, the stem select beside the approvals. 737 off / 776 on, against 777 of room at 1900x930 (21.20, after the captioned view tabs). What happens has a quick-pick menu (`_tlWhatChoices`: the stage approvals, then `TL_WHAT_CHOICES`). NEVER A NATIVE DATALIST (21.21): Chrome filters it by the typed value, so a TBD date offered only TBD; the date is a `.tl-date-btn` opening `_frameMenu`, and `.frame-menu` scrolls past the screen height.

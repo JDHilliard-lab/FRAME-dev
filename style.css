@@ -4129,3 +4129,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 /* 21.20: an icon tab with its name under it (Deck Studio's view tabs, the Settings tabs). */
 .frame-tab.tab-captioned { flex-direction: column; gap: 2px; height: auto !important; min-height: 34px; padding: 4px 10px 3px !important; width: auto !important; min-width: 52px; }
 .frame-tab.tab-captioned .tab-cap { font-family: var(--ui-font); font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+
+/* 21.21: a long menu scrolls instead of running off the screen. */
+.frame-menu { max-height: calc(100vh - 16px); overflow-y: auto; }
+/* 21.21: the timeline date: a button that opens the list, showing its value like a field. */
+.tl-date-btn { flex: 0 0 96px; width: 96px; height: 22px; display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px; background: var(--bg-input); color: var(--text-strong); border: 1px solid var(--border-color); border-radius: var(--r-4); font-family: inherit; font-size: var(--fs-65); font-weight: 700; cursor: pointer; }
+.tl-date-btn:hover { border-color: var(--text-muted); }
+.tl-date-btn.empty .tl-date-val { color: var(--text-muted); font-weight: 400; }
+.tl-date-btn .tl-date-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-date-btn .tl-caret { font-size: var(--fs-55); color: var(--text-muted); }

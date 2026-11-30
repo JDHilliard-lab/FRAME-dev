@@ -56,8 +56,9 @@ const path = require('path');
       });
       __check('EXACT ASK: the list of choices is TBD, then quarters from now, then months', () => {
         const c = _tlDateChoices(new Date(2026, 10, 30));
-        if (c[0] !== 'TBD' || c[1] !== 'Q4 2026' || c[2] !== 'Q1 2027' || c[8] !== 'Q3 2028') throw new Error(c.slice(0, 9).join(','));
-        if (c[9] !== 'November 2026' || c.length !== 21) throw new Error(c.slice(9).join(','));
+        // 21.21: six quarters and six months, so the menu stays short.
+        if (c[0] !== 'TBD' || c[1] !== 'Q4 2026' || c[2] !== 'Q1 2027' || c[6] !== 'Q1 2028') throw new Error(c.slice(0, 7).join(','));
+        if (c[7] !== 'November 2026' || c[12] !== 'April 2027' || c.length !== 13) throw new Error(c.slice(7).join(','));
       });
       __check('Preflight warns for each date still reading TBD, and not once they are off', () => {
         editorialContent.timelineStyle = 'pills';
@@ -78,12 +79,13 @@ const path = require('path');
         if (!host.querySelector('[data-tl=dates].lg-switch.on')) throw new Error('no switch, or not on');
         const cards = host.querySelectorAll('.tl-stage');
         if (cards.length !== 5) throw new Error(cards.length + ' cards');
-        cards.forEach((c, i) => { const d = c.querySelector('input[list=tlDateChoices]'); if (!d) throw new Error('stage ' + i + ' has no date field'); });
-        if (!document.getElementById('tlDateChoices') || document.querySelectorAll('#tlDateChoices option').length < 10) throw new Error('no choices list');
+        cards.forEach((c, i) => { const d = c.querySelector('.tl-date-btn'); if (!d) throw new Error('stage ' + i + ' has no date button'); });
+        // 21.21: no native datalists (they filtered by what was typed, so TBD offered only TBD).
+        if (host.querySelector('datalist, input[list]') || document.getElementById('tlDateChoices')) throw new Error('a datalist is back');
         if (host.innerHTML.indexOf('Dates below the stage') >= 0 || host.innerHTML.indexOf('Q3 2023 | Installation') >= 0 && host.querySelector('textarea[placeholder*="|"]')) throw new Error('the syntax textarea is back');
         editorialContent.timelineDates = false; host.innerHTML = '';
         _tlPanelPillsInto(host, null);
-        if (host.querySelector('input[list=tlDateChoices]')) throw new Error('date fields shown while off');
+        if (host.querySelector('.tl-date-btn')) throw new Error('date fields shown while off');
         editorialContent.timelineDates = true;
       });
       __check('shorter: Style and type is folded, the stem sits with the approvals, one card per stage', () => {
@@ -100,19 +102,36 @@ const path = require('path');
         if (host.innerHTML.indexOf('Back to black') >= 0) throw new Error('per-stage reset is back (All black does it)');
       });
       // 21.20: "keep the TBD but maybe have some instant fill text to choose from" (Jordan).
-      __check('EXACT ASK 21.20: What happens has quick choices, the stage approvals first', () => {
+      __check('EXACT ASK 21.20/21.21: the date and What happens open full menus (no filtering), approvals first', () => {
         const c = _tlWhatChoices({ label: 'Concept', milestones: ['Concept Approval'] });
         if (c[0] !== 'Concept Approval') throw new Error('first: ' + c[0]);
         if (c.indexOf('Kick-off meeting') < 0 || c.indexOf('Installation') < 0) throw new Error(c.join(','));
         if (c.length !== new Set(c).size) throw new Error('duplicates');
+        editorialContent.timelineDates = true;
+        _tlWriteNotes(1, [{ date: 'TBD', text: 'x' }]);
         const host = document.createElement('div'); document.body.appendChild(host);
-        editorialContent.timelineDates = true; _tlPanelPillsInto(host, null);
+        _tlPanelPillsInto(host, null);
+        // 21.21: "the drop menus are buggy" (Jordan). Each list is the app's own menu and shows EVERY
+        // choice, whatever the field already holds.
         const card = host.querySelectorAll('.tl-stage')[1];
+        const db = card.querySelector('.tl-date-btn');
+        db.click();
+        let m = document.querySelector('.frame-menu');
+        const labels = m ? Array.from(m.querySelectorAll('button')).map(b => b.textContent.replace(/^[✓  ]+/, '').trim()) : [];
+        if (labels.length < 13 || labels.indexOf('TBD') < 0 || !labels.some(l => /^Q\\d \\d{4}$/.test(l)) || !labels.some(l => l.indexOf('Type a date') === 0)) throw new Error('date menu: ' + labels.join(','));
+        Array.from(m.querySelectorAll('button')).find(b => /Q\\d \\d{4}/.test(b.textContent)).click();
+        if (!/^Q\\d \\d{4}/.test(_tlNoteRows(1)[0].date)) throw new Error('pick did not land: ' + JSON.stringify(_tlNoteRows(1)));
+        if (_tlNoteRows(1)[0].text !== 'x') throw new Error('the blurb was lost picking a date');
+        const wb = card.querySelector('.tl-what-btn');
         const what = card.querySelector('input[placeholder^="What happens"]');
-        const dl = what && card.querySelector('datalist#' + what.getAttribute('list'));
-        if (!dl || dl.querySelectorAll('option').length < 10) throw new Error('no list on What happens');
-        if (dl.querySelector('option').value !== (_timelineStages()[1].milestones[0] || TL_WHAT_CHOICES[0])) throw new Error('not approvals first');
-        if (card.querySelector('input[list=tlDateChoices]').value !== 'Q1 2027' && !_tlNoteRows(1).length) throw new Error('date field');
+        what.value = 'Something typed'; wb.click();
+        m = document.querySelector('.frame-menu');
+        const w = Array.from(m.querySelectorAll('button')).map(b => b.textContent.trim());
+        const own = (_timelineStages()[1].milestones || [])[0];
+        if (own && w[0] !== own) throw new Error('approval not first: ' + w.slice(0, 3).join(','));
+        if (w.length < 10 || w.indexOf('Installation') < 0) throw new Error('blurb menu filtered: ' + w.join(','));
+        Array.from(m.querySelectorAll('button')).find(b => b.textContent.trim() === 'Installation').click();
+        if (_tlNoteRows(1)[0].text !== 'Installation' || what.value !== 'Installation') throw new Error('blurb pick did not land');
       });
     })();
   `;
