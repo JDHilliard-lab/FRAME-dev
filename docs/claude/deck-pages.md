@@ -843,3 +843,8 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   its own (`test_new_page_takes_template_name`).
 - **Presentation layout is deck-wide** and its label says "(whole deck)"; a set whose own One page /
   Page per piece differs from the deck says so under the set (`#dsUnitOverrideNote`).
+- **TIMELINE DATES ARE A SWITCH (21.19, `editorialContent.timelineDates`, `_tlDatesOn`).** Every renderer reads dates
+  through `_timelineNotes(i)`, which is empty while the switch is off; the panel reads `_tlNoteRows(i)` (raw) and
+  writes `_tlWriteNotes`. Unset means on iff any stage has a date (old projects). Turning on writes TBD into empty
+  stages; `_timelinePreflight` warns while one reads TBD. The panel is `_tlPanelPillsInto`: Style and type folded,
+  one card per stage, the stem select beside the approvals. 743 off / 781 on, against 783 of room at 1900x930.
