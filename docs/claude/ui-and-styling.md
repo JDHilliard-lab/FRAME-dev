@@ -81,7 +81,8 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `endTour`, `_tourGo`, `_tourTarget`).** Step = `{ch, view, target, prep, title, body}`;
   `prep` may only NAVIGATE. A step may also SHOW a dialog (21.16: `prep` opens it with nothing to
   apply, `leave` closes it; `_tourLeaveStep` runs in `_tourGo` before the next prep and in `endTour`),
-  e.g. the frame set picker (`_tourShowSetPicker`). `test_guided_tour` fails on a pushed undo or changed
+  e.g. the frame set picker (`_tourShowSetPicker`) and the frame library (`_tourShowFrameLibrary`, 21.17;
+  `_fbPick` refuses while `_tourIsOpen()`). `test_guided_tour` fails on a pushed undo or changed
   row/wall/plan/deck setting, excepting only the defaults viewing seeds (`pageThemes` entry,
   `hiddenDims`, `frameRec`). A click-eating blocker plus a window CAPTURE keydown swallow
   input; the spotlight is a box-shadow hole in the dimming.

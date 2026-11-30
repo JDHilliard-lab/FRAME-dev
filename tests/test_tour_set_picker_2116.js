@@ -32,6 +32,21 @@ check('the tour sits above a modal, so its blocker covers the picker', () => {
   const z = (n) => parseInt((CSS.match(new RegExp('--' + n + ':\\s*(\\d+)')) || [])[1], 10);
   if (!(z('z-tour') > z('z-modal'))) throw new Error(z('z-tour') + ' vs ' + z('z-modal'));
 });
+// 21.17: "can we do the same thing for the frame library on the tour" (Jordan).
+check('EXACT ASK 21.17: a step right after Choosing the frame shows the frame library itself', () => {
+  const a = T.indexOf("title: 'Choosing the frame'"), b = T.indexOf("title: 'The frame library'");
+  if (a < 0 || b < 0 || b < a) throw new Error('missing or out of order');
+  if (T.slice(a, b).split('{ ch:').length - 1 !== 1) throw new Error('not the very next step');
+  const s = T.slice(T.lastIndexOf('{ ch:', b), T.indexOf('},', b));
+  if (s.indexOf("'#frameBrowser .fb-card'") < 0) throw new Error('does not spotlight the library');
+  if (s.indexOf('_tourShowFrameLibrary()') < 0 || s.indexOf('leave: () => _tourHideFrameLibrary()') < 0) throw new Error('no show/leave pair');
+});
+check('EXACT RISK 21.17: a frame is never picked while the tour is open', () => {
+  const b = fnBody('_fbPick');
+  const g = b.indexOf('_tourIsOpen()'), act = b.indexOf('loadDashFromCustomLibrary');
+  if (g < 0 || g > act) throw new Error('no tour guard ahead of the pick');
+  if (fnBody('_tourHideFrameLibrary').indexOf('_fbClose()') < 0) throw new Error('leave does not close it the library way');
+});
 console.log('\n--- Summary ---');
 console.log(fail ? fail + ' FAILURES' : 'ALL PASSED (' + pass + ')');
 process.exit(fail ? 1 : 0);
