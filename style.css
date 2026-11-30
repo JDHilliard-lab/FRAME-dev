@@ -4049,6 +4049,11 @@ html.ui-simple [data-detail="more"] { display: none !important; }
 
 /* 21.02: the Project tab workbench (_wbBuildInto). Numbers tie a page's tags to its settings. */
 .wb-col { display: flex; flex-direction: column; }
+/* 21.12: Footer & branding under the workbench, its three parts side by side, so the settings column fits without scrolling. */
+.wb-col > .wb-foot { flex: none; margin-top: 12px !important; }
+.wb-foot .ds-foot-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+.wb-foot .ds-foot-cell > div:first-child { margin-top: 2px !important; }
+.wb-col.wb-narrow > .wb-foot .ds-foot-cells { grid-template-columns: minmax(0, 1fr); }
 .wb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none; margin-bottom: 8px; }
 .wb-head-tx { min-width: 0; }
 .wb-views { display: flex; gap: 4px; flex: none; }

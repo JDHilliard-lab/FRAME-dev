@@ -154,6 +154,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   (`pageOnlyNow`), it has no row of its own. Installation notes are a `<details>` (`#igNotesFold`, `_igNotesOpen`).
   Tick-box labels in `#dsTools` are sentence case via a scoped `label:has(> input)` rule: the global `label` rule is
   for field captions.
+- **FOOTER & BRANDING (`#dsProjFooter`) LIVES UNDER THE WORKBENCH (21.12)**, as the last child of
+  `#dsProjRight` with class `wb-foot`, its three parts in `.ds-foot-cell`s side by side, so the settings
+  column fits without scrolling. On touch the bench is hidden, so it stays in the settings column.
+  `_dsDeckFooterInto` writes into the current cell (`tgt`), never straight into `host`.
 - **THE PROJECT TAB'S RIGHT COLUMN IS A WORKBENCH, NOT A PAGE PREVIEW (21.02, `_wbBuildInto`, `WB_KINDS`, `WB_SETTINGS`,
   `_wbStyleInto`, `_wbNumberSettings`, `_wbTagsInto`).** Style at a glance (type slots as they print) above one tab per
   AUTOMATED page kind (spec, group, breaker, install, floorplan, frames); hand-made pages are not on it. Old names kept
