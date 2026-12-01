@@ -4147,3 +4147,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .tl-date-btn.empty .tl-date-val { color: var(--text-muted); font-weight: 400; }
 .tl-date-btn .tl-date-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-date-btn .tl-caret { font-size: var(--fs-55); color: var(--text-muted); }
+
+/* 21.25: the copy-wall button names its job (Copy wall / + Option / Copy option). */
+#dupElevBtn.dup-elev-btn { width: auto; padding: 0 8px; gap: 5px; display: inline-flex; align-items: center; }
+#dupElevBtn .dup-lbl { font-size: var(--fs-65); white-space: nowrap; letter-spacing: 0.02em; }

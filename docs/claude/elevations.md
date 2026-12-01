@@ -266,6 +266,12 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `makeElevDraggable`. Blocks may overhang the wall; a label is dropped, not shrunk, when
   it won't fit. Context and glazing panels are built at the TOP of `initElevControls`,
   before its no-frames early return.
+- **THE COPY BUTTON ASKS WHAT THE COPY IS FOR (21.25, `openCopyWallChooser`, `_copyWallChoices`).** `#dupElevBtn`
+  carries a per-mode label (`.dup-lbl`, set in `_syncCatalogueBtn`: Copy wall / + Option / Copy option) and opens
+  the chooser; `duplicateCurrentElevation(kind)` does the work, and NO kind keeps the old per-mode default (tests
+  call it bare). Plain wall: `variation` (isVariation, qty unchanged), `again` (no flag, qty counts it), `catalogue`
+  (`_catAddOptionOfKind(idx, 'images')`). Mockup: `option`, `more` (`openCatOptionChooser`). Option: `carry`,
+  `emptyOption`, `more`. `_catAddOption` pushes history itself; do not push again.
 - **A WALL'S IDENTITY IS `elev.id`, NEVER ITS INDEX** (`_elevId`, `_elevById`,
   `_elevIndexById`, `_elevMigrateIds`). Splicing the array silently re-points stored
   indices at a different wall.
