@@ -250,6 +250,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   root font bump would also grow drawing numbers, which feed captures and exports. The header
   gets `--ui-zoom-nav`, only as much as the window fits. Not on `.phone`. A new panel joins the
   selector list in style.css; `test_ui_size` fails if a drawing surface lands inside one.
+  **Some chrome is put back at 1 (21.23):** `.preview-container` (the Items frame preview measures its box
+  with getBoundingClientRect, zoomed, then sizes the frame in panel px, zoomed again: Large drew it 1.15x too big) and
+  `#dsProjRight` (the Workbench), via `zoom: calc(1 / var(--ui-zoom, 1))`. `_wbFit` multiplies the tab's clientHeight by
+  the zoom since the bench is in real px. Anything that measures with getBoundingClientRect and writes px back inside a
+  zoomed panel has the same double-zoom bug: put it back at 1 or divide by the zoom.
 - **NO PIECE CARD; THE WALL HAS A CORNER READOUT (21.09, `_elevReadoutSync`, `_elevReadoutHtml`, `_elevReadoutPlace`).**
   The 20.93 card (`_pieceInspectorInto`, `#pieceInspectorElev`) is gone from both the Elevation side panel and
   Deck Studio. What is selected reads as ink on the drawing board in `#scrollArea`'s bottom-left corner: one

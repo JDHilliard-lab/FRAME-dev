@@ -3919,6 +3919,12 @@ html.focus-edit #elev-wall-rail, html.focus-edit #elevReturnBar, html.focus-edit
 #focusEditBar .focus-edit-label b { color: var(--text-strong); }
 #focusEditBar .action-btn { width: auto; height: 32px; padding: 0 20px; font-size: var(--fs-75); }
 html[data-ui-size]:not(.phone) #focusEditBar { zoom: var(--ui-zoom, 1); }
+/* 21.23: NOT ENLARGED, like the wall and the deck page: the frame preview (it measured its box in
+ * zoomed pixels and drew the frame in panel pixels, so Large drew it 1.15x too big for its box) and
+ * the Project tab's Workbench (a drawing of pages, cramped when zoomed). Zoom multiplies down the
+ * tree, so 1 / --ui-zoom puts each back at 1. _wbFit scales the bench height to match. */
+html[data-ui-size]:not(.phone) .preview-container,
+html[data-ui-size]:not(.phone) #dsProjRight { zoom: calc(1 / var(--ui-zoom, 1)); }
 /* The big drawing on a breaker / install page: a quiet outline on hover, never in the way. */
 .ds-plan-backlink.ds-wall-edit { cursor: default; background: none !important; }
 /* 21.05: change a piece's frame or image on the spec page itself (_dsArtHotspots). The layer lets
