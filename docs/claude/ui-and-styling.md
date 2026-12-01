@@ -405,3 +405,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 
 - **AN ICON TAB CAN CARRY ITS NAME UNDER IT (21.20, `.tab-captioned` + `.tab-cap`)**: Deck Studio's view tabs and the
   Settings tabs. Keep `title` and `aria-label` too.
+- **ONE SETTINGS WINDOW, ONE SIZE (21.24, `openAppSettings`, `_elevGridHome`).** The card is
+  `min(1180px, 96vw)` x `min(660px, 90vh)` on every tab (`#appSettingsCard`; `#appSettingsBody` scrolls). The
+  Elevations tab BORROWS `#precisionModal .es-grid` (every drafting id lives there; never copy it, ids would
+  duplicate) after `openPrecisionModal(true)` seeds it. `_elevGridHome()` puts it back (and pushes one history step)
+  on tab change and on any close: the modal's `remove` is wrapped, because Done, Escape and the backdrop all end in
+  `m.remove()`. `openPrecisionModal()` with no argument opens Settings on Elevations; `#precisionModal` is never shown.

@@ -57,12 +57,15 @@ const path = require('path');
       if (!modal() || !tabIs('fx')) throw new Error('Deck Studio button did not land on Frame effects');
       modal().remove();
     });
-    __check('Elevations hands off to the drafting window, closing Settings first', () => {
+    // 21.24 (intended change): Elevations used to be a button to a second window ("there is a
+    // button that goes to elevations then another button says elevation", Jordan). The tab IS
+    // the drafting controls now.
+    __check('Elevations shows the drafting controls in Settings, with no second window', () => {
       openAppSettings('elev');
-      modal().querySelector('#appSettingsElevBtn').click();
-      if (modal()) throw new Error('Settings is still open under the elevation window');
-      if (document.getElementById('precisionModal').style.display !== 'flex') throw new Error('elevation settings did not open');
-      document.getElementById('precisionModal').style.display = 'none';
+      if (modal().querySelector('#appSettingsElevBtn')) throw new Error('the hand-off button is back');
+      if (!modal().querySelector('#appSettingsBody .es-grid #hangHeight')) throw new Error('the controls are not on the tab');
+      if (document.getElementById('precisionModal').style.display === 'flex') throw new Error('the old window opened as well');
+      modal().remove();
     });
     __check('Escape closes Settings like every dialog', () => {
       openAppSettings();

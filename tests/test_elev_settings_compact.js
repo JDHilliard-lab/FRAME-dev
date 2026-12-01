@@ -37,12 +37,12 @@ const path = require('path');
     });
     __check('units are not set here twice: the window shows them and opens Settings > Units', () => {
       if (M().querySelector('#elevBtnInch, #elevDualUnitCb')) throw new Error('a units control is still in Elevation settings');
+      // 21.24 (intended change): the controls are Settings' Elevations tab, so Units is the tab
+      // beside them; opening lands there, never on the old window.
       setProjectDualUnit('mm'); openPrecisionModal();
-      const t = document.getElementById('elevSetUnitsTxt').textContent;
-      if (t.indexOf('IN') < 0 || t.indexOf('MM') < 0) throw new Error('units readout says ' + t);
-      document.getElementById('elevSetUnitsBtn').click();
-      if (M().style.display !== 'none') throw new Error('Elevation settings stayed open');
-      if (!document.getElementById('appSettingsModal') || _appSettingsTab !== 'units') throw new Error('did not land on Settings > Units');
+      if (M().style.display === 'flex') throw new Error('the old window opened');
+      if (!document.getElementById('appSettingsModal') || _appSettingsTab !== 'elev') throw new Error('did not land on Settings > Elevations');
+      if (!document.querySelector('#appSettingsTabs [data-settings-tab="units"]')) throw new Error('no Units tab beside it');
       document.getElementById('appSettingsModal').remove();
     });
     __check('three columns, one row rhythm, and every control still wired', () => {
