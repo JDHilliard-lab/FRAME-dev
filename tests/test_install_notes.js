@@ -495,14 +495,17 @@ const path = require('path');
       if (raw > 0) throw new Error(raw + ' raw switchView jumps in this panel; they leave no way back');
     });
 
-    __check('Presentation layout sits ABOVE Page appearance on a breaker page', () => {
+    __check('on a breaker page Page appearance comes LAST, after the switch, Layout and measurements (21.29)', () => {
       // Appearance is still BUILT up front, because several branches return early and it
-      // belongs to all of them; it is MOVED, not rebuilt.
-      if (S.indexOf('function _dsMoveAppearanceAfter') < 0) throw new Error('nothing repositions the appearance section');
+      // belongs to all of them; it is MOVED, not rebuilt. 21.29: "page appearance kind of
+      // separates it" - it sat between the breaker switch and its Layout, so it goes to the end.
+      if (S.indexOf('function _dsMoveAppearanceToEnd') < 0) throw new Error('nothing repositions the appearance section');
       const at = S.indexOf('if (desc._install && !desc._manual) {');
       if (at < 0) throw new Error('the breaker branch moved');
-      const br = S.slice(at, at + 2400);
-      if (br.indexOf('_dsMoveAppearanceAfter(t,') < 0) throw new Error('the breaker branch does not reposition it');
+      const br = S.slice(at, S.indexOf('return;', at));
+      const mv = br.indexOf('_dsMoveAppearanceToEnd(t)'), ctl = br.indexOf('_dsInstallGuideControls(igBodyB');
+      if (mv < 0) throw new Error('the breaker branch does not move it to the end');
+      if (ctl < 0 || mv < ctl) throw new Error('appearance is moved before the measurements are built, so it still splits them');
       const tools = fnBody('_dsRenderTools');
       if (tools.indexOf('_dsPageAppearanceInto(t, desc);') < 0) throw new Error('appearance is no longer built ahead of the branches');
     });

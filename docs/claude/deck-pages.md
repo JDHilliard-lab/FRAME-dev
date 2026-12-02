@@ -144,9 +144,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   Panel: layout-guides grid is a `<details>`, closed by default. No explanatory paragraphs
   under controls: use `_dsHelpDot` (`secLbl(txt, help)`, `slider(..., help)`); a test
   counts `createElement('p')` in that function. ONE jump to the wall, through
-  `_dsJumpToElevation` (records the return trip). Presentation layout sits above Page
-  appearance: appearance is BUILT first (branches return early) and moved by
-  `_dsMoveAppearanceAfter`, never rebuilt.
+  `_dsJumpToElevation` (records the return trip). On a breaker page Page appearance comes
+  LAST (21.29), after the switch, its Layout and measurements: it is BUILT first (branches
+  return early) and moved by `_dsMoveAppearanceToEnd`, never rebuilt.
 - **THE DECK'S SPEC LAYOUT IS ON THE PROJECT TAB (21.01, `_dsSwitchDeckMode`, `DS_DECK_MODES`, `_dsDeckModeInto`,
   `_dsDeckModeLine`).** Per piece / Group A/B/C / Install guide sits under Presentation type (`_dsRenderPresetBar`);
   a page's panel shows one line with Change (jumps to the Project tab). Never put the mode buttons back on the page
