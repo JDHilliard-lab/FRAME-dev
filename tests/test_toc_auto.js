@@ -198,7 +198,35 @@ const path = require('path');
         const lines = [tocPg].concat(parts).reduce((a, p) => a.concat(p.elements.filter(e => e._toc === 'entry')), []);
         if (lines.length !== m.sections.reduce((a, x) => a + x.entries.length, 0)) throw new Error('lines missing across pages');
       });
+      // 21.30: Jordan's Ford deck. Master Floorplan anchored after the contents page (older than the
+      // continued page) sat BETWEEN Contents and Contents (continued); then, dropped after a
+      // continued page, it went to page 53 when the contents shrank back to one page.
+      const fpPg = { id: 'pgmasterfp', type: 'moodboard', title: 'Master Floorplan', elements: [], afterKey: 'layout:pgtoc' };
+      editorialContent.layoutPages.splice(editorialContent.layoutPages.indexOf(tocPg) + 1, 0, fpPg);
+      _dsPages = _deckPageList();
+      __check('EXACT BUG: a continued Contents page comes before a page that also follows the contents', () => {
+        const k = _dsPages.map(_deckPageKey), parts = _tocPartsOf('pgtoc');
+        const t = k.indexOf('layout:pgtoc'), f = k.indexOf('layout:pgmasterfp');
+        const lastPart = Math.max.apply(null, parts.map(pp => k.indexOf('layout:' + pp.id)));
+        if (k[t + 1] !== 'layout:' + parts[0].id) throw new Error('continued page not next to Contents: ' + k.slice(t, t + 4).join(', '));
+        if (f !== lastPart + 1) throw new Error('Master Floorplan not right after the contents block: ' + k.slice(t, t + 5).join(', '));
+      });
+      fpPg.afterKey = 'layout:' + _tocPartsOf('pgtoc').slice(-1)[0].id;   // dropped after the last continued page
+      _dsPages = _deckPageList();
       dashProjectData = rows0;
+      _dsPages = _deckPageList();
+      __check('EXACT BUG: a page following a continued Contents page stays put when that page goes away', () => {
+        const k = _dsPages.map(_deckPageKey);
+        if (fpPg.afterKey !== 'layout:pgtoc') throw new Error('anchor left at ' + fpPg.afterKey);
+        if (k.indexOf('layout:pgmasterfp') !== k.indexOf('layout:pgtoc') + 1) throw new Error('Master Floorplan moved to ' + (k.indexOf('layout:pgmasterfp') + 1) + ' of ' + k.length);
+      });
+      __check('a project saved with the old bug repairs itself: an anchor on a vanished continued page means after the contents', () => {
+        fpPg.afterKey = 'layout:pgtoc~3';   // what Jordan's file holds now
+        const k = _deckPageList().map(_deckPageKey);
+        if (fpPg.afterKey !== 'layout:pgtoc') throw new Error('not repaired: ' + fpPg.afterKey);
+        if (k.indexOf('layout:pgmasterfp') !== k.indexOf('layout:pgtoc') + 1) throw new Error('still at ' + (k.indexOf('layout:pgmasterfp') + 1) + ' of ' + k.length);
+      });
+      editorialContent.layoutPages.splice(editorialContent.layoutPages.indexOf(fpPg), 1);
       _dsPages = _deckPageList();
       __check('it goes away when the contents fits on one page again', () => {
         if (_tocPartsOf('pgtoc').length) throw new Error('continued page left behind');
