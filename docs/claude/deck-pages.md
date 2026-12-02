@@ -854,6 +854,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   **Apply to page N** for `_dsCurrentEditablePage()` (main button when the page is empty) beside Add to deck, through
   `_dsApplyTemplateToCurrentPage`, then `_dsTab('pages')`. `_dsRenderCenter` REDRAWS an open side-panel preview
   (`_dsCenterPreviewItem`) instead of wiping it; whatever ends a preview clears that variable first.
+- **LAYOUT-PAGE HANDLES SIT ON TOP; LOCKED BOXES LET THE POINTER THROUGH (21.33).** Elements draw at
+  `100 + z` and the group box at 9000, so `_mbDot` (arrow ends, elbow anchors) is 9500; below 100 an overlapping
+  text box covers it. A locked element gets `pointer-events:none` in `renderMoodboardCanvas` (a mousedown that
+  only swallows the event leaves the box blocking what is under it). `#dsToolbar` has `min-height:45px`
+  (border-box: 7 + 30 + 7 + 1) so showing the text buttons does not move the page.
 - **A FRAME PICK REBUILDS THE PAGE ON SCREEN (21.32).** `loadDashFromCustomLibrary` (the one library apply path) calls
   `_dsAfterFrameApply()` after `syncDashAndCalculate`; with Deck Studio open it hands the current page to `_dsRebuildNow(desc)`,
   the same build-now / freeform-thumbnail split a drop uses. Any new art or frame edit made from a deck page goes through

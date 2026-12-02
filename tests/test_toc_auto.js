@@ -583,7 +583,7 @@ const path = require('path');
     __check('generated lines take no pointer in the editor', () => {
       const a = S.indexOf('function renderMoodboardCanvas()');
       const body = S.slice(a, S.indexOf('_mbPinChrome(canvas);', a));
-      if (body.split('if (t._toc)').length - 1 < 2) throw new Error('text boxes and rules must both opt out');
+      if (body.split('if (t._toc').length - 1 < 2) throw new Error('text boxes and rules must both opt out');
     });
   `;
 
