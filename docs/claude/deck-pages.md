@@ -848,6 +848,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   writes `_tlWriteNotes`. Unset means on iff any stage has a date (old projects). Turning on writes TBD into empty
   stages; `_timelinePreflight` warns while one reads TBD. The panel is `_tlPanelPillsInto`: Style and type folded,
   one card per stage, the stem select beside the approvals. 737 off / 776 on, against 777 of room at 1900x930 (21.20, after the captioned view tabs). What happens has a quick-pick menu (`_tlWhatChoices`: the stage approvals, then `TL_WHAT_CHOICES`). NEVER A NATIVE DATALIST (21.21): Chrome filters it by the typed value, so a TBD date offered only TBD; the date is a `.tl-date-btn` opening `_frameMenu`, and `.frame-menu` scrolls past the screen height.
+- **AN EDIT ON A BUILT SPEC PAGE QUEUES `_dsQueuePreview`, NEVER ONLY THE THUMBNAIL (21.26).** The centre shows
+  `_dsBuilt[key]` until rebuilt; `_dsPriorityRerender` alone leaves it stale (yellow button). `_dsPlaceArtFile` (drop and
+  Add/Replace image) queues the build like `_igPanelRedraw`; `_dsBuildPage` recaptures, then rerenders the thumb itself.
+  Firing the thumb job first raises `_igNoCapture` under the build. Freeform pages are live: thumb only.
 - **A PAGE PANEL FITS ON ONE SCREEN (21.22): measure, then fold, inline or move to a ?; never remove.** At 1900x930
   the room is 777 (`#dsTools.clientHeight` vs `#dsToolsPageBody.scrollHeight`): install 738, catalogue breaker 756,
   catalogue spec 776. Install/breaker sliders are one `.ig-slider-row` (84px `.ig-slider-lbl` so tracks align);
