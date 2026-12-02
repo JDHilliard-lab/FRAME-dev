@@ -1,0 +1,72 @@
+// 21.32: "the change frame on the spec page does not seem to update when I pick a new frame from
+// there" (Jordan). Change frame on a deck page opens the frame library; a pick lands through
+// loadDashFromCustomLibrary, which redrew Items and the walls but never Deck Studio, so a built spec
+// page kept the old moulding until the preview button. With the studio open, the page on screen is
+// now rebuilt (_dsAfterFrameApply -> _dsRebuildNow, the same path a dropped image takes).
+// NO REGEX IN THIS FILE (test-block backslashes).
+const { JSDOM } = require('jsdom');
+const fs = require('fs');
+const path = require('path');
+(async () => {
+  const root = path.join(__dirname, '..');
+  const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const dom = new JSDOM(htmlSrc, { url: 'https://example.com/', pretendToBeVisual: true, runScripts: 'outside-only' });
+  const { window } = dom;
+  window.HTMLCanvasElement.prototype.getContext = () => ({});
+  window.fetch = () => Promise.reject(new Error('no network in test'));
+  global.window = window; global.document = window.document; global.navigator = window.navigator;
+  const testBlock = `
+    window.__r = [];
+    const __check = (label, fn) => { try { fn(); window.__r.push({ label, ok: true }); } catch (e) { window.__r.push({ label, ok: false, err: e.message }); } };
+    window.__done = (async () => {
+      _autosaveToldUser = true; scheduleAutosave = () => {};
+      let calls = [];
+      _dsBuildPage = () => calls.push('build');
+      _dsPriorityRerender = () => calls.push('thumb');
+      _dsRefresh = () => {}; _dsRenderCenter = () => {}; _toast = () => {};
+      const _realST = setTimeout; setTimeout = (fn, ms) => { if (!ms) { fn(); return 0; } return _realST(fn, ms); };
+      syncDashAndCalculate = () => calls.push('sync');
+      _libEntryToDataUrl = () => Promise.resolve('data:image/png;base64,SWATCH');
+      dashLocalLibrary = { V: { C: [{ code: 'NEW-01', file: 'x.png', width: 2 }] } };
+      const opt = (id, v) => { const s = document.getElementById(id); const o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); s.value = v; };
+      opt('libVendor', 'V'); opt('libCollection', 'C');
+      dashProjectData.length = 0;
+      dashProjectData.push(Object.assign(_cloneData(dashDefaultData), { id: 'ART-1' }));
+      dashSelectedRowIndex = 0;
+      const pick = async () => {
+        calls = [];
+        loadDashFromCustomLibrary(0);
+        await new Promise(r => _realST(r, 0));
+        if (typeof dashActiveImageObj.onload === 'function') dashActiveImageObj.onload();
+      };
+
+      let open = true; _dsIsOpen = () => open;
+      _dsPages = [{ kind: 'spec', row: dashProjectData[0], _specTpl: 'frameRight' }]; _dsIndex = 0;
+      await pick();
+      __check('EXACT BUG: a frame picked with Deck Studio open rebuilds the spec page on screen', () => {
+        if (dashProjectData[0].fCode !== 'NEW-01') throw new Error('the frame did not land: ' + dashProjectData[0].fCode);
+        if (calls.join(',') !== 'sync,build') throw new Error(calls.join(','));
+      });
+      _dsPages = [{ kind: 'spec', row: dashProjectData[0], _specTpl: 'custom' }];
+      await pick();
+      __check('a freeform page (live HTML) refreshes its thumbnail instead', () => {
+        if (calls.join(',') !== 'sync,thumb') throw new Error(calls.join(','));
+      });
+      open = false;
+      _dsPages = [{ kind: 'spec', row: dashProjectData[0], _specTpl: 'frameRight' }];
+      await pick();
+      __check('with Deck Studio closed (picking in Items) no deck page is built', () => {
+        if (calls.join(',') !== 'sync') throw new Error(calls.join(','));
+      });
+    })();
+  `;
+  const quietErr = console.error; console.error = () => {};
+  try { window.eval(src + '\n' + testBlock); await window.__done; } catch (e) { console.error = quietErr; console.error('LOAD FAILED:', e.message); process.exit(1); }
+  console.error = quietErr;
+  let fail = 0; const all = window.__r || [];
+  all.forEach(r => { if (r.ok) console.log('OK:   ' + r.label); else { fail++; console.log('FAIL: ' + r.label + ' -> ' + r.err); } });
+  console.log('\n--- Summary ---');
+  console.log(fail ? fail + ' FAILURES' : 'ALL PASSED (' + all.length + ')');
+  process.exit(fail || !all.length ? 1 : 0);
+})();

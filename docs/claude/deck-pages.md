@@ -854,6 +854,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   **Apply to page N** for `_dsCurrentEditablePage()` (main button when the page is empty) beside Add to deck, through
   `_dsApplyTemplateToCurrentPage`, then `_dsTab('pages')`. `_dsRenderCenter` REDRAWS an open side-panel preview
   (`_dsCenterPreviewItem`) instead of wiping it; whatever ends a preview clears that variable first.
+- **A FRAME PICK REBUILDS THE PAGE ON SCREEN (21.32).** `loadDashFromCustomLibrary` (the one library apply path) calls
+  `_dsAfterFrameApply()` after `syncDashAndCalculate`; with Deck Studio open it hands the current page to `_dsRebuildNow(desc)`,
+  the same build-now / freeform-thumbnail split a drop uses. Any new art or frame edit made from a deck page goes through
+  `_dsRebuildNow`, or a built spec page keeps its old render until the preview button.
 - **A DROP SHOWS AT ONCE AND BUILDS AT ONCE (21.31).** `_dsPlaceArtFile` puts the dropped file in the opening
   (`_dsArtInstant`: art rect less moulding + mat in the row's inches) before processing, then calls `_dsBuildPage(true)`
   on a 0 ms timer, not `_dsQueuePreview`'s 700 ms (that gathers panel edits). The next centre redraw removes it.
