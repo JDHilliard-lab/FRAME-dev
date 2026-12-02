@@ -135,7 +135,7 @@ const path = require('path');
     });
 
     __check('the portal rule is off-screen and out of flow', () => {
-      const m = /\\.view-container\\.elev-portal\\s*\\{([^}]*)\\}/.exec(window.__appCss);
+      const m = /\\.view-container\\.elev-portal[^{]*\\{([^}]*)\\}/.exec(window.__appCss);   // 21.28: a selector list (+ #view-elevation.elev-portal)
       if (!m) throw new Error('no .elev-portal rule in style.css');
       const rule = m[1];
       if (!/position:\\s*fixed/.test(rule)) throw new Error('the portal is in flow, so the visible view reflows around it while capturing');

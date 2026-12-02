@@ -372,7 +372,10 @@ body:not(.light-theme) .logo-dark { display: block !important; }
  * _elevPortalOpen sets width/height inline from .app-content's real box, so the
  * fit-to-window scale is identical to the on-screen one and the drawing cannot come
  * out at a different size than the Elevations tab shows. */
-.view-container.elev-portal {
+/* 21.28: #view-elevation.elev-portal too. "#view-elevation { position: relative; }" (20.92, focus edit) is an
+   ID and beat this rule's two classes, so the off-screen view stayed in the app's flex row, took its full width and
+   squeezed the deck view to nothing: the whole screen went blank while a page rebuilt its wall drawing. */
+.view-container.elev-portal, #view-elevation.elev-portal {
     display: flex;
     position: fixed;
     top: 0;

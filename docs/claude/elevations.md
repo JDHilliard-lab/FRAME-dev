@@ -455,7 +455,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   pass; every input is global or per-elevation state so keys match across views.
 - **Elevation captures use an OFF-SCREEN PORTAL, never a view switch.**
   `.view-container.elev-portal` (style.css) lays `#view-elevation` out with
-  `position: fixed` (load-bearing: no reflow of the deck). Not `visibility:hidden` /
+  `position: fixed` (load-bearing: no reflow of the deck). **The rule also names `#view-elevation.elev-portal`** (21.28):
+  the ID rule `#view-elevation { position: relative; }` (20.92) beat two classes, so the portal sat in the
+  flex row, squeezed `#view-deck` to 0px and blanked the screen for every capture. Never `!important` a position there. Not `visibility:hidden` /
   `opacity:0` (opacity leaks into the SVG), and `display:none` measures 0.
   `_elevPortalOpen` sets width/height inline from `.app-content`'s real box (viewport
   fallback); ref-counted. `_captureElevWithGuides` calls **no `switchView`**: it opens the
