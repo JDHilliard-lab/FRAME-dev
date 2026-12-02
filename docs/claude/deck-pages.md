@@ -854,6 +854,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   **Apply to page N** for `_dsCurrentEditablePage()` (main button when the page is empty) beside Add to deck, through
   `_dsApplyTemplateToCurrentPage`, then `_dsTab('pages')`. `_dsRenderCenter` REDRAWS an open side-panel preview
   (`_dsCenterPreviewItem`) instead of wiping it; whatever ends a preview clears that variable first.
+- **A DROP SHOWS AT ONCE AND BUILDS AT ONCE (21.31).** `_dsPlaceArtFile` puts the dropped file in the opening
+  (`_dsArtInstant`: art rect less moulding + mat in the row's inches) before processing, then calls `_dsBuildPage(true)`
+  on a 0 ms timer, not `_dsQueuePreview`'s 700 ms (that gathers panel edits). The next centre redraw removes it.
 - **AN EDIT ON A BUILT SPEC PAGE QUEUES `_dsQueuePreview`, NEVER ONLY THE THUMBNAIL (21.26).** The centre shows
   `_dsBuilt[key]` until rebuilt; `_dsPriorityRerender` alone leaves it stale (yellow button). `_dsPlaceArtFile` (drop and
   Add/Replace image) queues the build like `_igPanelRedraw`; `_dsBuildPage` recaptures, then rerenders the thumb itself.
