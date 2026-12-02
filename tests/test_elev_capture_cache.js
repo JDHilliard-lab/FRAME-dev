@@ -265,7 +265,9 @@ const path = require('path');
       // building itself. Thumbnails must stay suppressed — they must never steal the
       // view — which is what the _prevNoCap carry-through preserves.
       const i = S.indexOf('function _dsRenderCenter');
-      const body = S.slice(i, i + 17000);
+      // To the next top-level function, not a character count (21.27: four lines added at the
+      // top of _dsRenderCenter pushed the restore past a fixed 17000).
+      const body = S.slice(i, S.indexOf(String.fromCharCode(10) + 'function ', i + 1));
       if (/const _prevNoCap = _igNoCapture; _igNoCapture = true;/.test(body)) throw new Error('THE BUG: the centre preview still forces captures off, so a breaker cannot build itself');
       if (body.indexOf('const _prevNoCap = _igNoCapture;') < 0) throw new Error('the nested-render guard was dropped');
       if (body.indexOf('_igNoCapture = _prevNoCap;') < 0) throw new Error('the flag is not restored after the render');
