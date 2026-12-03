@@ -60,15 +60,16 @@ const path = require('path');
       seed({ verify: true });
       const p = panel();
       const labels = Array.from(p.querySelectorAll('button')).map(b => b.textContent);
-      if (labels.indexOf('All breaker pages') < 0) throw new Error('still says install pages: ' + labels.join('|'));
-      if (labels.filter(t => t === 'This page only').length !== 1) throw new Error(labels.filter(t => t === 'This page only').length + ' This page only buttons');
+      // 21.35: shortened to fit one line beside Applies to (All breaker pages wrapped).
+      if (labels.indexOf('All breakers') < 0) throw new Error('still says install pages: ' + labels.join('|'));
+      if (labels.filter(t => t === 'This page').length !== 1) throw new Error(labels.filter(t => t === 'This page').length + ' This page buttons');
       if (labels.indexOf('All pages') >= 0) throw new Error('the notes section kept its own scope row');
       p.remove();
     });
     __check('the note sliders follow the panel scope', () => {
       seed({ verify: true });
       const p = panel();
-      Array.from(p.querySelectorAll('button')).find(b => b.textContent === 'This page only').click();
+      Array.from(p.querySelectorAll('button')).find(b => b.textContent === 'This page').click();
       const side = Array.from(p.querySelectorAll('button')).find(b => b.textContent === 'Right');
       if (!side) throw new Error('no Side: Right control');
       side.onclick();

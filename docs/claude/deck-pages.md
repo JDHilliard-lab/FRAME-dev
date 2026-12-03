@@ -854,6 +854,13 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   **Apply to page N** for `_dsCurrentEditablePage()` (main button when the page is empty) beside Add to deck, through
   `_dsApplyTemplateToCurrentPage`, then `_dsTab('pages')`. `_dsRenderCenter` REDRAWS an open side-panel preview
   (`_dsCenterPreviewItem`) instead of wiping it; whatever ends a preview clears that variable first.
+- **A BREAKER IS RUN FROM ITS OWN PAGE (21.35).** The breaker branch of the page panel calls `_dsUnitPagesInto(head, desc,
+  { breaker: true })` when the head has no `#dsUnitBreakerRow` yet (a Per piece deck skipped it), so the switch, This set
+  only / Every set and the two breaker options lead the panel. The spec page's switch adds `#dsUnitBreakerGo`.
+  `_dsInstallGuideControls` with `variants: 'breaker'` on an `elevgrp:` key (`_bk`) lays out in three parts by
+  re-pointing its `body` parameter: guides + Edit go to `_bkWall`, every `slider()` to `_bkSizes` (the `#igSizesFold`
+  details), and both are appended after the notes under a Wall label with `opts.wallExtra` (Print wall finish). Install
+  pages keep the old order. Applies to is one line (`#igScopeRow`, All breakers | This page).
 - **LAYOUT-PAGE HANDLES SIT ON TOP; LOCKED BOXES LET THE POINTER THROUGH (21.33).** Elements draw at
   `100 + z` and the group box at 9000, so `_mbDot` (arrow ends, elbow anchors) is 9500; below 100 an overlapping
   text box covers it. A locked element gets `pointer-events:none` in `renderMoodboardCanvas` (a mousedown that
