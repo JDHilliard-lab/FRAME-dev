@@ -762,4 +762,6 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **FRAME ROW ACTIONS ON HOVER (21.01, `.frame-col-act`).** The six action columns (and their headers) fade in on
   row hover, focus or `.selection-highlight`, inside `@media (hover: hover)`; they keep their space. The show
   switch and code are never tagged.
-
+- **`pushUpdatesToElevations` WRITES, IT DOES NOT DRAW (21.36).** A frame pick made while the Walls view is showing (the readout's
+  Change frame, or a deck wall edit) must call `drawElevAll()`; `loadDashFromCustomLibrary` does it through
+  `_elevAfterFrameApply()`, gated on `#view-elevation.active` and never the off-screen capture portal.

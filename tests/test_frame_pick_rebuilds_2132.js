@@ -81,6 +81,22 @@ const path = require('path');
         const body = S.slice(a, z);
         if (body.indexOf('_pieceRowIndex(row)') >= 0) throw new Error('still looks the row up by object');
       });
+      // 21.36: "I tried to update the frames in the elevation area ... the frame does not update".
+      // pushUpdatesToElevations writes the wall's frames but draws nothing; on the Walls view the
+      // pick now redraws the wall.
+      open = false;
+      let drew = 0; drawElevAll = () => { drew++; };
+      const ve = document.getElementById('view-elevation');
+      ve.classList.add('active');
+      await pick();
+      __check('EXACT BUG 21.36: a frame picked on the Walls view redraws the wall', () => {
+        if (!drew) throw new Error('the wall was not redrawn');
+      });
+      ve.classList.remove('active'); drew = 0;
+      await pick();
+      __check('21.36: a pick made elsewhere (Items) does not redraw the hidden wall', () => {
+        if (drew) throw new Error('redrew a hidden wall');
+      });
     })();
   `;
   const quietErr = console.error; console.error = () => {};
