@@ -1924,13 +1924,6 @@ input.frame-item-id-edit:focus {
     border-color: var(--accent);
     color: var(--text-strong);
 }
-.frame-item-targets-inline {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    align-items: center;
-}
-
 /* Inline ITEM CODE variant — used in the top row of the panel item. Sized
  * to fill its grid column (which is 100px wide). Border always visible so
  * users know it's editable; hover/focus intensify the border + background.
@@ -1945,18 +1938,6 @@ input.frame-item-id-inline {
     border: 1px solid var(--border-color);
     background: var(--bg-input);
     color: var(--text-main);
-}
-
-/* Container for the target letter chips, now on its own row below the
- * top-row controls. Only renders when there are actual targets, so frames
- * with no dimensions to peers stay single-row-tall. Tight padding + starts
- * at the letter column so chips appear directly below the frame letter. */
-.frame-item-targets-row {
-    padding-top: 2px;
-    padding-left: 0;
-}
-.frame-item-targets-row .frame-item-targets-inline {
-    gap: 1px;
 }
 
 /* Collapsed edge-gap group — single button instead of 4. Width matches the
