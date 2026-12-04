@@ -1644,8 +1644,8 @@ const fs = require('fs');
       });
       const n = A.split('_dsClampPopup(pop);').length - 1;
       if (n !== CLAMPED.length) throw new Error('expected ' + CLAMPED.length + ' clamped popups (' + CLAMPED.join(', ') + '), found ' + n + ' — a new popup that measures itself must clamp too');
-      const eg = A.indexOf('function openEdgeGapPopover');
-      if (A.slice(eg, eg + 900).indexOf('_dsClampPopup') >= 0) {
+      const eg = A.indexOf('function openEdgeGapPopover');   // 21.39: the popover is gone
+      if (eg >= 0 && A.slice(eg, eg + 900).indexOf('_dsClampPopup') >= 0) {
         throw new Error('the edge-gap popover is being clamped, and it is positioned by CSS');
       }
     });

@@ -98,18 +98,20 @@ const path = require('path');
       ['text-transform: none', 'white-space: normal', 'overflow: visible'].forEach(k => { if (rule.indexOf(k) < 0) throw new Error('missing ' + k); });
       if (window.__src.indexOf("grid.style.cssText = 'display:grid; grid-template-columns:1fr; gap:3px;") < 0) throw new Error('Show on this page is not one column');
     });
-    __check('EXACT ASK 3: a frame row keeps its switch; the six actions are tagged to show on hover', () => {
+    // CHANGED 21.39: "I like seeing the icons better" (Jordan): the icons always show, and Wall Align
+    // and Edge are gone, so four action columns and no hover rule.
+    __check('EXACT ASK 3: a frame row keeps its switch; its four actions always show', () => {
       seed({});
       elevFrames = elevations[0].frames;
       initElevControls();
       const row = document.querySelector('#frame-controls .compact-frame-item');
       if (!row) throw new Error('no row');
       const acts = row.querySelectorAll('.frame-col-act');
-      if (acts.length !== 6) throw new Error(acts.length + ' action columns');
+      if (acts.length !== 4) throw new Error(acts.length + ' action columns');
       if (row.querySelector('.pill-toggle').closest('.frame-col-act')) throw new Error('the show switch is hidden too');
       if (row.querySelector('.frame-item-id').closest('.frame-col-act')) throw new Error('the code is hidden too');
       const c = window.__css;
-      if (c.indexOf('@media (hover: hover)') < 0 || c.indexOf('.compact-frame-item:hover .frame-col-act') < 0 || c.indexOf('.compact-frame-item.selection-highlight .frame-col-act') < 0) throw new Error('no hover / selected rule');
+      if (c.indexOf('.compact-frame-item:hover .frame-col-act') >= 0 || c.indexOf('.frame-col-act { opacity: 0') >= 0) throw new Error('the icons still hide until hover');
     });
     __check('EXACT ASK 4: the next step sits in the header, not over the page', () => {
       _nextStepDismissed = false;

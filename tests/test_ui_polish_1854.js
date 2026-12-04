@@ -59,11 +59,11 @@ check('EXACT BUG: a faded guide tile says why and how, and un-fading restores th
   if (b.hasAttribute('aria-disabled') || b.style.opacity !== '1') throw new Error('still marked unavailable');
 });
 
-check('all three conditional tiles go through _lgAvail with a how-to', () => {
+check('both conditional tiles go through _lgAvail with a how-to (21.39: Edge gap tile removed)', () => {
   const s = APP.indexOf('function syncLayoutGuideButtonStates()');
   const e = APP.indexOf('// Image-code caption toggle', s);
   const body = APP.slice(s, e);
-  ['_lgAvail(gbBtn', '_lgAvail(egBtn', '_lgAvail(clBtn'].forEach(k => { if (body.indexOf(k) < 0) throw new Error(k + ' missing'); });
+  ['_lgAvail(gbBtn', '_lgAvail(clBtn'].forEach(k => { if (body.indexOf(k) < 0) throw new Error(k + ' missing'); });
   if (body.indexOf("style.opacity = exists ? '1' : '0.4'") >= 0) throw new Error('a tile still fades silently');
 });
 

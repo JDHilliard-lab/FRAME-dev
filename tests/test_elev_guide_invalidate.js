@@ -98,7 +98,7 @@ const fs = require('fs');
       const S = window.__appSrc;
       // Each of these must persist via saveDimVisibility rather than writing
       // localStorage directly, or it would bypass the refresh.
-      ['toggleGroupBoxVisibility', 'toggleEdgeGapVisibility', 'toggleImageCodeVisibility', 'toggleCustomLinesVisibility', 'toggleWallDims'].forEach(fn => {
+      ['toggleGroupBoxVisibility', /* 21.39: Edge gap toggle removed */ 'toggleImageCodeVisibility', 'toggleCustomLinesVisibility', 'toggleWallDims'].forEach(fn => {
         const i = S.indexOf('function ' + fn);
         if (i < 0) throw new Error(fn + ' not found');
         const body = S.slice(i, i + 500);

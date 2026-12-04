@@ -32,6 +32,30 @@ const path = require('path');
       if (document.querySelector('#frame-controls .frame-item-targets-row')) throw new Error('the chip row is still drawn');
       rows.forEach(r => { const b = Array.from(r.querySelectorAll('button')).map(x => x.textContent.trim()); if (b.some(t => /^[A-Z]$/.test(t))) throw new Error('a letter button: ' + b.join('|')); });
     });
+    __check('EXACT ASK: no Wall Align or Edge in the row or its header; icons always show', () => {
+      seed(); initElevControls();
+      const row = document.querySelector('#frame-controls .compact-frame-item');
+      if (row.querySelector('[onclick*="snapFrameTo"]') || row.querySelector('[onclick*="EdgeGap"]')) throw new Error('a Wall Align or Edge button is still in the row');
+      if (row.querySelectorAll('.frame-col-act').length !== 4) throw new Error(row.querySelectorAll('.frame-col-act').length + ' action columns (move, edit, dupe, del)');
+      const hdr = document.querySelector('.elev-col-icons').textContent;
+      if (/Wall Align|Edge/i.test(hdr)) throw new Error('header still says: ' + hdr);
+      if (document.querySelectorAll('.elev-col-icons > *').length !== 6) throw new Error('header columns: ' + document.querySelectorAll('.elev-col-icons > *').length);
+      if (window.__css.indexOf('--elev-col-template: 100px 38px 26px 26px 26px 26px;') < 0) throw new Error('grid template not six columns');
+      if (window.__css.indexOf('.frame-col-act { opacity: 0') >= 0) throw new Error('icons still hidden until hover');
+      ['snapFrameToHang', 'snapFrameToWallCenter', 'openEdgeGapPopover', 'toggleEdgeGapVisibility'].forEach(fn => { if (window.__src.indexOf('function ' + fn + '(') >= 0) throw new Error(fn + ' still defined'); });
+    });
+    __check('EXACT ASK: the Edge gap tile is out of Layout guides', () => {
+      if (document.getElementById('edgeGapToggle')) throw new Error('Edge gap tile still there');
+      if (!document.getElementById('dimToggle') || !document.getElementById('groupBoxToggle')) throw new Error('took a neighbour with it');
+    });
+    __check('an old wall with edge-gap dims still draws them, and a click on one removes it', () => {
+      seed(); elevFrames[0].distToggles = { ceiling: false, floor: true, left: false, right: false };
+      elevResolvedWallW = 144; elevResolvedWallH = 108; elevScale = 5; elevUnit = 'in'; dimVisibility.edgeGap = true;
+      drawPerFrameDistanceDims();
+      if (!document.getElementById('floor-ceiling-layer').children.length) throw new Error('old edge gap no longer drawn');
+      hideDim('edge-A-floor');
+      if (elevFrames[0].distToggles.floor) throw new Error('click did not remove it');
+    });
     __check('the toggle and its CSS are gone', () => {
       if (window.__src.indexOf('function toggleElevDimTarget') >= 0) throw new Error('toggleElevDimTarget still defined');
       if (window.__css.indexOf('.frame-item-targets') >= 0) throw new Error('chip CSS left behind');

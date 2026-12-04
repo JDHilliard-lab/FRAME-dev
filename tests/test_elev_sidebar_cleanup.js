@@ -138,7 +138,7 @@ check('layout guides are four foldable groups and every one of the 13 tiles has 
   const groups = doc.querySelectorAll('#elev-sec-layout details.lg-group');
   if (groups.length !== 4) throw new Error(groups.length + ' groups');
   const ids = ['labelToggle', 'odToggle', 'dimToggle', 'personToggle', 'guideToggle', 'gridToggle', 'frameCenterToggle',
-    'wallDimToggle', 'groupBoxToggle', 'edgeGapToggle', 'customLinesToggle',
+    'wallDimToggle', 'groupBoxToggle', 'customLinesToggle',   /* 21.39: Edge gap tile removed */
     'artworkToggle', 'imageCodeToggle'];
   ids.forEach(id => {
     const b = doc.getElementById(id);

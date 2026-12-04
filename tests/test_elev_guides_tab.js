@@ -39,7 +39,7 @@ const fx = window.__fx;
 const doc = window.document;
 
 const GUIDE_IDS = ['labelToggle', 'odToggle', 'dimToggle', 'personToggle', 'guideToggle', 'gridToggle', 'frameCenterToggle',
-  'wallDimToggle', 'groupBoxToggle', 'edgeGapToggle', 'autoSpacingToggle', 'customLinesToggle',
+  'wallDimToggle', 'groupBoxToggle', 'autoSpacingToggle', 'customLinesToggle',
   'artworkToggle', 'imageCodeToggle', 'wireframeToggle', 'myGuidesToggle', 'resetDimPosBtn'];   // 20.86: EQ is in Elevation settings, All went
 
 check('EXACT BUG: the sidebar header no longer holds the layout guides', () => {
