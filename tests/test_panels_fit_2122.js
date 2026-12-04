@@ -81,7 +81,7 @@ const path = require('path');
       const a = S.indexOf('if (desc._install && !desc._manual) {'), b = S.indexOf('_dsOptionsInto(t, desc);', a);
       const seg = S.slice(a, b);
       if (seg.indexOf("createTextNode('Elevation breaker')") >= 0) throw new Error('the heading is back');
-      if (seg.indexOf("'Elevation measurements & notes', 'installguide', true,") < 0) throw new Error('its explanation was lost rather than moved');
+      if (seg.indexOf("'Breaker page', 'installguide', true,") < 0)   /* renamed in 21.38 */ throw new Error('its explanation was lost rather than moved');
     });
     __check('Text boxes: the placeholder sentence rides the ?, not two lines under the buttons', () => {
       dashProjectData = [{ id: 'ART.1', product: 'Framed Art', extW: 24, extH: 30 }];

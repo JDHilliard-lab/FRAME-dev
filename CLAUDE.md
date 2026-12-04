@@ -171,6 +171,12 @@ run but passes alone is usually load timing: rerun before chasing it.
   No cycle guard needed. `performAutosave` passes **live** objects, never a clone first.
   `_elevCaptureSignature` replaces long strings with their length; keep it that way when
   adding fields.
+- **A PIECE IS EDITED IN PLACE, NEVER REPLACED (21.38).** `syncDashAndCalculate` and the preset load `Object.assign`
+  into the existing row; deck descriptors, hotspot buttons and panel closures hold the object, and a swapped-in copy
+  left them stale (Change frame worked once). **Every undoable edit runs `_dsAfterEdit` + `_viewsAfterEdit` from
+  `pushHistory`**: the deck rebuilds its page and rail, the Walls view redraws if its wall differs from `_elevDrawnSig`.
+  A data writer that draws nothing (`pushUpdatesToElevations`) relies on these; an edit that skips `pushHistory` must
+  call them itself.
 - `scheduleAutosave()` is the central debounce hook; nearly every mutation calls it, so hang
   follow-on work (e.g. thumbnail refresh) there.
 - **ONE WAY TO ASK BEFORE DESTROYING SOMETHING: `_confirmDestroy({title, body, confirm,

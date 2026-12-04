@@ -57,12 +57,21 @@ const path = require('path');
       if (!(at(notes) < at(fin) && at(fin) < at(guides) && at(guides) <= at(edit))) throw new Error('order: notes ' + at(notes) + ' finish ' + at(fin) + ' guides ' + at(guides) + ' edit ' + at(edit));
       if (at(b.querySelector('#igLayoutSel')) > at(notes)) throw new Error('Layout fell below the notes');
     });
-    __check('an install-guide page keeps its old panel (no Sizes fold, guides first)', () => {
+    // 21.38: install-guide wall pages take the same layout; their scope row keeps its own two buttons.
+    __check('21.38: an install-guide page gets Sizes and Wall too, and keeps its scope row', () => {
       const b2 = document.createElement('div'); document.body.appendChild(b2);
       _dsInstallGuideControls(b2, { kind: 'spec', _install: true, _manual: true, _ovKey: 'ig:LOBBY', title: 'LOBBY' }, {});
-      if (b2.querySelector('#igSizesFold')) throw new Error('install page got the breaker layout');
-      if (b2.firstChild.id !== 'fakeGuides') throw new Error('guides no longer first on an install page');
+      if (!b2.querySelector('#igSizesFold')) throw new Error('no Sizes fold on an install page');
+      if (b2.firstChild.id === 'fakeGuides') throw new Error('guides still lead the install panel');
+      const t = Array.from(b2.querySelectorAll('button')).map(x => x.textContent);
+      if (t.indexOf('All install pages') < 0 || t.indexOf('This page only') < 0) throw new Error('install scope changed: ' + t.join('|'));
       b2.remove();
+    });
+    __check('21.38: a close-up page keeps its guides and Edit (nothing parked for a Wall block it never reaches)', () => {
+      const b3 = document.createElement('div'); document.body.appendChild(b3);
+      try { _dsInstallGuideControls(b3, { kind: 'spec', _install: true, _ovKey: 'elev:w1', title: 'LOBBY', _igCloses: 1, _igClose: 0 }, {}); } catch (e) {}
+      if (!b3.querySelector('#fakeGuides')) throw new Error('the close-up page lost its guides');
+      b3.remove();
     });
     __check('EXACT ASK: the breaker page panel itself has the on/off switch', () => {
       const S = window.__appSrc;

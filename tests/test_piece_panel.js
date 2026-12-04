@@ -83,7 +83,7 @@ const path = require('path');
     __check('every wall redraw and every frame pick keeps the readout in step', () => {
       const S = window.__src;
       const i = S.indexOf('function drawElevAll() {');
-      if (S.slice(i, i + 160).indexOf('_elevReadoutSync()') < 0) throw new Error('drawElevAll does not sync the readout');
+      if (S.slice(i, S.indexOf('wireElevArtworkDrop', i)).indexOf('_elevReadoutSync()') < 0)   /* landmark, not 160 chars (21.38 added a line) */ throw new Error('drawElevAll does not sync the readout');
       const p = S.indexOf('function _fbPick(rec) {');
       if (S.slice(p, S.indexOf('function loadDashCustomSwatch', p)).indexOf('_pieceRefreshAll()') < 0) throw new Error('a frame pick does not refresh');
       const r = S.indexOf('function _pieceRefreshAll() {');

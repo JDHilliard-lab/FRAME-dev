@@ -869,6 +869,9 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   re-pointing its `body` parameter: guides + Edit go to `_bkWall`, every `slider()` to `_bkSizes` (the `#igSizesFold`
   details), and both are appended after the notes under a Wall label with `opts.wallExtra` (Print wall finish). Install
   pages keep the old order. Applies to is one line (`#igScopeRow`, All breakers | This page).
+  21.38: install-guide wall pages take the Sizes / Wall layout too (`_bk` is every page but a close-up, which returns
+  early and so must park nothing); the one-line scope stays breaker-only (`_bkScope`). The breaker section is titled
+  Breaker page; the install one's explanation box became its ?.
 - **LAYOUT-PAGE HANDLES SIT ON TOP; LOCKED BOXES LET THE POINTER THROUGH (21.33).** Elements draw at
   `100 + z` and the group box at 9000, so `_mbDot` (arrow ends, elbow anchors) is 9500; below 100 an overlapping
   text box covers it. A locked element gets `pointer-events:none` in `renderMoodboardCanvas` (a mousedown that
