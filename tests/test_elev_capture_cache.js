@@ -245,7 +245,8 @@ const path = require('path');
       ['function _thumbPump', 'function _dsRenderCenter'].forEach(fn => {
         const i = S.indexOf(fn);
         if (i < 0) throw new Error(fn + ' not found');
-        const body = S.slice(i, i + 17000);
+        // To the next top-level function, not a character count (21.37 grew _dsRenderCenter past 17000).
+        const body = S.slice(i, S.indexOf(String.fromCharCode(10) + 'function ', i + 10));
         if (body.indexOf('_igBeginRender()') < 0) throw new Error(fn + ' never resets the incomplete flag, so a stale one would block a good page from caching');
       });
     });

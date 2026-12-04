@@ -854,6 +854,14 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   **Apply to page N** for `_dsCurrentEditablePage()` (main button when the page is empty) beside Add to deck, through
   `_dsApplyTemplateToCurrentPage`, then `_dsTab('pages')`. `_dsRenderCenter` REDRAWS an open side-panel preview
   (`_dsCenterPreviewItem`) instead of wiping it; whatever ends a preview clears that variable first.
+- **NOTHING WAITS FOR THE EYE BUTTON (21.37).** `pushHistory` calls `_dsAfterEdit()`: with the deck open (and no PDF export)
+  it queues the centre build (`_dsQueuePreview`, unless one is already queued) and `_dsScheduleAutoBuild(900)` for the rail.
+  `_dsRenderCenter`'s built-picture branch rebuilds a page whose `_dsBuiltGen` is behind `_dsEditGen`, once per edit
+  (`_dsAutoTried`), so a build that cannot finish never loops; the old picture stays up meanwhile. With the deck closed
+  nothing runs; opening it does the same through those two paths. `_dsThumbCacheKey` carries `'|w' + _elevWallSig(i)` for
+  any spec page with a wall (its `_dsPageElevIdx`, else the wall holding its pieces), memoised per `_elevCapGen`, so a
+  wall edit misses exactly that wall's breaker / install / spec thumbnails. A NEW page input that is not in an undoable
+  edit or the thumb key will not update by itself: put it in one of them.
 - **A BREAKER IS RUN FROM ITS OWN PAGE (21.35).** The breaker branch of the page panel calls `_dsUnitPagesInto(head, desc,
   { breaker: true })` when the head has no `#dsUnitBreakerRow` yet (a Per piece deck skipped it), so the switch, This set
   only / Every set and the two breaker options lead the panel. The spec page's switch adds `#dsUnitBreakerGo`.
