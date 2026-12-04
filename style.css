@@ -2075,7 +2075,8 @@ button#matLinkBtn.active:hover { background: transparent !important; color: var(
 .elev-sidebar {
     --elev-col-template: 100px 38px 26px 26px 26px 26px;
 }
-.elev-col-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px 4px; border-bottom: 1px solid var(--border-color); margin-bottom: 2px; gap: 6px; }
+/* 21.40: 11px = the row's 10px padding + its 1px border, so each heading sits over its icon. */
+.elev-col-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 11px 4px; border-bottom: 1px solid var(--border-color); margin-bottom: 2px; gap: 6px; }
 .elev-col-left { flex: 1; min-width: 0; }
 .elev-sort-btn { width: auto; font-size: var(--fs-60); padding: 3px 8px; height: 22px; }
 .elev-col-icons {

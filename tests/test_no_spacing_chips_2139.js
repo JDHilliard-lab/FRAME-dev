@@ -56,6 +56,14 @@ const path = require('path');
       hideDim('edge-A-floor');
       if (elevFrames[0].distToggles.floor) throw new Error('click did not remove it');
     });
+    __check('21.40: the header is inset by the row padding plus its border, so headings sit over their icons', () => {
+      const C = window.__css;
+      const r = C.slice(C.indexOf('.compact-frame-item {'), C.indexOf('}', C.indexOf('.compact-frame-item {')));
+      const h = C.slice(C.indexOf('.elev-col-header {'), C.indexOf('}', C.indexOf('.elev-col-header {')));
+      const pad = +(/padding: \\d+px (\\d+)px/.exec(r) || [])[1], bw = +(/border: (\\d+)px/.exec(r) || [])[1];
+      const hp = +(/padding: \\d+(?:px)? (\\d+)px/.exec(h) || [])[1];
+      if (!(pad >= 0) || !(bw >= 0) || hp !== pad + bw) throw new Error('header side padding ' + hp + ' vs row ' + pad + ' + border ' + bw);
+    });
     __check('the toggle and its CSS are gone', () => {
       if (window.__src.indexOf('function toggleElevDimTarget') >= 0) throw new Error('toggleElevDimTarget still defined');
       if (window.__css.indexOf('.frame-item-targets') >= 0) throw new Error('chip CSS left behind');
