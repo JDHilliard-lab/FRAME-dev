@@ -133,6 +133,34 @@ const path = require('path');
       const st = $('ffStatus').textContent; $('ffPanel').remove();
       if (st.indexOf('1 frame holds a shuffled picture') !== 0) throw new Error(st);
     });
+    await __check('21.44 EXACT ASK: Option-drag carries only the picture: the frame never moves, the pictures swap', () => {
+      seed(); elevScale = 4;
+      const target = document.createElement('div'); target.className = 'frame-vis'; target.setAttribute('data-frame-letter', 'B');
+      document.elementsFromPoint = () => [target];
+      const el = document.createElement('div');
+      makeElevDraggable(el, 0);
+      el.onmousedown({ clientX: 100, clientY: 100, altKey: true, target: el, preventDefault() {}, stopPropagation() {} });
+      if (!document.getElementById('elevPicGhost')) throw new Error('no picture follows the pointer');
+      document.onmousemove({ clientX: 180, clientY: 120 });
+      if (elevFrames[0].x !== 10 || elevFrames[0].y !== 30) throw new Error('the frame moved during an Option-drag: ' + elevFrames[0].x + ',' + elevFrames[0].y);
+      document.onmouseup({ clientX: 180, clientY: 120 });
+      if (document.getElementById('elevPicGhost')) throw new Error('the picture copy was left on screen');
+      if (byId('ART.1A').artworkFile !== 'pic-b' || byId('ART.1B').artworkFile !== 'pic-a') throw new Error('not swapped');
+      if (elevFrames[0].x !== 10 || pushes !== 1) throw new Error('frame x ' + elevFrames[0].x + ', ' + pushes + ' history steps');
+      // let go over empty wall: nothing changes, nothing in history
+      seed(); document.elementsFromPoint = () => [];
+      el.onmousedown({ clientX: 100, clientY: 100, altKey: true, target: el, preventDefault() {}, stopPropagation() {} });
+      document.onmousemove({ clientX: 180, clientY: 120 });
+      document.onmouseup({ clientX: 180, clientY: 120 });
+      if (elevFrames[0].x !== 10 || byId('ART.1A').artworkFile !== 'pic-a' || pushes !== 0) throw new Error('a dropped-nowhere Option-drag changed something');
+      delete document.elementsFromPoint;
+    });
+    await __check('Option on an empty frame or a wallcovering is not a picture drag (Alt still picks a locked wallcovering)', () => {
+      seed();
+      if (_elevPicDragOk(elevFrames[2])) throw new Error('an empty frame would carry nothing');
+      if (_elevPicDragOk(elevFrames[3])) throw new Error('a wallcovering would be carried as a picture');
+      if (!_elevPicDragOk(elevFrames[0])) throw new Error('a full art frame should carry its picture');
+    });
     window.__done = true;
   `;
   try { window.eval('(async () => {\n' + src + '\n' + testBlock + '\n})()'); } catch (e) { console.error('LOAD/RUN FAILED:', e.message); process.exit(1); }

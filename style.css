@@ -4076,3 +4076,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 #frame-layer .frame-vis.art-swap-target::after { content: ''; position: absolute; inset: 0; background: var(--selected); opacity: 0.22; pointer-events: none; }
 /* the frame being dragged: see-through and on top, so both pictures read while a swap is lined up */
 #frame-layer .frame-vis.art-swap-src { opacity: 0.6; z-index: calc(var(--lz, 10) + 8) !important; }
+/* 21.44: Option-drag carries only the picture. */
+.elev-pic-ghost { position: fixed; z-index: 100000; pointer-events: none; background-size: cover; background-position: center; border: 2px solid var(--selected); border-radius: var(--r-2); box-shadow: 0 8px 24px rgba(0,0,0,0.35); opacity: 0.92; }
+body.elev-pic-dragging, body.elev-pic-dragging * { cursor: grabbing !important; }

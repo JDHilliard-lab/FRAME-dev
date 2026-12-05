@@ -781,3 +781,6 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `--accent` (near-white in dark mode: invisible on the wall). `_elevRemoveArt` (readout `rmart`, panel Remove selected)
   sends a placed picture to Art on hold, an unkept shuffled one nowhere. Fill from folder: Keep sets `folderKept`;
   `_ffOwns` = may Shuffle, `_ffFromFolder` = may Clear; Clear follows the panel's scope.
+- **OPTION-DRAG CARRIES THE PICTURE (21.44, `_picMode` in `makeElevDraggable`).** Alt at mousedown on an art frame that
+  holds a picture (`_elevPicDragOk`): no frame moves, `#elevPicGhost` follows, release over a frame runs `swapElevArtwork`;
+  released elsewhere it changes nothing and pushes no history. A locked wallcovering still takes Alt to be picked.
