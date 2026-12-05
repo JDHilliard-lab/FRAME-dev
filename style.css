@@ -1335,6 +1335,7 @@ input[type="color"]:hover { filter: brightness(1.12); }
  * the one action a new wall needs. */
 .elev-art-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 2px; }
 .elev-art-head .section-title { margin: 0; }
+.elev-art-btns { display: flex; gap: 6px; }   /* 21.42: Add frames + Fill from folder */
 .elev-art-add {
     display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px;
     border: 1px solid var(--border-color); border-radius: var(--r-4); background: var(--bg-input);

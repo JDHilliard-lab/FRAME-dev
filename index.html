@@ -38,7 +38,7 @@
          anything driven by a new CSS rule is simply absent. That is exactly how the
          gradient-painted dashes went missing on screen while still exporting fine
          from the JS side. -->
-    <link rel="stylesheet" href="style.css?v=21.41">
+    <link rel="stylesheet" href="style.css?v=21.42">
 </head>
 <body>
 <!-- BOOT COVER (18.17): the first thing painted, so the dashboard behind it never flashes
@@ -723,9 +723,15 @@
                 <div class="elev-tabpane" data-elevtabpane="art">
                 <div class="elev-art-head">
                     <div class="section-title section-title-static">Frames on this wall</div>
-                    <button type="button" class="elev-art-add" onclick="toggleBulkDropdown(event)" title="Add frames: tick items from the project and add them to this wall (the same as the + frame button in the toolbar)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add frames
-                    </button>
+                    <div class="elev-art-btns">
+                        <button type="button" class="elev-art-add" onclick="toggleBulkDropdown(event)" title="Add frames: tick items from the project and add them to this wall (the same as the + frame button in the toolbar)">
+                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add frames
+                        </button>
+                        <!-- 21.42: Fill from folder, labelled where pieces are added (the dock icon alone was missed). -->
+                        <button type="button" class="elev-art-add" id="ffArtBtn" onclick="openFillFromFolder()" title="Fill from folder: put pictures from a folder of images into every empty frame, on every wall. Shuffle again for a new mix.">
+                            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Fill from folder
+                        </button>
+                    </div>
                 </div>
                 <!-- CONTEXT TAB. The client's elevation and the blocks traced off it are
                      one workflow, so they share a pane: drop the drawing in, calibrate
@@ -1026,7 +1032,7 @@
                     <!-- 19.21: the tap way to put a picture in a frame (dropping a file needs a mouse). -->
                     <button type="button" id="elevArtBtn" class="ds-dock-btn" onclick="elevAddArtwork()" title="Add artwork: put a picture in the selected frame. Select several frames to add several pictures, in letter order."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg></button>
                     <!-- 21.41: Fill from folder: a different picture from a folder in every empty frame, every wall; Shuffle again for a new mix. -->
-                    <button type="button" id="ffBtn" class="ds-dock-btn" onclick="openFillFromFolder()" title="Fill from folder: put pictures from a folder of images into every empty frame, on every wall. Shuffle again for a new mix."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 15l2-2 2 2 2-2M15 11h2v2"/></svg></button>
+                    <button type="button" id="ffBtn" class="ds-dock-btn" onclick="openFillFromFolder()" title="Fill from folder: put pictures from a folder of images into every empty frame, on every wall. Shuffle again for a new mix."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
                     <button type="button" class="ds-dock-btn" onclick="autoElevRelabel()" title="Sort A&ndash;Z: re-letter the frames by position, left to right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M3 17l3 3 3-3M14 4h7l-7 7h7M14 13h7l-7 7h7"/></svg></button>
                     <button type="button" class="ds-dock-btn" id="alignBtn" onclick="openAlignmentDialog()" title="Align &amp; space: equal gaps, align edges and distribute the selected frames"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 12h18M3 18h9"/></svg></button>
                     <button type="button" class="ds-dock-btn" id="groupDimBtn" onclick="createGroupDimFromSelection()" title="Group dimension: a dashed box with width and height around the selected frames"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" stroke-dasharray="3 2"/><line x1="3" y1="3" x2="21" y2="3"/><line x1="3" y1="1.5" x2="3" y2="4.5"/><line x1="21" y1="1.5" x2="21" y2="4.5"/></svg></button>
@@ -2345,9 +2351,9 @@
      FRAME_HTML_VERSION is what this file EXPECTS. app.js compares it with
      APP_VERSION at boot and says so if the two disagree, because the query
      string alone cannot help once a browser has already cached the pair. -->
-<script>window.FRAME_HTML_VERSION = '21.41';</script>
-<script src="templates.js?v=21.41"></script>
-<script src="app.js?v=21.41"></script>
+<script>window.FRAME_HTML_VERSION = '21.42';</script>
+<script src="templates.js?v=21.42"></script>
+<script src="app.js?v=21.42"></script>
 
 </body>
 </html>

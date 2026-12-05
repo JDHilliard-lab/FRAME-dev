@@ -117,6 +117,8 @@ const path = require('path');
     });
     await __check('the dock button opens a panel with Shuffle, scope, Match shape, Keep and Clear', () => {
       const b = $('ffBtn'); if (!b || !b.closest('#elevToolDock')) throw new Error('no dock button');
+      // 21.42: "I do not see button to fill from folder" (Jordan): a labelled button on the Art tab too.
+      const a = $('ffArtBtn'); if (!a || !a.closest('[data-elevtabpane="art"]') || a.textContent.trim() !== 'Fill from folder') throw new Error('no labelled Fill from folder on the Art tab');
       _ffPool = POOL.slice(); openFillFromFolder();
       const p = $('ffPanel'); if (!p) throw new Error('no panel');
       if (p.hasAttribute('data-modal-backdrop') || p.classList.contains('frame-modal')) throw new Error('the panel is modal: the wall must stay usable');
