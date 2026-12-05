@@ -765,3 +765,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
 - **`pushUpdatesToElevations` WRITES, IT DOES NOT DRAW (21.36).** A frame pick made while the Walls view is showing (the readout's
   Change frame, or a deck wall edit) must call `drawElevAll()`; `loadDashFromCustomLibrary` does it through
   `_elevAfterFrameApply()`, gated on `#view-elevation.active` and never the off-screen capture portal.
+- **FILL FROM FOLDER (21.41, `_ff*`, dock `#ffBtn`).** Shuffle fills every EMPTY frame (Every wall or This wall) from a
+  session pool of picked files, one roll = one `pushHistory`. A piece it filled carries `row.folderArt` = the file base it
+  got; `_ffOwns(row)` (folderArt === artworkFile) is what a re-roll may replace, so a dropped picture or Keep (deletes
+  folderArt) takes it out of the tool's hands with no extra flag. `folderArt` survives Items edits only because the assembled
+  row carries unknown keys: keep that loop. Sizes come from file headers (`_ffDimsFromBytes`, EXIF 5-8 swaps); only used
+  pictures are decoded, through `processArtworkFile` with `opts.onFail` (no modal per bad file). `_ffPlan` is pure
+  (seeded rng in the test). Skips wallcovering, window film, sourced objects and mockup slots. Pool and decode cache are
+  session-only; only the pictures on the walls reach the project.

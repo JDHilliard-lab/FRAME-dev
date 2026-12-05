@@ -4053,3 +4053,20 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 /* 21.25: the copy-wall button names its job (Copy wall / + Option / Copy option). */
 #dupElevBtn.dup-elev-btn { width: auto; padding: 0 8px; gap: 5px; display: inline-flex; align-items: center; }
 #dupElevBtn .dup-lbl { font-size: var(--fs-65); white-space: nowrap; letter-spacing: 0.02em; }
+
+/* 21.41: FILL FROM FOLDER. Modeless, beside the elevation dock, so the wall stays in view while you Shuffle. */
+.ff-panel { position: absolute; z-index: 60; width: 270px; padding: 12px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--r-10); box-shadow: 0 14px 44px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-65); color: var(--text-main); }
+.ff-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-80); font-weight: 700; cursor: move; user-select: none; }
+.ff-x { border: none; background: none; color: var(--text-muted); font-size: var(--fs-105); line-height: 1; cursor: pointer; padding: 0 2px; }
+.ff-folder { color: var(--text-muted); line-height: 1.4; word-break: break-word; }
+.ff-folder b { color: var(--text-main); }
+.ff-dim { color: var(--text-muted); }
+.ff-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.ff-row .action-btn { flex: 1; height: 26px; font-size: var(--fs-60); padding: 0 6px; white-space: nowrap; }
+.ff-label { font-size: var(--fs-55); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: -4px; }
+.ff-scope .frame-tab { flex: 1; }
+#ffPanel label.ff-check { display: flex; gap: 6px; align-items: flex-start; line-height: 1.35; cursor: pointer; text-transform: none; white-space: normal; overflow: visible; text-overflow: clip; letter-spacing: 0; font-weight: 500; font-size: var(--fs-65); color: var(--text-main); margin: 0; }
+.ff-check input { margin: 2px 0 0; flex: none; }
+.ff-go { height: 34px; font-size: var(--fs-75); font-weight: 700; }
+.ff-status { color: var(--text-muted); min-height: 1.3em; }
+.ff-help { color: var(--text-muted); font-size: var(--fs-60); line-height: 1.45; border-top: 1px solid var(--border-color); padding-top: 8px; }
