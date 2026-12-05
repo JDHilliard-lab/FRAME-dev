@@ -4079,3 +4079,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 /* 21.44: Option-drag carries only the picture. */
 .elev-pic-ghost { position: fixed; z-index: 100000; pointer-events: none; background-size: cover; background-position: center; border: 2px solid var(--selected); border-radius: var(--r-2); box-shadow: 0 8px 24px rgba(0,0,0,0.35); opacity: 0.92; }
 body.elev-pic-dragging, body.elev-pic-dragging * { cursor: grabbing !important; }
+/* 21.45: spec page swap target, the page panel's shuffle box, the readout's swap hint. */
+.ds-art-hot.swap-target { outline: 3px dashed var(--selected); background-color: rgba(33, 150, 243, 0.18); }
+.ds-ff-box { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+.ds-ff-box .action-btn { height: 30px; font-size: var(--fs-65); }
+.ds-ff-tip { font-size: var(--fs-60); color: var(--text-muted); line-height: 1.45; }
+.elev-readout .er-tip { font-size: var(--fs-55); opacity: 0.7; margin-top: 2px; }
+body.elev-pic-dragging .ds-art-hot-bar { opacity: 0 !important; pointer-events: none !important; }   /* 21.45: out of the way while a picture is carried */

@@ -899,3 +899,10 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   `_igShowOpen`, chip `#igShowCount`; a close-up page forces it open). A breaker page's head calls
   `_dsUnitPagesInto` with `{label, breaker}` only: Long wall and Share a page change the SPEC page. Text boxes' placeholder
   sentence and the breaker explanation are on their ?. Adding a row to one of these panels: remeasure.
+
+- **SHUFFLE AND SWAP ON SPEC PAGES (21.45).** The hover bar (`_dsArtHotspots`) has Shuffle (`_ffShuffle([id])`);
+  the page panel has `#dsFfShuffle` (all the page's pieces). Named pieces roll even if placed by hand (`_ffTargetsForIds`),
+  never flat graphics, objects or mockup slots, then `_dsAfterFrameApply`. Option-drag (`_dsArtSwapDown`, capture
+  mousedown on the page) swaps two pieces through `_artSwapRows`; it starts only after 4px so an Option-click on a
+  hover button is still a click, and it must accept presses ON the hover buttons (they cover a small picture).
+  Discoverability: the wall readout's `.er-tip`, the panel tip, and a once-per-browser toast (`frame-ff-tip`).

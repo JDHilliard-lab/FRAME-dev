@@ -116,8 +116,9 @@ const path = require('path');
         const hots = page.querySelectorAll('.ds-art-hot');
         if (hots.length !== 3) throw new Error(hots.length + ' hover layers');
         const acts = (h) => Array.from(h.querySelectorAll('[data-art-act]')).map(x => x.textContent).join('|');
-        if (acts(hots[0]) !== 'Change frame|Replace image') throw new Error('ART.1: ' + acts(hots[0]));
-        if (acts(hots[1]) !== 'Change frame|Add image' || !hots[1].querySelector('.ds-art-hot-hint')) throw new Error('ART.2: ' + acts(hots[1]));
+        // CHANGED 21.45: art pieces also get Shuffle (a picture from the Fill from folder folder).
+        if (acts(hots[0]) !== 'Change frame|Replace image|Shuffle') throw new Error('ART.1: ' + acts(hots[0]));
+        if (acts(hots[1]) !== 'Change frame|Add image|Shuffle' || !hots[1].querySelector('.ds-art-hot-hint')) throw new Error('ART.2: ' + acts(hots[1]));
         if (acts(hots[2]).indexOf('Change frame') >= 0) throw new Error('a wallcovering offered a frame');
         if (hots[0].style.left !== (600 / 936 * 100) + '%' || hots[0].style.width !== (280 / 936 * 100) + '%') throw new Error('not on the recorded rect: ' + hots[0].style.cssText);
         let sel = -1, opened = 0; const s0 = selectDashRow, o0 = openFrameBrowser;
