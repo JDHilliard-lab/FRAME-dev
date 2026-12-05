@@ -773,3 +773,11 @@ Same format as `CLAUDE.md`: the rule, the names, the trap, one clause of why. Ad
   pictures are decoded, through `processArtworkFile` with `opts.onFail` (no modal per bad file). `_ffPlan` is pure
   (seeded rng in the test). Skips wallcovering, window film, sourced objects and mockup slots. Pool and decode cache are
   session-only; only the pictures on the walls reach the project.
+- **SWAP AND REMOVE ARTWORK (21.43).** A single-frame drag released over another art frame on the same layer
+  (`_elevSwapTargetFor`, from `document.elementsFromPoint`) puts the dragged frame back and runs `swapElevArtwork`: a
+  TWO-WAY trade of `_elevSwapFields()` (ART_CARRY_FIELDS + artType + folder marks) between the ROWS, then
+  `pushUpdatesToElevations` both. A function, not a const, because ART_CARRY_FIELDS is declared later (TDZ). The frame
+  list's row drag stays a list reorder (`moveElevArtwork`). Feedback: `.art-swap-target` uses `--selected`, never
+  `--accent` (near-white in dark mode: invisible on the wall). `_elevRemoveArt` (readout `rmart`, panel Remove selected)
+  sends a placed picture to Art on hold, an unkept shuffled one nowhere. Fill from folder: Keep sets `folderKept`;
+  `_ffOwns` = may Shuffle, `_ffFromFolder` = may Clear; Clear follows the panel's scope.

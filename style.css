@@ -4071,3 +4071,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .ff-go { height: 34px; font-size: var(--fs-75); font-weight: 700; }
 .ff-status { color: var(--text-muted); min-height: 1.3em; }
 .ff-help { color: var(--text-muted); font-size: var(--fs-60); line-height: 1.45; border-top: 1px solid var(--border-color); padding-top: 8px; }
+/* 21.43: the frame a dragged frame will swap pictures with. */
+#frame-layer .frame-vis.art-swap-target { outline: 3px dashed var(--selected); outline-offset: 4px; }
+#frame-layer .frame-vis.art-swap-target::after { content: ''; position: absolute; inset: 0; background: var(--selected); opacity: 0.22; pointer-events: none; }
+/* the frame being dragged: see-through and on top, so both pictures read while a swap is lined up */
+#frame-layer .frame-vis.art-swap-src { opacity: 0.6; z-index: calc(var(--lz, 10) + 8) !important; }

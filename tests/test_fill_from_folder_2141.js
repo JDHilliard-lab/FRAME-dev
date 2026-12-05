@@ -88,7 +88,8 @@ const path = require('path');
       const r = byId('ART.1B'); r.artworkUrl = 'data:own'; r.artworkFile = 'their-pick';
       elevFrames.forEach(f => { f.selected = f.id === 'ART.1C'; });
       _ffKeep(false);
-      if (byId('ART.1C').folderArt) throw new Error('Keep selected did not take the piece');
+      // CHANGED 21.43: Keep marks the piece (folderKept) instead of forgetting it came from the folder, so Clear can find it.
+      if (!byId('ART.1C').folderKept || _ffOwns(byId('ART.1C'))) throw new Error('Keep selected did not take the piece');
       pushes = 0; await _ffShuffle();
       if (byId('ART.1B').artworkFile !== 'their-pick') throw new Error('Shuffle replaced a picture the designer dropped');
       if (byId('ART.1C').artworkFile !== before['ART.1C']) throw new Error('Shuffle replaced a kept picture');
